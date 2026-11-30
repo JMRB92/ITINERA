@@ -23,6 +23,10 @@ jobs:
           echo 'fdfb626e9fec0865e839b8f2a001fdc196ce6f670d0b5d79d2d9d75e17be8f4b  firestore.rules' | sha256sum -c -
           echo 'e160511f6003ba0e9aab8bd6cd4bf92b0c7bb04af77afe088d7153dac7c0a7b3  validation/rules.mjs' | sha256sum -c -
           mkdir -p ../evidence
+      - name: Aplicar corrección de reglas
+        run: |
+          python3 validation/patch-rules.py
+          echo 'b6ef1bc34c3f73e10c1e6c7b286e27a7ec7f6f2e74cf39884183081a510fd6af  security-source/firestore.rules' | sha256sum -c -
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
