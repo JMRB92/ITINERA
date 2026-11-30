@@ -1,0 +1,76 @@
+name: Validar respaldo Alfa 20
+on:
+  push:
+    branches: [main]
+    paths: ['ITINERA-v1.00-Alfa20-acumulativo.zip']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: itinera-alfa20-validation
+  cancel-in-progress: true
+jobs:
+  validar:
+    if: github.repository == 'JMRB92/ITINERA'
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [local, firestore, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar respaldo exacto
+        run: |
+          echo 'c5e5ec6771505c67b67d9c2c4a24350ee2b9b08b94fe8dfc65ee339dde913ec5  ITINERA-v1.00-Alfa20-acumulativo.zip' | sha256sum -c -
+          unzip -tq ITINERA-v1.00-Alfa20-acumulativo.zip
+          unzip -q ITINERA-v1.00-Alfa20-acumulativo.zip -d source
+          test -f source/ITINERA-alfa20/package.json
+          mkdir -p evidence
+      - uses: actions/setup-node@v4
+        if: matrix.suite != 'browser'
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        if: matrix.suite != 'firestore'
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        if: matrix.suite == 'firestore'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Node y QR
+        if: matrix.suite == 'local'
+        working-directory: source/ITINERA-alfa20
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee ../../evidence/node.log
+          pip install opencv-python-headless==4.13.0.92 numpy==2.3.5 CairoSVG==2.8.2
+          python tests/qr-decode.py 2>&1 | tee ../../evidence/qr.log
+      - name: Emulador de Firestore
+        if: matrix.suite == 'firestore'
+        working-directory: source/ITINERA-alfa20
+        shell: bash
+        run: |
+          set -o pipefail
+          npm install --no-save --package-lock=false firebase@11.6.1 @firebase/rules-unit-testing@4.0.1 firebase-tools@14.6.0 2>&1 | tee ../../evidence/install.log
+          npx --no-install firebase emulators:exec --only firestore --project demo-itinera 'node validation/rules.mjs' 2>&1 | tee ../../evidence/firestore.log
+      - name: Navegador
+        if: matrix.suite == 'browser'
+        working-directory: source/ITINERA-alfa20
+        shell: bash
+        run: |
+          set -o pipefail
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          python tests/browser.py 2>&1 | tee ../../evidence/browser.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencia-${{ matrix.suite }}
+          path: |
+            evidence/
+            source/ITINERA-alfa20/ITINERA-preview.png
+          retention-days: 7
