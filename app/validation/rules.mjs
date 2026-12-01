@@ -82,7 +82,7 @@ try{
  const cap=(u,c='a'.repeat(32))=>doc(d(u),'publicAccess',c);
  const tripRef=u=>doc(d(u),'trips','pub');
  const pair=(u,student=payload, family={...payload,audience:'family',data:{...payload.data,audience:'family',modules:['portada','familias']}},codes={student:'a'.repeat(32),family:'b'.repeat(32)})=>{
-  const batch=writeBatch(d(u));batch.set(cap(u,codes.student),student);batch.set(cap(u,codes.family),family);batch.update(tripRef(u),{status:'published',revision:student.revision,publication:codes});return batch.commit();
+  const instance=d(u),batch=writeBatch(instance);batch.set(doc(instance,'publicAccess',codes.student),student);batch.set(doc(instance,'publicAccess',codes.family),family);batch.update(doc(instance,'trips','pub'),{status:'published',revision:student.revision,publication:codes});return batch.commit();
  };
  await assertFails(setDoc(cap('a'),payload));
  await assertFails(pair('b'));await assertFails(pair('e'));await assertFails(pair(null));
