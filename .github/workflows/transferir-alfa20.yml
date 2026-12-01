@@ -1,11 +1,11 @@
-name: Transferir y validar ITINERA Alfa 20
+name: Validar ITINERA actualizado sin despliegue
 on:
   push:
     branches: ['validation/full-alfa20']
-    paths: ['.github/workflows/transferir-alfa20.yml']
+    paths: ['app/**', '.github/workflows/transferir-alfa20.yml']
   pull_request:
     branches: [main]
-    paths: ['.github/workflows/transferir-alfa20.yml']
+    paths: ['app/**', '.github/workflows/transferir-alfa20.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,63 +13,7 @@ concurrency:
   group: itinera-full-alfa20
   cancel-in-progress: false
 jobs:
-  transferir:
-    if: github.repository == 'JMRB92/ITINERA' && (github.ref == 'refs/heads/validation/full-alfa20' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'validation/full-alfa20'))
-    permissions:
-      contents: write
-    runs-on: ubuntu-24.04
-    outputs:
-      source_commit: ${{ steps.transfer.outputs.source_commit }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: validation/full-alfa20
-      - name: Extraer respaldo exacto sin despliegue
-        id: transfer
-        shell: bash
-        run: |
-          set -euo pipefail
-          archive=ITINERA-Alfa20-Firebase-revision2.zip
-          test "$(git hash-object "$archive")" = 826a3f59ede0df2488904a0eb60ce023384e895f
-          unzip -tq "$archive"
-          python3 - <<'PY'
-          import zipfile,pathlib,stat
-          with zipfile.ZipFile('ITINERA-Alfa20-Firebase-revision2.zip') as z:
-              for i in z.infolist():
-                  p=pathlib.PurePosixPath(i.filename)
-                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in i.filename
-                  assert not stat.S_ISLNK(i.external_attr >> 16)
-              z.extractall('extracted')
-          PY
-          mapfile -t roots < <(find extracted -mindepth 2 -maxdepth 2 -name package.json)
-          printf "Raíces de aplicación: %s\n" "${roots[@]}"
-          test "${#roots[@]}" -eq 1
-          src="$(dirname "${roots[0]}")"
-          test -f "$src/firestore.rules"
-          test -f "$src/index.html"
-          test -f "$src/admin/index.html"
-          test -f "$src/profesor/index.html"
-          test -f "$src/viaje/index.html"
-          test -f "$src/viaje/familias/index.html"
-          if test -e app; then
-            diff -qr "$src" app
-          else
-            mkdir app
-            cp -a "$src"/. app/
-          fi
-          rm -rf extracted
-          # Conservar flujos históricos en app, sin activarlos.
-          git add -f app
-          git diff --cached --stat
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --cached --quiet; then
-            git commit -m "Transferir código acumulativo exacto ITINERA Alfa 20 revisión 2"
-            git push origin HEAD:refs/heads/validation/full-alfa20
-          fi
-          echo "source_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   validar:
-    needs: transferir
     permissions:
       contents: read
     strategy:
@@ -80,8 +24,6 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.transferir.outputs.source_commit }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
