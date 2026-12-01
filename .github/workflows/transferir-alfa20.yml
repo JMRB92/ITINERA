@@ -3,12 +3,20 @@ on:
   push:
     branches: ['validation/full-alfa20']
     paths: ['.github/workflows/transferir-alfa20.yml']
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/transferir-alfa20.yml']
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
+concurrency:
+  group: itinera-full-alfa20
+  cancel-in-progress: false
 jobs:
   transferir:
-    if: github.repository == 'JMRB92/ITINERA' && github.ref == 'refs/heads/validation/full-alfa20'
+    if: github.repository == 'JMRB92/ITINERA' && (github.ref == 'refs/heads/validation/full-alfa20' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'validation/full-alfa20'))
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     outputs:
       source_commit: ${{ steps.transfer.outputs.source_commit }}
@@ -42,16 +50,21 @@ jobs:
           test -f "$src/profesor/index.html"
           test -f "$src/viaje/index.html"
           test -f "$src/viaje/familias/index.html"
-          test ! -e app
-          mkdir app
-          cp -a "$src"/. app/
+          if test -e app; then
+            diff -qr "$src" app
+          else
+            mkdir app
+            cp -a "$src"/. app/
+          fi
           rm -rf extracted
           # Conservar flujos históricos en app, sin activarlos.
           git add app
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Transferir código acumulativo exacto ITINERA Alfa 20 revisión 2"
-          git push origin HEAD:refs/heads/validation/full-alfa20
+          if ! git diff --cached --quiet; then
+            git commit -m "Transferir código acumulativo exacto ITINERA Alfa 20 revisión 2"
+            git push origin HEAD:refs/heads/validation/full-alfa20
+          fi
           echo "source_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   validar:
     needs: transferir
