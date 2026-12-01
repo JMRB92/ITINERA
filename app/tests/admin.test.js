@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {centerRecord,teacherRecord,assertAdmin,filterRecords} from '../core/admin-model.js';
+const centers={c:{active:true},d:{active:false}},t={uid:'a',centerId:'c',name:'Ana',active:true};
+test('centro normalizado y campos permitidos',()=>assert.deepEqual(centerRecord({id:'c',name:' Centro ',active:true,secret:'x'}),{name:'Centro',active:true}));
+for(const x of [{id:'a/b',name:'Centro',active:true},{id:'a',name:' ',active:true},{id:'a',name:'Centro',active:'true'}])test('centro inválido '+JSON.stringify(x),()=>assert.throws(()=>centerRecord(x)));
+test('perfil docente sin escalada ni contraseña',()=>assert.deepEqual(teacherRecord({...t,role:'superadmin',password:'x'},centers),{...t,role:'teacher'}));
+for(const x of [{centerId:'z'},{centerId:'d'},{uid:'a/b'},{name:''},{active:1}])test('perfil inválido '+JSON.stringify(x),()=>assert.throws(()=>teacherRecord({...t,...x},centers)));
+test('perfil suspendido en centro inactivo',()=>assert.equal(teacherRecord({...t,centerId:'d',active:false},centers).active,false));
+test('administrador activo',()=>assert.doesNotThrow(()=>assertAdmin({uid:'a',active:true,role:'superadmin'})));
+for(const p of [null,{uid:'a',active:true,role:'teacher'},{uid:'a',active:false,role:'superadmin'}])test('administración denegada '+JSON.stringify(p),()=>assert.throws(()=>assertAdmin(p)));
+test('filtro combinado',()=>assert.deepEqual(filterRecords([{name:'Ana',active:true},{name:'Ana',active:false},{name:'Luis',active:true}],'ANA','active'),[{name:'Ana',active:true}]));

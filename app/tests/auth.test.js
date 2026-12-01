@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {authorizedProfile,connect} from '../core/firebase-client.js';
+const teacher={uid:'a',active:true,role:'teacher',centerId:'c'},admin={uid:'b',active:true,role:'superadmin'};
+for(const [name,p,uid,area,c,expected] of [['profesor',teacher,'a','teacher',{active:true},true],['centro suspendido',teacher,'a','teacher',{active:false},false],['sin centro',teacher,'a','teacher',null,false],['perfil suspendido',{...teacher,active:false},'a','teacher',{active:true},false],['sin perfil',null,'a','teacher',null,false],['uid distinto',teacher,'b','teacher',{active:true},false],['escalada',teacher,'a','admin',null,false],['admin',admin,'b','admin',null,true],['admin en profesor',admin,'b','teacher',{active:true},false]])test(name,()=>assert.equal(authorizedProfile(p,uid,area,c),expected));
+test('sin configuración no conecta',async()=>assert.rejects(connect(),/no configurado/));

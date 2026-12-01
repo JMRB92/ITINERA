@@ -1,0 +1,38 @@
+import {initializeTestEnvironment,assertFails,assertSucceeds} from '@firebase/rules-unit-testing';
+import {doc,getDoc,setDoc,updateDoc,collection,getDocs,query,where,serverTimestamp,deleteDoc} from 'firebase/firestore';
+import {readFileSync} from 'node:fs';
+const env=await initializeTestEnvironment({projectId:'demo-itinera',firestore:{host:'127.0.0.1',port:8080,rules:readFileSync('firestore.rules','utf8')}});
+try{
+ const t={id:'t',centerId:'c',ownerId:'a',title:'Viaje',type:'día',start:'2027-01-01',end:'2027-01-01',destinations:[],modules:[],status:'draft',members:{e:{role:'editor'},k:{role:'collaborator'},b:{role:'editor'}}};
+ await env.withSecurityRulesDisabled(async ctx=>{const d=ctx.firestore();for(const [id,p] of Object.entries({a:{role:'teacher',centerId:'c',active:true},e:{role:'teacher',centerId:'c',active:true},k:{role:'teacher',centerId:'c',active:true},b:{role:'teacher',centerId:'d',active:true},s:{role:'teacher',centerId:'c',active:false},z:{role:'superadmin',active:true}}))await setDoc(doc(d,'users',id),{uid:id,...p});for(const id of ['c','d'])await setDoc(doc(d,'centers',id),{name:id,active:true});await setDoc(doc(d,'trips','t'),t);});
+ const d=u=>u?env.authenticatedContext(u).firestore():env.unauthenticatedContext().firestore();const ref=u=>doc(d(u),'trips','t');
+ await assertSucceeds(getDoc(ref('a')));await assertSucceeds(getDoc(ref('e')));await assertSucceeds(getDoc(ref('k')));await assertFails(getDoc(ref('b')));await assertFails(getDoc(ref('s')));await assertFails(getDoc(ref(null)));await assertFails(getDoc(ref('unknown')));await assertSucceeds(updateDoc(ref('e'),{title:'Nuevo'}));await assertFails(updateDoc(ref('k'),{title:'No'}));await assertFails(updateDoc(ref('e'),{ownerId:'e'}));await assertFails(updateDoc(ref('a'),{status:'published'}));await assertFails(updateDoc(ref('a'),{members:{}}));await assertFails(updateDoc(doc(d('a'),'users','a'),{role:'superadmin'}));await assertFails(getDocs(collection(d('a'),'trips')));await assertSucceeds(getDocs(collection(d('z'),'trips')));await assertFails(getDoc(doc(d(null),'publicAccess','x')));await assertFails(setDoc(doc(d(null),'publicAccess','x'),{a:1}));console.log('17 comprobaciones originales superadas');
+ const profile=(uid,centerId='c')=>({uid,centerId,role:'teacher',active:true,name:'Docente'});
+ await assertSucceeds(setDoc(doc(d('z'),'users','new'),profile('new')));
+ await assertFails(setDoc(doc(d('a'),'users','new2'),profile('new2')));
+ await assertFails(setDoc(doc(d('z'),'users','z'),profile('z')));
+ await assertFails(setDoc(doc(d('z'),'users','missing'),profile('missing','missing')));
+ await assertFails(updateDoc(doc(d('z'),'users','new'),{centerId:'d'}));
+ await assertFails(setDoc(doc(d('z'),'users','bad'),{...profile('bad'),password:'x'}));
+ await assertSucceeds(updateDoc(doc(d('z'),'users','new'),{active:false}));
+ await assertSucceeds(updateDoc(doc(d('z'),'centers','c'),{active:false}));
+ await assertFails(getDoc(ref('a')));
+ await assertFails(updateDoc(doc(d('z'),'users','new'),{active:true}));
+ await assertSucceeds(updateDoc(doc(d('z'),'centers','c'),{active:true}));
+ await assertSucceeds(getDoc(ref('a')));
+ console.log('12 comprobaciones adicionales superadas');
+ await assertSucceeds(getDocs(query(collection(d('a'),'trips'),where('centerId','==','c'),where('ownerId','==','a'))));
+ await assertFails(getDocs(query(collection(d('b'),'trips'),where('centerId','==','c'),where('ownerId','==','a'))));
+ await assertSucceeds(updateDoc(ref('a'),{status:'archived'}));
+ await assertFails(updateDoc(ref('a'),{title:'Archivada'}));
+ await assertFails(updateDoc(ref('e'),{status:'draft'}));
+ await assertSucceeds(updateDoc(ref('a'),{status:'draft'}));
+ const entry={actorUid:'z',kind:'center.save',targetId:'c',at:serverTimestamp()};
+ await assertSucceeds(setDoc(doc(d('z'),'adminAudit','log'),entry));
+ await assertFails(setDoc(doc(d('a'),'adminAudit','fake'),{...entry,actorUid:'a'}));
+ await assertFails(setDoc(doc(d('z'),'adminAudit','fake'),{...entry,actorUid:'a'}));
+ await assertFails(updateDoc(doc(d('z'),'adminAudit','log'),{targetId:'d'}));
+ await assertFails(deleteDoc(doc(d('z'),'adminAudit','log')));
+ await assertFails(getDoc(doc(d('a'),'adminAudit','log')));
+ console.log('12 comprobaciones Alfa 5 superadas');
+}finally{await env.cleanup();}

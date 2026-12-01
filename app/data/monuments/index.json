@@ -1,0 +1,633 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "places": [
+    {
+      "id": "british-museum",
+      "destination": "londres",
+      "name": "British Museum",
+      "status": "pending-review",
+      "summary": "Museo dedicado a las culturas del mundo. Su colección fundacional se formó a partir del legado de Hans Sloane en 1753; sus galerías permiten estudiar objetos, técnicas y sociedades de distintas épocas.",
+      "officialUrl": "https://islamicworld.britishmuseum.org/collection-history/",
+      "sources": [
+        {
+          "url": "https://islamicworld.britishmuseum.org/collection-history/",
+          "scope": "Origen de la colección"
+        },
+        {
+          "url": "https://islamicworld.britishmuseum.org/collection/",
+          "scope": "Colecciones y conexiones culturales"
+        }
+      ],
+      "visitUrl": "https://www.britishmuseum.org/visit",
+      "visitStatus": "Pendiente de contrastar; la página de visitas devolvió HTTP 403 en esta revisión.",
+      "educationalTask": "Escoge dos piezas de culturas diferentes. Identifica el material, la función y una pregunta sobre su conservación y procedencia.",
+      "durationMinutesSuggestion": 120,
+      "pending": [
+        "Accesibilidad y condiciones de grupos",
+        "Ilustración original",
+        "Contrastar punto exacto de entrada y encuentro; no usar la referencia como entrada"
+      ],
+      "reviewedOn": "2026-11-30",
+      "contentStatus": "partial-official-sources",
+      "durationNote": "Estimación pedagógica de ITINERA; no duración oficial.",
+      "practicalReview": {
+        "date": "2026-11-30",
+        "accessibility": {
+          "url": "https://www.britishmuseum.org/visit/accessibility-museum",
+          "note": "Enlace oficial de referencia; condiciones pendientes de comprobación directa."
+        },
+        "schools": {
+          "url": "https://www.britishmuseum.org/learn/schools",
+          "note": "Confirmar reserva y oferta escolar directamente; no verificada en esta revisión."
+        },
+        "coordinatesStatus": "reference-sourced-entrance-pending",
+        "status": "pending-direct-check",
+        "recheckBeforeTravel": true,
+        "supplementAlfa15": {
+          "accessibility": {
+            "url": "https://www.britishmuseum.org/sites/default/files/2023-12/Sensory-needs-visits-to-the-British_Museum.pdf",
+            "note": "La guía sensorial describe zonas laterales más tranquilas, asientos y materiales de apoyo. Está destinada a familias; confirmar disponibilidad para grupos escolares."
+          },
+          "schools": {
+            "url": "https://www.britishmuseum.org/sites/default/files/2019-09/BM_SEN_visitguide_2018.pdf",
+            "note": "La guía de 2018 recomienda planificación previa, evaluación de riesgos y ajuste de apoyos al grupo. No certifica condiciones vigentes de reserva."
+          },
+          "reviewedOn": "2026-11-30",
+          "evidence": "Texto indexado de documentos oficiales; descarga visual rechazada con HTTP 403. Reconfirmar con museo."
+        }
+      },
+      "locationReference": {
+        "latitude": 51.5195,
+        "longitude": -0.1269,
+        "source": "https://gb.britishlistedbuildings.co.uk/101130404-the-british-museum-bloomsbury-ward",
+        "sourceNote": "Referencia patrimonial secundaria",
+        "reviewedOn": "2026-11-30",
+        "purpose": "reference-only",
+        "entranceVerified": false
+      }
+    },
+    {
+      "id": "louvre",
+      "destination": "paris",
+      "name": "Museo del Louvre",
+      "status": "pending-review",
+      "summary": "Antiguo recinto fortificado que pasó a ser residencia real. Se convirtió en museo en 1793, durante la Revolución francesa. Su arquitectura y sus colecciones permiten relacionar la historia política con la evolución del arte.",
+      "officialUrl": "https://www.louvre.fr/en/explore/the-palace",
+      "sources": [
+        {
+          "url": "https://presse.louvre.fr/le-musee-du-louvre-en-bref-1063000220316/?lang=en",
+          "scope": "Historia del edificio y del museo"
+        },
+        {
+          "url": "https://www.louvre.fr/en/visit",
+          "scope": "Planificación y visitas escolares"
+        },
+        {
+          "url": "https://www.louvre.fr/en/visit/accessibility",
+          "scope": "Accesibilidad"
+        }
+      ],
+      "visitUrl": "https://www.louvre.fr/en/visit",
+      "visitStatus": "Consultar horarios, reservas para grupos y condiciones de entrada en la web antes del viaje.",
+      "accessibility": "Consultar los servicios y recorridos accesibles ofrecidos por el museo en su guía oficial.",
+      "educationalTask": "Compara dos obras de épocas distintas y explica qué diferencias observas en sus materiales, composición y representación del poder.",
+      "durationMinutesSuggestion": 150,
+      "pending": [
+        "Ilustración original",
+        "Revisión final por superadministrador",
+        "Contrastar punto exacto de entrada y encuentro; no usar la referencia como entrada"
+      ],
+      "reviewedOn": "2026-11-30",
+      "contentStatus": "partial-official-sources",
+      "durationNote": "Estimación pedagógica de ITINERA; no duración oficial.",
+      "practicalReview": {
+        "date": "2026-11-30",
+        "accessibility": {
+          "url": "https://www.louvre.fr/en/visit/accessibility",
+          "note": "Consultar itinerarios y servicios adaptados."
+        },
+        "schools": {
+          "url": "https://contact.louvre.fr/hc/en-gb/articles/12707058626717-How-many-people-can-visit-per-group-pupils-and-leaders-included",
+          "note": "Grupos escolares de 7 a 35 participantes incluidos responsables."
+        },
+        "coordinatesStatus": "reference-sourced-entrance-pending",
+        "status": "partial",
+        "recheckBeforeTravel": true
+      },
+      "locationReference": {
+        "latitude": 48.861111,
+        "longitude": 2.335833,
+        "source": "https://www.wikidata.org/wiki/Q19675",
+        "sourceNote": "Wikidata; referencia GeoNames",
+        "reviewedOn": "2026-11-30",
+        "purpose": "reference-only",
+        "entranceVerified": false
+      }
+    },
+    {
+      "id": "coliseo",
+      "destination": "roma",
+      "name": "Coliseo",
+      "status": "pending-review",
+      "summary": "Anfiteatro construido en el siglo I d. C. por iniciativa de la dinastía Flavia. Acogió espectáculos públicos y destaca por la complejidad de su arquitectura y sus sistemas escénicos.",
+      "address": "Piazza del Colosseo, Roma, Italia",
+      "officialUrl": "https://colosseo.it/en/area/colosseo/",
+      "sources": [
+        {
+          "url": "https://colosseo.it/en/area/colosseo/",
+          "scope": "Historia, ubicación y servicios"
+        },
+        {
+          "url": "https://colosseo.it/en/opening-times-and-tickets/",
+          "scope": "Horarios y reservas"
+        },
+        {
+          "url": "https://colosseo.it/en/visit/the-park-for-all-services/",
+          "scope": "Accesibilidad y servicios"
+        }
+      ],
+      "visitUrl": "https://colosseo.it/en/opening-times-and-tickets/",
+      "visitStatus": "Consultar reserva de franja horaria, requisitos de grupos y entradas en la web oficial.",
+      "accessibility": "La página oficial indica entradas adaptadas y servicios de elevación. Comprobar qué recorrido concreto es adecuado para cada participante.",
+      "educationalTask": "Dibuja un esquema de la distribución del público y localiza los elementos estructurales. Explica cómo se organizaba la circulación.",
+      "durationMinutesSuggestion": 90,
+      "pending": [
+        "Ilustración original",
+        "Revisión final por superadministrador",
+        "Contrastar punto exacto de entrada y encuentro; no usar la referencia como entrada"
+      ],
+      "reviewedOn": "2026-11-30",
+      "contentStatus": "partial-official-sources",
+      "durationNote": "Estimación pedagógica de ITINERA; no duración oficial.",
+      "practicalReview": {
+        "date": "2026-11-30",
+        "accessibility": {
+          "url": "https://colosseo.it/en/visit/the-park-for-all-services/",
+          "note": "El parque dispone de recursos táctiles; confirmar recorrido adaptado."
+        },
+        "schools": {
+          "url": "https://colosseo.it/es/2024/10/aviso-compra-de-entradas-para-grupos-o-comitivas-escolares/",
+          "note": "Reserva escolar obligatoria según aviso oficial; reconfirmar condiciones."
+        },
+        "coordinatesStatus": "reference-sourced-entrance-pending",
+        "status": "partial",
+        "recheckBeforeTravel": true
+      },
+      "locationReference": {
+        "latitude": 41.890278,
+        "longitude": 12.492222,
+        "source": "https://www.wikidata.org/wiki/Q10285",
+        "sourceNote": "Wikidata; referencia secundaria",
+        "reviewedOn": "2026-11-30",
+        "purpose": "reference-only",
+        "entranceVerified": false
+      }
+    },
+    {
+      "id": "teatro-romano",
+      "destination": "merida",
+      "name": "Teatro Romano",
+      "status": "pending-review",
+      "summary": "Teatro promovido por Marco Agripa e inaugurado entre 16 y 15 a. C. Parte de su graderío aprovecha la pendiente de San Albín. El frente escénico conserva una composición monumental de columnas y esculturas.",
+      "address": "Plaza Margarita Xirgu, s/n, Mérida, España",
+      "officialUrl": "https://www.consorciomerida.org/node/45",
+      "sources": [
+        {
+          "url": "https://www.consorciomerida.org/node/45",
+          "scope": "Historia, arquitectura y localización"
+        },
+        {
+          "url": "https://www.consorciomerida.org/conjunto/visita",
+          "scope": "Información práctica y accesibilidad"
+        }
+      ],
+      "visitUrl": "https://www.consorciomerida.org/conjunto/visita",
+      "visitStatus": "Consultar horarios, entrada y condiciones de grupos del recinto Teatro-Anfiteatro antes de la visita.",
+      "accessibility": "Consultar la información de accesibilidad del Consorcio y confirmar el itinerario dentro del recinto.",
+      "educationalTask": "Identifica cavea, orchestra y frente escénico. Explica la relación entre su forma, la acústica y la organización social romana.",
+      "durationMinutesSuggestion": 60,
+      "pending": [
+        "Ilustración original",
+        "Revisión final por superadministrador",
+        "Contrastar punto exacto de entrada y encuentro; no usar la referencia como entrada"
+      ],
+      "reviewedOn": "2026-11-30",
+      "contentStatus": "partial-official-sources",
+      "durationNote": "Estimación pedagógica de ITINERA; no duración oficial.",
+      "practicalReview": {
+        "date": "2026-11-30",
+        "accessibility": {
+          "url": "https://www.consorciomerida.org/conjunto/visita",
+          "note": "Consultar accesibilidad del recinto antes de reservar."
+        },
+        "schools": {
+          "url": "https://www.consorciomerida.org/node/1219",
+          "note": "Oferta didáctica para ESO y Bachillerato; confirmar reserva y tarifa."
+        },
+        "coordinatesStatus": "reference-sourced-entrance-pending",
+        "status": "partial",
+        "recheckBeforeTravel": true
+      },
+      "locationReference": {
+        "latitude": 38.916439,
+        "longitude": -6.338272,
+        "source": "https://whc.unesco.org/en/list/664/maps",
+        "sourceNote": "UNESCO 664-005: conjunto teatro, anfiteatro y casa",
+        "reviewedOn": "2026-11-30",
+        "purpose": "reference-only",
+        "entranceVerified": false
+      }
+    },
+    {
+      "id": "tower-bridge",
+      "destination": "londres",
+      "name": "Tower Bridge",
+      "status": "pending-review",
+      "summary": "Puente construido entre 1886 y 1894 bajo la dirección de Horace Jones y John Wolf Barry. Abrió el 30 de junio de 1894.",
+      "officialUrl": "https://www.towerbridge.org.uk/stories/how-was-tower-bridge-built",
+      "sources": [
+        {
+          "url": "https://www.towerbridge.org.uk/stories/how-was-tower-bridge-built",
+          "scope": "Historia y construcción"
+        },
+        {
+          "url": "https://www.towerbridge.org.uk/about-us",
+          "scope": "Contexto histórico"
+        }
+      ],
+      "educationalTask": "Dibuja el puente e identifica los elementos móviles y los apoyos.",
+      "durationMinutesSuggestion": 60,
+      "durationNote": "Estimación pedagógica de ITINERA; no duración oficial.",
+      "reviewedOn": "2026-11-30",
+      "contentStatus": "partial-official-sources-alfa11",
+      "pending": [
+        "Accesibilidad y condiciones de grupos",
+        "Ilustración original",
+        "Contrastar punto exacto de entrada y encuentro; no usar la referencia como entrada"
+      ],
+      "practicalReview": {
+        "date": "2026-11-30",
+        "accessibility": {
+          "url": "https://www.towerbridge.org.uk/access",
+          "note": "Información detallada de acceso y apoyo en lengua de signos británica."
+        },
+        "schools": {
+          "url": "https://www.towerbridge.org.uk/workshops-tours/self-guided-visits-for-schools",
+          "note": "Visitas escolares autónomas; consultar reserva y necesidades de grupo."
+        },
+        "coordinatesStatus": "reference-sourced-entrance-pending",
+        "status": "partial",
+        "recheckBeforeTravel": true
+      },
+      "locationReference": {
+        "latitude": 51.505556,
+        "longitude": -0.075278,
+        "source": "https://www.wikidata.org/wiki/Q83125",
+        "sourceNote": "Wikidata; referencia secundaria",
+        "reviewedOn": "2026-11-30",
+        "purpose": "reference-only",
+        "entranceVerified": false
+      }
+    },
+    {
+      "id": "westminster",
+      "destination": "londres",
+      "name": "Abadía de Westminster",
+      "status": "pending-review",
+      "summary": "El edificio actual se remonta al reinado de Enrique III en el siglo XIII. La abadía acoge coronaciones desde 1066.",
+      "officialUrl": "https://www.westminster-abbey.org/history",
+      "sources": [
+        {
+          "url": "https://www.westminster-abbey.org/history",
+          "scope": "Historia o identificación del monumento"
+        }
+      ],
+      "educationalTask": "Identifica elementos góticos y explica la relación entre arquitectura y ceremonias de Estado.",
+      "durationMinutesSuggestion": 75,
+      "durationNote": "Estimación pedagógica de ITINERA; no duración oficial.",
+      "reviewedOn": "2026-11-30",
+      "contentStatus": "partial-official-sources-alfa12",
+      "pending": [
+        "Accesibilidad y condiciones para grupos",
+        "Ilustración original",
+        "Revisión final por superadministrador",
+        "Contrastar punto exacto de entrada y encuentro; no usar la referencia como entrada"
+      ],
+      "practicalReview": {
+        "date": "2026-11-30",
+        "accessibility": {
+          "url": "https://www.westminster-abbey.org/accessibility",
+          "note": "Acceso sin escalones y bucles de inducción."
+        },
+        "schools": {
+          "url": "https://www.westminster-abbey.org/learning/schools",
+          "note": "Programa escolar con actividades curriculares; consultar disponibilidad."
+        },
+        "coordinatesStatus": "reference-sourced-entrance-pending",
+        "status": "partial",
+        "recheckBeforeTravel": true
+      },
+      "locationReference": {
+        "latitude": 51.4994,
+        "longitude": -0.127367,
+        "source": "https://www.wikidata.org/wiki/Q5933",
+        "sourceNote": "Wikidata cita National Heritage List for England",
+        "reviewedOn": "2026-11-30",
+        "purpose": "reference-only",
+        "entranceVerified": false
+      }
+    },
+    {
+      "id": "tour-eiffel",
+      "destination": "paris",
+      "name": "Torre Eiffel",
+      "status": "pending-review",
+      "summary": "Estructura metálica construida para la Exposición Universal de París de 1889, conmemorativa del centenario de la Revolución francesa.",
+      "officialUrl": "https://www.toureiffel.paris/es/el-monumento/exposicion-universal",
+      "sources": [
+        {
+          "url": "https://www.toureiffel.paris/es/el-monumento/exposicion-universal",
+          "scope": "Exposición Universal"
+        },
+        {
+          "url": "https://www.toureiffel.paris/en/the-monument/key-figures",
+          "scope": "Contexto histórico"
+        }
+      ],
+      "educationalTask": "Dibuja una celosía triangular y explica cómo contribuye a la rigidez.",
+      "durationMinutesSuggestion": 60,
+      "durationNote": "Estimación pedagógica de ITINERA; no duración oficial.",
+      "reviewedOn": "2026-11-30",
+      "contentStatus": "partial-official-sources-alfa11",
+      "pending": [
+        "Accesibilidad y condiciones de grupos",
+        "Ilustración original",
+        "Contrastar punto exacto de entrada y encuentro; no usar la referencia como entrada"
+      ],
+      "practicalReview": {
+        "date": "2026-11-30",
+        "accessibility": {
+          "url": "https://www.toureiffel.paris/en/faq/spot/why-top-not-accessible-people-reduced-mobility",
+          "note": "Movilidad reducida: acceso por ascensor hasta segunda planta, no cima."
+        },
+        "schools": {
+          "url": "https://www.toureiffel.paris/en/teachers",
+          "note": "Consultar entradas de grupo y requisitos de documentación en la página docente."
+        },
+        "coordinatesStatus": "reference-sourced-entrance-pending",
+        "status": "partial",
+        "recheckBeforeTravel": true
+      },
+      "locationReference": {
+        "latitude": 48.858222,
+        "longitude": 2.2945,
+        "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+        "sourceNote": "Wikipedia; contraste con https://mapcarta.com/24855630/Map",
+        "reviewedOn": "2026-11-30",
+        "purpose": "reference-only",
+        "entranceVerified": false
+      }
+    },
+    {
+      "id": "orsay",
+      "destination": "paris",
+      "name": "Museo de Orsay",
+      "status": "pending-review",
+      "summary": "El museo ocupa una antigua estación ferroviaria diseñada por Victor Laloux e inaugurada para la Exposición Universal de 1900.",
+      "officialUrl": "https://www.musee-orsay.fr/en/node/385/architecture",
+      "sources": [
+        {
+          "url": "https://www.musee-orsay.fr/en/node/385/architecture",
+          "scope": "Historia o identificación del monumento"
+        }
+      ],
+      "educationalTask": "Compara las funciones de una estación y un museo; identifica qué elementos estructurales pueden conservarse.",
+      "durationMinutesSuggestion": 120,
+      "durationNote": "Estimación pedagógica de ITINERA; no duración oficial.",
+      "reviewedOn": "2026-11-30",
+      "contentStatus": "partial-official-sources-alfa12",
+      "pending": [
+        "Accesibilidad y condiciones para grupos",
+        "Ilustración original",
+        "Revisión final por superadministrador",
+        "Contrastar punto exacto de entrada y encuentro; no usar la referencia como entrada"
+      ],
+      "practicalReview": {
+        "date": "2026-11-30",
+        "accessibility": {
+          "url": "https://www.musee-orsay.fr/en/articles/accessibility-services-296252",
+          "note": "Servicios sensoriales y acceso prioritario con justificante."
+        },
+        "schools": {
+          "url": "https://www.musee-orsay.fr/en/articles/groups-practical-information-281928",
+          "note": "Consultar reservas y acceso de grupos; obras pueden modificar entradas."
+        },
+        "coordinatesStatus": "reference-sourced-entrance-pending",
+        "status": "partial",
+        "recheckBeforeTravel": true
+      },
+      "locationReference": {
+        "latitude": 48.859972,
+        "longitude": 2.326527,
+        "source": "https://www.wikidata.org/wiki/Q23402",
+        "sourceNote": "Wikidata cita la web del museo",
+        "reviewedOn": "2026-11-30",
+        "purpose": "reference-only",
+        "entranceVerified": false
+      }
+    },
+    {
+      "id": "pantheon",
+      "destination": "roma",
+      "name": "Panteón",
+      "status": "pending-review",
+      "summary": "El templo original fue impulsado por Agripa entre 27 y 25 a. C. Tras sufrir daños, fue restaurado bajo Adriano entre 118 y 125.",
+      "officialUrl": "https://direzionemuseiroma.cultura.gov.it/en/pantheon/historical-background/",
+      "sources": [
+        {
+          "url": "https://direzionemuseiroma.cultura.gov.it/en/pantheon/historical-background/",
+          "scope": "Historia o identificación del monumento"
+        }
+      ],
+      "educationalTask": "Dibuja un esquema de la cúpula y explica cómo se transmiten las cargas.",
+      "durationMinutesSuggestion": 45,
+      "durationNote": "Estimación pedagógica de ITINERA; no duración oficial.",
+      "reviewedOn": "2026-11-30",
+      "contentStatus": "partial-official-sources-alfa12",
+      "pending": [
+        "Accesibilidad y condiciones para grupos",
+        "Ilustración original",
+        "Revisión final por superadministrador",
+        "Contrastar punto exacto de entrada y encuentro; no usar la referencia como entrada"
+      ],
+      "practicalReview": {
+        "date": "2026-11-30",
+        "accessibility": {
+          "url": "https://direzionemuseiroma.cultura.gov.it/en/pantheon/",
+          "note": "Consultar sección de accesibilidad y confirmar recorrido concreto."
+        },
+        "schools": {
+          "url": "https://direzionemuseiroma.cultura.gov.it/en/pantheon/",
+          "note": "Presentar relación oficial de estudiantes y docentes firmada por el centro."
+        },
+        "coordinatesStatus": "reference-sourced-entrance-pending",
+        "status": "partial",
+        "recheckBeforeTravel": true
+      },
+      "locationReference": {
+        "latitude": 41.8986,
+        "longitude": 12.4768,
+        "source": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+        "sourceNote": "Contraste con https://www.latlong.net/place/pantheon-rome-rm-italy-23399.html",
+        "reviewedOn": "2026-11-30",
+        "purpose": "reference-only",
+        "entranceVerified": false
+      }
+    },
+    {
+      "id": "foro-romano",
+      "destination": "roma",
+      "name": "Foro Romano",
+      "status": "pending-review",
+      "summary": "El Foro Romano forma parte del parque arqueológico del Coliseo. Las excavaciones sistemáticas comenzaron tras la unificación italiana.",
+      "officialUrl": "https://colosseo.it/en/area/the-roman-forum/?from=lts",
+      "sources": [
+        {
+          "url": "https://colosseo.it/en/area/the-roman-forum/?from=lts",
+          "scope": "Historia o identificación del monumento"
+        }
+      ],
+      "educationalTask": "Identifica tres restos y distingue observaciones de hipótesis sobre su uso original.",
+      "durationMinutesSuggestion": 90,
+      "durationNote": "Estimación pedagógica de ITINERA; no duración oficial.",
+      "reviewedOn": "2026-11-30",
+      "contentStatus": "partial-official-sources-alfa12",
+      "pending": [
+        "Accesibilidad y condiciones para grupos",
+        "Ilustración original",
+        "Revisión final por superadministrador",
+        "Contrastar punto exacto de entrada y encuentro; no usar la referencia como entrada"
+      ],
+      "practicalReview": {
+        "date": "2026-11-30",
+        "accessibility": {
+          "url": "https://colosseo.it/en/visit/the-park-for-all-services/",
+          "note": "Paneles táctiles disponibles; confirmar itinerario sobre terreno irregular."
+        },
+        "schools": {
+          "url": "https://colosseo.it/es/2024/10/aviso-compra-de-entradas-para-grupos-o-comitivas-escolares/",
+          "note": "Consultar modalidad Forum Pass Super y condiciones escolares vigentes."
+        },
+        "coordinatesStatus": "reference-sourced-entrance-pending",
+        "status": "partial",
+        "recheckBeforeTravel": true
+      },
+      "locationReference": {
+        "latitude": 41.892464,
+        "longitude": 12.485325,
+        "source": "https://www.latlong.net/place/pantheon-rome-rm-italy-23399.html",
+        "sourceNote": "Referencia cartográfica secundaria del Foro Romano",
+        "reviewedOn": "2026-11-30",
+        "purpose": "reference-only",
+        "entranceVerified": false
+      }
+    },
+    {
+      "id": "templo-diana",
+      "destination": "merida",
+      "name": "Templo de Diana",
+      "status": "pending-review",
+      "summary": "Conocido popularmente como Templo de Diana desde el siglo XVII, el edificio estuvo dedicado a Roma y al emperador. Se encuentra en la calle Romero Leal.",
+      "officialUrl": "https://www.consorciomerida.org/node/65",
+      "sources": [
+        {
+          "url": "https://www.consorciomerida.org/node/65",
+          "scope": "Historia o identificación del monumento"
+        }
+      ],
+      "educationalTask": "Explica por qué el nombre popular de un monumento puede diferir de su función histórica.",
+      "durationMinutesSuggestion": 30,
+      "durationNote": "Estimación pedagógica de ITINERA; no duración oficial.",
+      "reviewedOn": "2026-11-30",
+      "contentStatus": "partial-official-sources-alfa12",
+      "pending": [
+        "Accesibilidad y condiciones para grupos",
+        "Ilustración original",
+        "Revisión final por superadministrador",
+        "Contrastar punto exacto de entrada y encuentro; no usar la referencia como entrada"
+      ],
+      "practicalReview": {
+        "date": "2026-11-30",
+        "accessibility": {
+          "url": "https://www.consorciomerida.org/conjunto/visita",
+          "note": "Consultar accesibilidad y distinguir exterior de recinto."
+        },
+        "schools": {
+          "url": "https://www.consorciomerida.org/node/138",
+          "note": "Visita escolar bajo supervisión del profesorado."
+        },
+        "coordinatesStatus": "reference-sourced-entrance-pending",
+        "status": "partial",
+        "recheckBeforeTravel": true
+      },
+      "locationReference": {
+        "latitude": 38.916561,
+        "longitude": -6.344336,
+        "source": "https://whc.unesco.org/en/list/664/maps",
+        "sourceNote": "UNESCO 664-020",
+        "reviewedOn": "2026-11-30",
+        "purpose": "reference-only",
+        "entranceVerified": false
+      }
+    },
+    {
+      "id": "puente-romano",
+      "destination": "merida",
+      "name": "Puente Romano",
+      "status": "pending-review",
+      "summary": "El puente romano cruza el Guadiana. Su acceso desde el centro histórico está en la plaza de Roma y el Consorcio indica que la visita es libre.",
+      "officialUrl": "https://www.consorciomerida.org/node/46",
+      "sources": [
+        {
+          "url": "https://www.consorciomerida.org/node/46",
+          "scope": "Historia o identificación del monumento"
+        }
+      ],
+      "educationalTask": "Dibuja un arco y señala cómo transmite las cargas a los apoyos.",
+      "durationMinutesSuggestion": 30,
+      "durationNote": "Estimación pedagógica de ITINERA; no duración oficial.",
+      "reviewedOn": "2026-11-30",
+      "contentStatus": "partial-official-sources-alfa12",
+      "pending": [
+        "Accesibilidad y condiciones para grupos",
+        "Ilustración original",
+        "Revisión final por superadministrador",
+        "Contrastar punto exacto de entrada y encuentro; no usar la referencia como entrada"
+      ],
+      "practicalReview": {
+        "date": "2026-11-30",
+        "accessibility": {
+          "url": "https://www.consorciomerida.org/conjunto/visita",
+          "note": "Confirmar pavimento y recorrido accesible; no se certifica accesibilidad integral."
+        },
+        "schools": {
+          "url": "https://www.consorciomerida.org/node/46",
+          "note": "Visita libre fuera de recinto; organizar supervisión del grupo."
+        },
+        "coordinatesStatus": "reference-sourced-entrance-pending",
+        "status": "partial",
+        "recheckBeforeTravel": true
+      },
+      "locationReference": {
+        "latitude": 38.914953,
+        "longitude": -6.346869,
+        "source": "https://whc.unesco.org/en/list/664/maps",
+        "sourceNote": "UNESCO 664-004: conjunto presa, puente y alcazaba",
+        "reviewedOn": "2026-11-30",
+        "purpose": "reference-only",
+        "entranceVerified": false
+      }
+    }
+  ]
+}

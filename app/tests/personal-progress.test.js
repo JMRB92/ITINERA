@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {progressStore} from '../core/personal-progress.js';import {readFileSync} from 'node:fs';
+const memory=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
+test('persistencia y separación de ámbitos',()=>{const s=memory();progressStore(s,'student',['a','b']).save(['b']);assert.deepEqual(progressStore(s,'student',['a','b']).read(),['b']);assert.deepEqual(progressStore(s,'family',['a','b']).read(),[])});
+test('rechaza entradas ajenas y duplicadas sin alterar copia',()=>{const p=progressStore(memory(),'catalog',['a']);p.save(['a']);assert.throws(()=>p.save(['b']));assert.throws(()=>p.save(['a','a']));assert.deepEqual(p.read(),['a']);p.clear();assert.deepEqual(p.read(),[])});
+test('catálogo real disponible y recursos offline',()=>{const d=JSON.parse(readFileSync('data/monuments/index.json'));assert.equal(d.places.length,12);progressStore(memory(),'monuments',d.places.map(x=>x.id));assert.match(readFileSync('sw.js','utf8'),/data\/monuments\/index.json/);});

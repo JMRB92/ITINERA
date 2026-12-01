@@ -1,0 +1,8 @@
+OK matriz y SVG: https://example.org/viaje/#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+OK matriz y SVG: https://example.org/viaje/familias/#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+OK matriz y SVG: https://example.org/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/viaje/#cccccccccccccccccccccccccccccccc
+Traceback (most recent call last):
+  File "/mnt/data/ITINERA-alfa12/ITINERA-alfa11/tests/qr-decode.py", line 18, in <module>
+    assert cv2.QRCodeDetector().detectAndDecode(im)[0]==link,link
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: https://example.invalid/itinera/viaje/#ce3ac7609d5887c5846b33865f4332c5

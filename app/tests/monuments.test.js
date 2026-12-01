@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const d=JSON.parse(readFileSync('data/monuments/index.json','utf8'));
+test('conserva los doce monumentos y cuatro destinos',()=>{assert.equal(d.places.length,12);assert.equal(new Set(d.places.map(x=>x.id)).size,12);assert.equal(new Set(d.places.map(x=>x.destination)).size,4);});
+test('cuatro fichas con fuentes oficiales y estado parcial',()=>{const p=d.places.filter(x=>x.contentStatus==='partial-official-sources');assert.equal(p.length,4);for(const x of p){assert.ok(x.summary&&x.educationalTask&&x.pending.length);assert.equal(x.status,'pending-review');assert.ok(x.sources.every(s=>['islamicworld.britishmuseum.org','www.louvre.fr','presse.louvre.fr','colosseo.it','www.consorciomerida.org'].includes(new URL(s.url).hostname)));}});
