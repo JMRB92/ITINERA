@@ -1,5 +1,5 @@
 import {initializeTestEnvironment,assertFails,assertSucceeds} from '@firebase/rules-unit-testing';
-import {doc,getDoc,setDoc,updateDoc,collection,getDocs,query,where,serverTimestamp,deleteDoc,writeBatch} from 'firebase/firestore';
+import {doc,getDoc,setDoc,updateDoc,collection,getDocs,query,where,serverTimestamp,deleteDoc,writeBatch,deleteField} from 'firebase/firestore';
 import {readFileSync} from 'node:fs';
 const env=await initializeTestEnvironment({projectId:'demo-itinera',firestore:{host:'127.0.0.1',port:8080,rules:readFileSync('firestore.rules','utf8')}});
 try{
@@ -78,16 +78,28 @@ try{
  console.log('5 comprobaciones de identidad del perfil');
  const publicTrip={id:'pub',centerId:'c',ownerId:'a',title:'Visita',type:'día',start:'2027-01-01',end:'2027-01-01',destinations:[{city:'Roma',country:'IT',timezone:'Europe/Rome'}],modules:['portada','familias','cuaderno'],status:'draft',members:{},revision:0};
  await env.withSecurityRulesDisabled(async ctx=>setDoc(doc(ctx.firestore(),'trips','pub'),publicTrip));
- const payload={tripId:'pub',audience:'student',revision:0,enabled:true,expiresAt:new Date(Date.now()+3600000),data:{title:publicTrip.title,type:publicTrip.type,start:publicTrip.start,end:publicTrip.end,destinations:publicTrip.destinations,modules:['portada','cuaderno'],audience:'student'}};
+ const payload={tripId:'pub',audience:'student',revision:1,enabled:true,expiresAt:new Date(Date.now()+3600000),data:{title:publicTrip.title,type:publicTrip.type,start:publicTrip.start,end:publicTrip.end,destinations:publicTrip.destinations,modules:['portada','cuaderno'],audience:'student'}};
  const cap=(u,c='a'.repeat(32))=>doc(d(u),'publicAccess',c);
- await assertFails(setDoc(cap('b'),payload));await assertFails(setDoc(cap(null),payload));
- await assertFails(setDoc(cap('a'),{...payload,expiresAt:new Date(Date.now()-1000)}));
- await assertFails(setDoc(cap('a'),{...payload,data:{...payload.data,ownerId:'a'}}));
- await assertSucceeds(setDoc(cap('a'),payload));await assertSucceeds(getDoc(cap(null)));
- await assertFails(getDocs(collection(d(null),'publicAccess')));
+ const tripRef=u=>doc(d(u),'trips','pub');
+ const pair=(u,student=payload, family={...payload,audience:'family',data:{...payload.data,audience:'family',modules:['portada','familias']}},codes={student:'a'.repeat(32),family:'b'.repeat(32)})=>{
+  const batch=writeBatch(d(u));batch.set(cap(u,codes.student),student);batch.set(cap(u,codes.family),family);batch.update(tripRef(u),{status:'published',revision:student.revision,publication:codes});return batch.commit();
+ };
+ await assertFails(setDoc(cap('a'),payload));
+ await assertFails(pair('b'));await assertFails(pair('e'));await assertFails(pair(null));
+ await assertFails(pair('a',{...payload,expiresAt:new Date(Date.now()-1000)}));
+ await assertFails(pair('a',{...payload,data:{...payload.data,ownerId:'a'}}));
+ await assertFails(pair('a',payload,{...payload,audience:'family',data:{...payload.data,audience:'family'}}));
+ await assertFails(updateDoc(tripRef('a'),{status:'published',revision:1,publication:{student:'a'.repeat(32),family:'b'.repeat(32)}}));
+ await assertSucceeds(pair('a'));
+ await assertSucceeds(getDoc(cap(null)));await assertSucceeds(getDoc(cap(null,'b'.repeat(32))));
+ await assertFails(getDoc(tripRef(null)));await assertFails(getDocs(collection(d(null),'publicAccess')));
  await assertFails(updateDoc(cap('b'),{enabled:false}));await assertSucceeds(updateDoc(cap('a'),{enabled:false}));await assertFails(getDoc(cap(null)));
- await assertFails(updateDoc(cap('a'),{enabled:true}));
- await assertSucceeds(setDoc(cap('a','b'.repeat(32)),payload));await assertSucceeds(updateDoc(doc(d('a'),'trips','pub'),{title:'Cambio',revision:1}));await assertFails(getDoc(cap(null,'b'.repeat(32))));
- console.log('14 comprobaciones adicionales de publicación');
+ await assertSucceeds(getDoc(cap('a')));await assertFails(updateDoc(cap('a'),{enabled:true}));
+ await assertSucceeds(getDoc(cap(null,'b'.repeat(32))));
+ await assertFails(updateDoc(tripRef('a'),{title:'Cambio',revision:2}));
+ await assertFails(updateDoc(tripRef('b'),{status:'draft',revision:2}));
+ await assertSucceeds(updateDoc(tripRef('a'),{status:'draft',revision:2,publication:deleteField()}));
+ await assertFails(getDoc(cap(null,'b'.repeat(32))));
+ await assertSucceeds(updateDoc(tripRef('a'),{title:'Cambio',revision:3}));
+ console.log('24 comprobaciones adicionales de publicación atómica');
 }finally{await env.cleanup();}
-
