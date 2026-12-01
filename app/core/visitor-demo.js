@@ -1,3 +1,5 @@
+import {config} from './firebase-config.js';
+import {connect} from './firebase-client.js';
 import {compactTrip,visitorData} from './compact.js';
 import {mountVisitor} from './visitor-ui.js';
 // Synthetic, local fixture for acceptance testing only. No Firebase reads, no user data.
@@ -8,4 +10,11 @@ if(typeof document!=='undefined'&&['student','family'].includes(document.body.da
  const audience=document.body.dataset.audience;const status=document.getElementById('visitor-status');status.textContent=`Demostración interna sin conexión a Firebase. Código de prueba: ${DEMO_CODES[audience]}`;
  document.getElementById('visitor-demo-note').hidden=false;
  mountVisitor({code:document.getElementById('code'),button:document.querySelector('#visitor-submit-wrap button'),status:document.getElementById('visitor-result-status'),out:document.getElementById('visitor-results'),audience,lookup:demoLookup,hash:location.hash});
+}
+
+if(typeof document!=='undefined'&&config&&['student','family'].includes(document.body.dataset.audience)&&new URLSearchParams(location.search).get('demo')!=='1'){
+ const status=document.getElementById('visitor-status');
+ try{const api=await connect();status.textContent='Introduce el código facilitado por tu profesor.';
+ mountVisitor({code:document.getElementById('code'),button:document.querySelector('#visitor-submit-wrap button'),status:document.getElementById('visitor-result-status'),out:document.getElementById('visitor-results'),audience:document.body.dataset.audience,lookup:api.lookupPublic,hash:location.hash});
+ }catch{status.textContent='Servicio temporalmente no disponible.';}
 }
