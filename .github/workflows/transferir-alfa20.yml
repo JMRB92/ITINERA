@@ -17,7 +17,7 @@ jobs:
     if: github.repository == 'JMRB92/ITINERA' && (github.ref == 'refs/heads/validation/full-alfa20' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'validation/full-alfa20'))
     permissions:
       contents: write
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       source_commit: ${{ steps.transfer.outputs.source_commit }}
     steps:
@@ -41,7 +41,8 @@ jobs:
                   assert not stat.S_ISLNK(i.external_attr >> 16)
               z.extractall('extracted')
           PY
-          mapfile -t roots < <(find extracted -name package.json -not -path '*/node_modules/*')
+          mapfile -t roots < <(find extracted -mindepth 2 -maxdepth 2 -name package.json)
+          printf "Raíces de aplicación: %s\n" "${roots[@]}"
           test "${#roots[@]}" -eq 1
           src="$(dirname "${roots[0]}")"
           test -f "$src/firestore.rules"
@@ -58,7 +59,8 @@ jobs:
           fi
           rm -rf extracted
           # Conservar flujos históricos en app, sin activarlos.
-          git add app
+          git add -f app
+          git diff --cached --stat
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --cached --quiet; then
@@ -74,7 +76,7 @@ jobs:
       fail-fast: false
       matrix:
         suite: [local, firestore, browser]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
