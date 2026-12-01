@@ -74,7 +74,37 @@ service cloud.firestore {
    allow create: if admin() && request.resource.data.keys().hasOnly(['actorUid','kind','targetId','at']) && request.resource.data.actorUid == request.auth.uid && request.resource.data.kind in ['center.save','teacher.save'] && request.resource.data.targetId is string && request.resource.data.targetId.matches('^[A-Za-z0-9_-]{1,128}$') && request.resource.data.at == request.time && linkedTarget(request.resource.data.kind,request.resource.data.targetId,id);
    allow update, delete: if false;
   }
-  // Public access stays closed until atomic publication and payload rules are tested.
+  // Each audience gets an independent unguessable capability. No public collection queries.
+  function publicationOwner(t) { return owner(get(/databases/$(database)/documents/trips/$(t)).data); }
+  function publicOwnerActive(t) {
+   let trip = get(/databases/$(database)/documents/trips/$(t)).data;
+   let p = get(/databases/$(database)/documents/users/$(trip.ownerId)).data;
+   return p.uid == trip.ownerId && p.role == 'teacher' && p.active == true && p.centerId == trip.centerId && get(/databases/$(database)/documents/centers/$(trip.centerId)).data.active == true;
+  }
+  function validPublicRecord(v, code) {
+   let trip = get(/databases/$(database)/documents/trips/$(v.tripId)).data;
+   return code.matches('^[a-f0-9]{32}
+  match /{document=**} { allow read, write: if false; }
+ }
+}
+) && v.keys().hasOnly(['tripId','audience','expiresAt','enabled','data','revision']) &&
+    v.audience in ['student','family'] && v.enabled == true && v.expiresAt is timestamp && v.expiresAt > request.time && v.expiresAt <= request.time + duration.value(366,'d') &&
+    trip.status == 'draft' && v.revision == trip.get('revision',0) && v.data is map && v.data.keys().hasOnly(['title','start','end','type','destinations','modules','audience','itinerary']) &&
+    v.data.title == trip.title && v.data.start == trip.start && v.data.end == trip.end && v.data.type == trip.type && v.data.destinations == trip.destinations &&
+    v.data.audience == v.audience && v.data.modules is list && v.data.modules.toSet().difference(trip.modules.toSet()).size() == 0 &&
+    !v.data.modules.hasAny(['contactos','documentación','personalizado']) &&
+    (v.audience != 'family' || !v.data.modules.hasAny(['cuaderno','gymkana','cuestionarios'])) &&
+    (v.audience != 'student' || !v.data.modules.hasAny(['familias'])) &&
+    (!('itinerary' in v.data) || (v.data.modules.hasAny(['itinerario']) && v.data.itinerary == trip.get('itinerary',[])));
+  }
+  match /publicAccess/{code} {
+   allow get: if resource.data.enabled == true && request.time < resource.data.expiresAt && publicOwnerActive(resource.data.tripId);
+   allow list: if false;
+   allow create: if signed() && publicationOwner(request.resource.data.tripId) && validPublicRecord(request.resource.data,code);
+   allow update: if signed() && publicationOwner(resource.data.tripId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['enabled']) && request.resource.data.enabled == false;
+   allow delete: if signed() && publicationOwner(resource.data.tripId);
+  }
+
   match /{document=**} { allow read, write: if false; }
  }
 }
