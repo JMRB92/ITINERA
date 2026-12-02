@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [local, firestore, browser]
+        suite: [local, firestore, browser, connected]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: '22'
       - uses: actions/setup-java@v4
-        if: matrix.suite == 'firestore'
+        if: matrix.suite == 'firestore' || matrix.suite == 'connected'
         with:
           distribution: temurin
           java-version: '21'
@@ -59,6 +59,15 @@ jobs:
           pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
           python tests/browser.py 2>&1 | tee ../evidence/browser.log
+      - name: Navegador conectado a Firebase
+        if: matrix.suite == 'connected'
+        working-directory: app
+        run: |
+          set -o pipefail
+          npm install --no-save --package-lock=false firebase-tools@14.6.0
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          npx --no-install firebase emulators:exec --only auth,firestore --project demo-itinera 'python tests/browser-connected.py' 2>&1 | tee ../evidence/connected.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
