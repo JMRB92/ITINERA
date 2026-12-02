@@ -11,8 +11,12 @@ export async function connect(){
  if(!config)throw new Error('Servicio aún no configurado.');
  const base='https://www.gstatic.com/firebasejs/10.14.1/';
  const [app,auth,db]=await Promise.all(['firebase-app.js','firebase-auth.js','firebase-firestore.js'].map(x=>import(base+x)));
- const instance=app.initializeApp(config), a=auth.getAuth(instance), d=db.getFirestore(instance);
- if(emulator){if(!['localhost','127.0.0.1'].includes(location.hostname))throw new Error('Emulador solo local');auth.connectAuthEmulator(a,'http://127.0.0.1:9099');db.connectFirestoreEmulator(d,'127.0.0.1',8080);}
+ const instance=app.initializeApp(config);
+ return createClient(auth,db,instance,{useEmulator:emulator});
+}
+export async function createClient(auth,db,instance,{useEmulator=false}={}){
+ const a=auth.getAuth(instance),d=db.getFirestore(instance);
+ if(useEmulator){if(typeof location!=='undefined'&&!['localhost','127.0.0.1'].includes(location.hostname))throw new Error('Emulador solo local');auth.connectAuthEmulator(a,'http://127.0.0.1:9099');db.connectFirestoreEmulator(d,'127.0.0.1',8080);}
  await auth.setPersistence(a,auth.inMemoryPersistence);
  let current=null;
  const list=async name=>(await db.getDocsFromServer(db.collection(d,name))).docs.map(x=>({...x.data(),id:x.id}));
