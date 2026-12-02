@@ -50,7 +50,7 @@ jobs:
         run: |
           set -o pipefail
           npm install --no-save --package-lock=false firebase@11.6.1 @firebase/rules-unit-testing@4.0.1 firebase-tools@14.6.0 2>&1 | tee ../evidence/install.log
-          npx --no-install firebase emulators:exec --only firestore --project demo-itinera 'node validation/rules.mjs' 2>&1 | tee ../evidence/firestore.log
+          npx --no-install firebase emulators:exec --only auth,firestore --project demo-itinera 'node validation/rules.mjs && node validation/client-integration.mjs' 2>&1 | tee ../evidence/firestore.log
       - name: Navegador
         if: matrix.suite == 'browser'
         working-directory: app
