@@ -9,5 +9,5 @@ export const firebaseWebConfig = Object.freeze({
   appId: "1:314391408650:web:f80f3f9cd76bbe72a6eff3"
 });
 export const productionEnabled = false;
-export const config = productionEnabled ? firebaseWebConfig : null;
-export const emulator = false;
+export const emulator = typeof location !== 'undefined' && ['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('emulator') === '1';
+export const config = emulator ? Object.freeze({projectId:'demo-itinera',apiKey:'demo-key',authDomain:'demo-itinera.firebaseapp.com'}) : productionEnabled ? firebaseWebConfig : null;
