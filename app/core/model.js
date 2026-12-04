@@ -1,3 +1,4 @@
+import {moduleContent} from './module-content.js';
 import {normalizeItinerary} from './itinerary.js';
 export const VERSION='1.00 Alfa 20';
 export const TYPES=['multipaís','erasmus','intercambio','día','empresa','fin de curso','deporte','senderismo','idiomas','ciencia'];
@@ -12,6 +13,7 @@ export function validateTrip(t){
  if(!date(t.start)||!date(t.end)||t.end<t.start)errors.push('fechas inválidas');
  if(!Array.isArray(t.destinations)||!t.destinations.length||!t.destinations.every(d=>d&&typeof d.city==='string'&&d.city.trim()&&typeof d.country==='string'&&/^[A-Z]{2}$/.test(d.country)&&typeof d.timezone==='string'&&validZone(d.timezone)))errors.push('destinos inválidos');
  if(!Array.isArray(t.modules)||!t.modules.every(m=>MODULES.includes(m))||new Set(t.modules).size!==t.modules.length)errors.push('módulos inválidos');
+ if(t.content!==undefined){try{moduleContent(t.content,t.modules);}catch(e){errors.push(e.message);}}
  if(t.itinerary!==undefined){try{normalizeItinerary(t.itinerary,t);}catch(e){errors.push(e.message);}}
  if(!['draft','published','archived'].includes(t.status))errors.push('estado inválido');
  return errors;
