@@ -1,3 +1,4 @@
+import {renderModuleText} from './module-content.js';
 import {programPdf,familyPdf} from './pdf-export.js';
 import {currentActivity} from './travel-tools.js';
 import {checkedPublicData} from './compact.js';
@@ -8,7 +9,7 @@ export function renderVisitor(container,data,audience,now=Date.now()){
  const add=(parent,tag,text)=>{const el=doc.createElement(tag);el.textContent=text;parent.append(el);return el;};
  add(container,'h2',value.title);add(container,'p',`${value.start} — ${value.end}`);
  add(container,'p',value.destinations.map(d=>`${d.city} (${d.country})`).join(' · '));
- const sections=add(container,'h3','Apartados de la excursión');const list=doc.createElement('ul');for(const m of value.modules)add(list,'li',m);container.append(list);
+ const sections=add(container,'h3','Apartados de la excursión');const list=doc.createElement('ul');for(const m of value.modules)add(list,'li',m);container.append(list);for(const m of value.modules){if(value.content?.[m]){add(container,'h3',m);renderModuleText(doc,container,value.content[m]);}}
  if(value.itinerary){const timeline=currentActivity(value.itinerary,now);add(container,'h3','Actividad actual y siguiente');add(container,'p',timeline.current.length?'En curso: '+timeline.current.map(a=>a.title).join(' · '):'No hay actividades en curso.');add(container,'p',timeline.next?'Siguiente: '+timeline.next.date+' · '+timeline.next.time+' · '+timeline.next.title:'No hay próximas actividades.');add(container,'h3','Itinerario');for(const day of value.itinerary){add(container,'h4',day.date);for(const a of day.activities)add(container,'p',`${a.time} · ${a.title} (${a.duration} min; ${a.zone})`);}}
  if(value.modules.includes('mapa')){add(container,'h3','Mapa de destinos');for(const d of value.destinations){const a=add(container,'a','Ver '+d.city+' en el mapa');a.href='https://www.openstreetmap.org/search?query='+encodeURIComponent(d.city+', '+d.country);a.target='_blank';a.rel='noopener noreferrer';container.append(doc.createElement('p'));}}
  if(value.modules.includes('descargas')||value.modules.includes('itinerario')){const b=add(container,'button','Descargar programa PDF');b.type='button';b.onclick=()=>{try{const bytes=(audience==='family'?familyPdf:programPdf)(value);const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));const a=doc.createElement('a');a.href=url;a.download='programa-itinera.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch{add(container,'p','No se pudo generar el programa.');}};}
