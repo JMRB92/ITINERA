@@ -1,6 +1,6 @@
 import {moduleContent} from './module-content.js';
 import {normalizeItinerary} from './itinerary.js';
-export const VERSION='1.00 Alfa 20';
+export const VERSION='1.00 BETA 1';
 export const TYPES=['multipaís','erasmus','intercambio','día','empresa','fin de curso','deporte','senderismo','idiomas','ciencia'];
 export const MODULES=['portada','presentación','itinerario','mapa','visitas','alojamiento','vuelos','autobuses','trenes','metro','comidas','meteorología','equipaje','normas','contactos','emergencias','moneda','idioma','documentación','avisos','actividades','gymkanas','cuestionarios','cuaderno','evaluación','familias','descargas','cultura','práctica','personalizado'];
 const id=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,128}$/.test(x);
