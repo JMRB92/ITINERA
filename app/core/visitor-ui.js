@@ -1,3 +1,4 @@
+import {unlockJournal} from './encrypted-journal.js';
 import {renderInteractive} from './interactive-modules.js';
 import {renderModuleText} from './module-content.js';
 import {programPdf,familyPdf} from './pdf-export.js';
@@ -17,6 +18,18 @@ export function renderVisitor(container,data,audience,now=Date.now()){
  if(value.modules.includes('meteorología')||value.modules.includes('práctica')){add(container,'h3','Hora en destino');for(const d of value.destinations)add(container,'p',d.city+': '+localTime(d.timezone,now));}
  if(value.modules.includes('equipaje')){const section=doc.createElement('section');add(section,'h3','Lista de equipaje');for(const item of ESSENTIALS){const l=doc.createElement('label'),c=doc.createElement('input');c.type='checkbox';l.append(c,' '+item);section.append(l,doc.createElement('br'));}container.append(section);}
  if(value.modules.includes('moneda')){const section=doc.createElement('section');add(section,'h3','Conversor de moneda');const amount=doc.createElement('input'),rate=doc.createElement('input');for(const [field,label] of [[amount,'Importe'],[rate,'Cambio por unidad (manual)']]){field.type='number';field.min='0';field.step='any';const l=doc.createElement('label');l.append(label,field);section.append(l);}const result=add(section,'p','Introduce un tipo de cambio actualizado.');const btn=add(section,'button','Convertir');btn.type='button';btn.onclick=()=>{try{if(!amount.value||!rate.value)throw Error('Introduce ambos datos');result.textContent=String(convertMoney(Number(amount.value),Number(rate.value)));}catch(e){result.textContent=e.message;}};container.append(section);}
+ if(audience==='student'&&value.modules.includes('cuaderno')){
+ const section=doc.createElement('section');add(section,'h3','Mi cuaderno de viaje');add(section,'p','Diario cifrado en este dispositivo. No se envía al centro.');const consent=doc.createElement('input');consent.type='checkbox';const label=add(section,'label','');label.append(consent,' Uso un dispositivo personal');const pass=doc.createElement('input');pass.type='password';pass.placeholder='Contraseña de al menos 12 caracteres';pass.setAttribute('aria-label','Contraseña del cuaderno');section.append(pass);
+ const status=add(section,'p','Bloqueado');const actions=doc.createElement('div');actions.hidden=true;let store=null,busy=false;
+ const field=(name,type)=>{const l=add(actions,'label',name);const input=doc.createElement(type==='textarea'?'textarea':'input');if(type!=='textarea')input.type=type;l.append(input);return input;};
+ const date=field('Fecha','date'),place=field('Lugar','text'),note=field('Experiencia','textarea'),reflection=field('Reflexión','textarea');date.value=value.start;const entries=doc.createElement('div');actions.append(entries);
+ const render=()=>{entries.replaceChildren();for(const e of store.read()){add(entries,'h4',e.date+' · '+e.place);renderModuleText(doc,entries,e.note);renderModuleText(doc,entries,e.reflection);}};
+ const btn=(host,title,fn)=>{const b=add(host,'button',title);b.type='button';b.onclick=async()=>{if(busy)return;busy=true;try{await fn();}catch(e){status.textContent=e.message;}finally{busy=false;}};};
+ btn(section,'Abrir cuaderno',async()=>{if(!consent.checked)throw Error('Confirma que es un dispositivo personal');const password=pass.value;pass.value='';store?.lock();store=null;actions.hidden=true;const opened=await unlockJournal(localStorage,password);if(!section.isConnected){opened.lock();return;}store=opened;actions.hidden=false;render();status.textContent='Cuaderno abierto';});
+ btn(actions,'Guardar entrada',async()=>{await store.add({date:date.value,place:place.value,note:note.value,reflection:reflection.value});note.value='';reflection.value='';render();});
+ btn(actions,'Exportar diario',()=>{const url=URL.createObjectURL(new Blob([store.export()],{type:'application/json'}));const a=doc.createElement('a');a.href=url;a.download='cuaderno.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+ btn(actions,'Bloquear',()=>{store?.lock();store=null;entries.replaceChildren();note.value='';reflection.value='';actions.hidden=true;status.textContent='Bloqueado';});section.append(actions);container.append(section);
+ }
  container.hidden=false;return true;
 }
 // Injection point for a future verified read-only backend. No backend is enabled in Alfa 10.
