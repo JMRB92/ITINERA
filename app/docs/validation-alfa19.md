@@ -1,0 +1,1 @@
+Alfa 19: 299/299 Node. Poppler extrajo los programas y dossier; OpenCV decodificó los dos carteles demo desde PDF renderizado a 150 dpi. Sin acceso real ni prueba de navegador. No se cierran tareas maestras adicionales.

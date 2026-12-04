@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import {initializeApp,deleteApp} from 'firebase/app';
+import * as auth from 'firebase/auth';
+import * as db from 'firebase/firestore';
+import {initializeTestEnvironment} from '@firebase/rules-unit-testing';
+import {readFileSync} from 'node:fs';
+import {createClient} from '../core/firebase-client.js';
+const projectId='demo-itinera';
+const env=await initializeTestEnvironment({projectId,firestore:{host:'127.0.0.1',port:8080,rules:readFileSync('firestore.rules','utf8')}});
+const apps=[];
+async function client(name){
+ const app=initializeApp({projectId,apiKey:'demo-key',authDomain:'demo-itinera.firebaseapp.com'},name);apps.push(app);
+ return {app,api:await createClient(auth,db,app,{useEmulator:true})};
+}
+try{
+ const teacher=await client('teacher'),admin=await client('admin'),visitor=await client('visitor');
+ const password='Demo-only-123456';
+ const t=(await auth.createUserWithEmailAndPassword(auth.getAuth(teacher.app),'teacher@example.test',password)).user.uid;
+ const a=(await auth.createUserWithEmailAndPassword(auth.getAuth(admin.app),'admin@example.test',password)).user.uid;
+ await teacher.api.logout();await admin.api.logout();
+ await env.withSecurityRulesDisabled(async ctx=>{const d=ctx.firestore();await db.setDoc(db.doc(d,'users',a),{uid:a,role:'superadmin',active:true,name:'Admin'});});
+ await assert.rejects(teacher.api.login('teacher@example.test',password,'teacher'));
+ await admin.api.login('admin@example.test',password,'admin');
+ await admin.api.saveCenter({id:'c',name:'Centro de prueba',active:true});
+ await admin.api.saveTeacher({uid:t,centerId:'c',name:'Docente',active:true});
+ await assert.rejects(teacher.api.login('teacher@example.test',password,'admin'));
+ await teacher.api.login('teacher@example.test',password,'teacher');
+ await teacher.api.createTrip({title:'Roma de prueba',type:'día',start:'2027-04-01',end:'2027-04-01',destinations:[{city:'Roma',country:'IT',timezone:'Europe/Rome'}],modules:['portada','familias','cuaderno']});
+ const [trip]=await teacher.api.teacherList();assert.equal(trip.status,'draft');
+ const codes=await teacher.api.publishTrip(trip.id,0,Date.now()+3600000,true);
+ const student=codes.find(x=>x.audience==='student').code,family=codes.find(x=>x.audience==='family').code;
+ assert.notEqual(student,family);
+ assert.equal((await teacher.api.teacherList())[0].status,'published');
+ assert.equal((await teacher.api.publicationCodes(trip.id)).length,2);
+ assert.ok((await visitor.api.lookupPublic(student,'student')).modules.includes('cuaderno'));
+ assert.ok(!(await visitor.api.lookupPublic(family,'family')).modules.includes('cuaderno'));
+ assert.equal(await visitor.api.lookupPublic(student,'family'),null);
+ await teacher.api.revokePublic(student);
+ await assert.rejects(visitor.api.lookupPublic(student,'student'));
+ assert.ok(await visitor.api.lookupPublic(family,'family'));
+ await teacher.api.unpublishTrip(trip.id,1);
+ await assert.rejects(visitor.api.lookupPublic(family,'family'));
+ assert.equal((await teacher.api.teacherList())[0].status,'draft');
+ await assert.rejects(teacher.api.publishTrip(trip.id,2,Date.now()-1000,true));
+ const fresh=await teacher.api.publishTrip(trip.id,2,Date.now()+3600000,true);
+ await env.withSecurityRulesDisabled(async ctx=>{await db.updateDoc(db.doc(ctx.firestore(),'publicAccess',fresh[0].code),{expiresAt:db.Timestamp.fromMillis(Date.now()-1000)});});
+ await assert.rejects(visitor.api.lookupPublic(fresh[0].code,fresh[0].audience));
+ await teacher.api.logout();await assert.rejects(teacher.api.teacherList());
+ console.log('OK: Auth, administración auditada, creación, publicación, recuperación, audiencias, revocación, retirada, caducidad y cierre de sesión');
+}finally{await Promise.all(apps.map(deleteApp));await env.cleanup();}

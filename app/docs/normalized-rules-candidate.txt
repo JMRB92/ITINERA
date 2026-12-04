@@ -1,0 +1,9 @@
+Propuesta no desplegable por sí sola. Dentro de match /trips/{id}, validar cada documento individual. Escritura deshabilitada hasta definir activación atómica de revisiones, integridad de manifiesto y migración.
+match /revisions/{rev}/days/{day} {
+ allow read, write: if false;
+ function validDay(v) { return v.keys().hasOnly(['date','order','count']) && v.date == day && v.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') && v.order is int && v.order >= 0 && v.order < 60 && v.count is int && v.count >= 0 && v.count <= 40; }
+ match /activities/{activity} {
+  allow read, write: if false;
+  function validItem(v) { return v.keys().hasOnly(['title','time','zone','duration','order']) && v.order is int && v.order >= 0 && v.order < 40 && validActivity({'title':v.title,'time':v.time,'zone':v.zone,'duration':v.duration}); }
+ }
+}

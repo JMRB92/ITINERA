@@ -1,0 +1,1069 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "londres-3",
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "destination": "londres",
+      "trip": {
+        "title": "Londres · 3 días",
+        "type": "fin de curso",
+        "start": "2027-04-05",
+        "end": "2027-04-07",
+        "destinations": [
+          {
+            "city": "Londres",
+            "country": "GB",
+            "timezone": "Europe/London"
+          }
+        ],
+        "modules": [
+          "portada",
+          "itinerario",
+          "mapa",
+          "visitas",
+          "normas",
+          "emergencias"
+        ],
+        "itinerary": [
+          {
+            "date": "2027-04-05",
+            "activities": [
+              {
+                "title": "Visita propuesta: British Museum",
+                "time": "09:00",
+                "duration": 120,
+                "zone": "Europe/London"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/London"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-06",
+            "activities": [
+              {
+                "title": "Visita propuesta: Tower Bridge",
+                "time": "09:00",
+                "duration": 60,
+                "zone": "Europe/London"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/London"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-07",
+            "activities": [
+              {
+                "title": "Visita propuesta: Abadía de Westminster",
+                "time": "09:00",
+                "duration": 75,
+                "zone": "Europe/London"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/London"
+              }
+            ]
+          }
+        ]
+      },
+      "reviewNote": "Programa orientativo sin reservas, desplazamientos ni horarios de apertura comprobados. Requiere aprobación del superadministrador."
+    },
+    {
+      "id": "londres-4",
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "destination": "londres",
+      "trip": {
+        "title": "Londres · 4 días",
+        "type": "fin de curso",
+        "start": "2027-04-05",
+        "end": "2027-04-08",
+        "destinations": [
+          {
+            "city": "Londres",
+            "country": "GB",
+            "timezone": "Europe/London"
+          }
+        ],
+        "modules": [
+          "portada",
+          "itinerario",
+          "mapa",
+          "visitas",
+          "normas",
+          "emergencias"
+        ],
+        "itinerary": [
+          {
+            "date": "2027-04-05",
+            "activities": [
+              {
+                "title": "Visita propuesta: British Museum",
+                "time": "09:00",
+                "duration": 120,
+                "zone": "Europe/London"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/London"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-06",
+            "activities": [
+              {
+                "title": "Visita propuesta: Tower Bridge",
+                "time": "09:00",
+                "duration": 60,
+                "zone": "Europe/London"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/London"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-07",
+            "activities": [
+              {
+                "title": "Visita propuesta: Abadía de Westminster",
+                "time": "09:00",
+                "duration": 75,
+                "zone": "Europe/London"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/London"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-08",
+            "activities": [
+              {
+                "title": "Taller de observación del patrimonio y trabajo de campo (lugar por confirmar)",
+                "time": "09:30",
+                "duration": 90,
+                "zone": "Europe/London"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/London"
+              }
+            ]
+          }
+        ]
+      },
+      "reviewNote": "Programa orientativo sin reservas, desplazamientos ni horarios de apertura comprobados. Requiere aprobación del superadministrador."
+    },
+    {
+      "id": "londres-5",
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "destination": "londres",
+      "trip": {
+        "title": "Londres · 5 días",
+        "type": "fin de curso",
+        "start": "2027-04-05",
+        "end": "2027-04-09",
+        "destinations": [
+          {
+            "city": "Londres",
+            "country": "GB",
+            "timezone": "Europe/London"
+          }
+        ],
+        "modules": [
+          "portada",
+          "itinerario",
+          "mapa",
+          "visitas",
+          "normas",
+          "emergencias"
+        ],
+        "itinerary": [
+          {
+            "date": "2027-04-05",
+            "activities": [
+              {
+                "title": "Visita propuesta: British Museum",
+                "time": "09:00",
+                "duration": 120,
+                "zone": "Europe/London"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/London"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-06",
+            "activities": [
+              {
+                "title": "Visita propuesta: Tower Bridge",
+                "time": "09:00",
+                "duration": 60,
+                "zone": "Europe/London"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/London"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-07",
+            "activities": [
+              {
+                "title": "Visita propuesta: Abadía de Westminster",
+                "time": "09:00",
+                "duration": 75,
+                "zone": "Europe/London"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/London"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-08",
+            "activities": [
+              {
+                "title": "Taller de observación del patrimonio y trabajo de campo (lugar por confirmar)",
+                "time": "09:30",
+                "duration": 90,
+                "zone": "Europe/London"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/London"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-09",
+            "activities": [
+              {
+                "title": "Taller de observación del patrimonio y trabajo de campo (lugar por confirmar)",
+                "time": "09:30",
+                "duration": 90,
+                "zone": "Europe/London"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/London"
+              }
+            ]
+          }
+        ]
+      },
+      "reviewNote": "Programa orientativo sin reservas, desplazamientos ni horarios de apertura comprobados. Requiere aprobación del superadministrador."
+    },
+    {
+      "id": "paris-3",
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "destination": "paris",
+      "trip": {
+        "title": "París · 3 días",
+        "type": "fin de curso",
+        "start": "2027-04-05",
+        "end": "2027-04-07",
+        "destinations": [
+          {
+            "city": "París",
+            "country": "FR",
+            "timezone": "Europe/Paris"
+          }
+        ],
+        "modules": [
+          "portada",
+          "itinerario",
+          "mapa",
+          "visitas",
+          "normas",
+          "emergencias"
+        ],
+        "itinerary": [
+          {
+            "date": "2027-04-05",
+            "activities": [
+              {
+                "title": "Visita propuesta: Museo del Louvre",
+                "time": "09:00",
+                "duration": 150,
+                "zone": "Europe/Paris"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Paris"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-06",
+            "activities": [
+              {
+                "title": "Visita propuesta: Torre Eiffel",
+                "time": "09:00",
+                "duration": 60,
+                "zone": "Europe/Paris"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Paris"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-07",
+            "activities": [
+              {
+                "title": "Visita propuesta: Museo de Orsay",
+                "time": "09:00",
+                "duration": 120,
+                "zone": "Europe/Paris"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Paris"
+              }
+            ]
+          }
+        ]
+      },
+      "reviewNote": "Programa orientativo sin reservas, desplazamientos ni horarios de apertura comprobados. Requiere aprobación del superadministrador."
+    },
+    {
+      "id": "paris-4",
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "destination": "paris",
+      "trip": {
+        "title": "París · 4 días",
+        "type": "fin de curso",
+        "start": "2027-04-05",
+        "end": "2027-04-08",
+        "destinations": [
+          {
+            "city": "París",
+            "country": "FR",
+            "timezone": "Europe/Paris"
+          }
+        ],
+        "modules": [
+          "portada",
+          "itinerario",
+          "mapa",
+          "visitas",
+          "normas",
+          "emergencias"
+        ],
+        "itinerary": [
+          {
+            "date": "2027-04-05",
+            "activities": [
+              {
+                "title": "Visita propuesta: Museo del Louvre",
+                "time": "09:00",
+                "duration": 150,
+                "zone": "Europe/Paris"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Paris"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-06",
+            "activities": [
+              {
+                "title": "Visita propuesta: Torre Eiffel",
+                "time": "09:00",
+                "duration": 60,
+                "zone": "Europe/Paris"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Paris"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-07",
+            "activities": [
+              {
+                "title": "Visita propuesta: Museo de Orsay",
+                "time": "09:00",
+                "duration": 120,
+                "zone": "Europe/Paris"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Paris"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-08",
+            "activities": [
+              {
+                "title": "Taller de observación del patrimonio y trabajo de campo (lugar por confirmar)",
+                "time": "09:30",
+                "duration": 90,
+                "zone": "Europe/Paris"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Paris"
+              }
+            ]
+          }
+        ]
+      },
+      "reviewNote": "Programa orientativo sin reservas, desplazamientos ni horarios de apertura comprobados. Requiere aprobación del superadministrador."
+    },
+    {
+      "id": "paris-5",
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "destination": "paris",
+      "trip": {
+        "title": "París · 5 días",
+        "type": "fin de curso",
+        "start": "2027-04-05",
+        "end": "2027-04-09",
+        "destinations": [
+          {
+            "city": "París",
+            "country": "FR",
+            "timezone": "Europe/Paris"
+          }
+        ],
+        "modules": [
+          "portada",
+          "itinerario",
+          "mapa",
+          "visitas",
+          "normas",
+          "emergencias"
+        ],
+        "itinerary": [
+          {
+            "date": "2027-04-05",
+            "activities": [
+              {
+                "title": "Visita propuesta: Museo del Louvre",
+                "time": "09:00",
+                "duration": 150,
+                "zone": "Europe/Paris"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Paris"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-06",
+            "activities": [
+              {
+                "title": "Visita propuesta: Torre Eiffel",
+                "time": "09:00",
+                "duration": 60,
+                "zone": "Europe/Paris"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Paris"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-07",
+            "activities": [
+              {
+                "title": "Visita propuesta: Museo de Orsay",
+                "time": "09:00",
+                "duration": 120,
+                "zone": "Europe/Paris"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Paris"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-08",
+            "activities": [
+              {
+                "title": "Taller de observación del patrimonio y trabajo de campo (lugar por confirmar)",
+                "time": "09:30",
+                "duration": 90,
+                "zone": "Europe/Paris"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Paris"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-09",
+            "activities": [
+              {
+                "title": "Taller de observación del patrimonio y trabajo de campo (lugar por confirmar)",
+                "time": "09:30",
+                "duration": 90,
+                "zone": "Europe/Paris"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Paris"
+              }
+            ]
+          }
+        ]
+      },
+      "reviewNote": "Programa orientativo sin reservas, desplazamientos ni horarios de apertura comprobados. Requiere aprobación del superadministrador."
+    },
+    {
+      "id": "roma-3",
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "destination": "roma",
+      "trip": {
+        "title": "Roma · 3 días",
+        "type": "fin de curso",
+        "start": "2027-04-05",
+        "end": "2027-04-07",
+        "destinations": [
+          {
+            "city": "Roma",
+            "country": "IT",
+            "timezone": "Europe/Rome"
+          }
+        ],
+        "modules": [
+          "portada",
+          "itinerario",
+          "mapa",
+          "visitas",
+          "normas",
+          "emergencias"
+        ],
+        "itinerary": [
+          {
+            "date": "2027-04-05",
+            "activities": [
+              {
+                "title": "Visita propuesta: Coliseo",
+                "time": "09:00",
+                "duration": 90,
+                "zone": "Europe/Rome"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Rome"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-06",
+            "activities": [
+              {
+                "title": "Visita propuesta: Panteón",
+                "time": "09:00",
+                "duration": 45,
+                "zone": "Europe/Rome"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Rome"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-07",
+            "activities": [
+              {
+                "title": "Visita propuesta: Foro Romano",
+                "time": "09:00",
+                "duration": 90,
+                "zone": "Europe/Rome"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Rome"
+              }
+            ]
+          }
+        ]
+      },
+      "reviewNote": "Programa orientativo sin reservas, desplazamientos ni horarios de apertura comprobados. Requiere aprobación del superadministrador."
+    },
+    {
+      "id": "roma-4",
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "destination": "roma",
+      "trip": {
+        "title": "Roma · 4 días",
+        "type": "fin de curso",
+        "start": "2027-04-05",
+        "end": "2027-04-08",
+        "destinations": [
+          {
+            "city": "Roma",
+            "country": "IT",
+            "timezone": "Europe/Rome"
+          }
+        ],
+        "modules": [
+          "portada",
+          "itinerario",
+          "mapa",
+          "visitas",
+          "normas",
+          "emergencias"
+        ],
+        "itinerary": [
+          {
+            "date": "2027-04-05",
+            "activities": [
+              {
+                "title": "Visita propuesta: Coliseo",
+                "time": "09:00",
+                "duration": 90,
+                "zone": "Europe/Rome"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Rome"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-06",
+            "activities": [
+              {
+                "title": "Visita propuesta: Panteón",
+                "time": "09:00",
+                "duration": 45,
+                "zone": "Europe/Rome"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Rome"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-07",
+            "activities": [
+              {
+                "title": "Visita propuesta: Foro Romano",
+                "time": "09:00",
+                "duration": 90,
+                "zone": "Europe/Rome"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Rome"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-08",
+            "activities": [
+              {
+                "title": "Taller de observación del patrimonio y trabajo de campo (lugar por confirmar)",
+                "time": "09:30",
+                "duration": 90,
+                "zone": "Europe/Rome"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Rome"
+              }
+            ]
+          }
+        ]
+      },
+      "reviewNote": "Programa orientativo sin reservas, desplazamientos ni horarios de apertura comprobados. Requiere aprobación del superadministrador."
+    },
+    {
+      "id": "roma-5",
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "destination": "roma",
+      "trip": {
+        "title": "Roma · 5 días",
+        "type": "fin de curso",
+        "start": "2027-04-05",
+        "end": "2027-04-09",
+        "destinations": [
+          {
+            "city": "Roma",
+            "country": "IT",
+            "timezone": "Europe/Rome"
+          }
+        ],
+        "modules": [
+          "portada",
+          "itinerario",
+          "mapa",
+          "visitas",
+          "normas",
+          "emergencias"
+        ],
+        "itinerary": [
+          {
+            "date": "2027-04-05",
+            "activities": [
+              {
+                "title": "Visita propuesta: Coliseo",
+                "time": "09:00",
+                "duration": 90,
+                "zone": "Europe/Rome"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Rome"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-06",
+            "activities": [
+              {
+                "title": "Visita propuesta: Panteón",
+                "time": "09:00",
+                "duration": 45,
+                "zone": "Europe/Rome"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Rome"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-07",
+            "activities": [
+              {
+                "title": "Visita propuesta: Foro Romano",
+                "time": "09:00",
+                "duration": 90,
+                "zone": "Europe/Rome"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Rome"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-08",
+            "activities": [
+              {
+                "title": "Taller de observación del patrimonio y trabajo de campo (lugar por confirmar)",
+                "time": "09:30",
+                "duration": 90,
+                "zone": "Europe/Rome"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Rome"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-09",
+            "activities": [
+              {
+                "title": "Taller de observación del patrimonio y trabajo de campo (lugar por confirmar)",
+                "time": "09:30",
+                "duration": 90,
+                "zone": "Europe/Rome"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Rome"
+              }
+            ]
+          }
+        ]
+      },
+      "reviewNote": "Programa orientativo sin reservas, desplazamientos ni horarios de apertura comprobados. Requiere aprobación del superadministrador."
+    },
+    {
+      "id": "merida-0-5",
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "destination": "merida",
+      "trip": {
+        "title": "Mérida · Medio día",
+        "type": "día",
+        "start": "2027-04-05",
+        "end": "2027-04-05",
+        "destinations": [
+          {
+            "city": "Mérida",
+            "country": "ES",
+            "timezone": "Europe/Madrid"
+          }
+        ],
+        "modules": [
+          "portada",
+          "itinerario",
+          "mapa",
+          "visitas",
+          "normas",
+          "emergencias"
+        ],
+        "itinerary": [
+          {
+            "date": "2027-04-05",
+            "activities": [
+              {
+                "title": "Visita propuesta: Teatro Romano",
+                "time": "09:00",
+                "duration": 60,
+                "zone": "Europe/Madrid"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Madrid"
+              }
+            ]
+          }
+        ]
+      },
+      "reviewNote": "Programa orientativo sin reservas, desplazamientos ni horarios de apertura comprobados. Requiere aprobación del superadministrador."
+    },
+    {
+      "id": "merida-1",
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "destination": "merida",
+      "trip": {
+        "title": "Mérida · 1 días",
+        "type": "día",
+        "start": "2027-04-05",
+        "end": "2027-04-05",
+        "destinations": [
+          {
+            "city": "Mérida",
+            "country": "ES",
+            "timezone": "Europe/Madrid"
+          }
+        ],
+        "modules": [
+          "portada",
+          "itinerario",
+          "mapa",
+          "visitas",
+          "normas",
+          "emergencias"
+        ],
+        "itinerary": [
+          {
+            "date": "2027-04-05",
+            "activities": [
+              {
+                "title": "Visita propuesta: Teatro Romano",
+                "time": "09:00",
+                "duration": 60,
+                "zone": "Europe/Madrid"
+              },
+              {
+                "title": "Visita propuesta: Templo de Diana",
+                "time": "12:00",
+                "duration": 30,
+                "zone": "Europe/Madrid"
+              },
+              {
+                "title": "Visita propuesta: Puente Romano",
+                "time": "15:00",
+                "duration": 30,
+                "zone": "Europe/Madrid"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Madrid"
+              }
+            ]
+          }
+        ]
+      },
+      "reviewNote": "Programa orientativo sin reservas, desplazamientos ni horarios de apertura comprobados. Requiere aprobación del superadministrador."
+    },
+    {
+      "id": "merida-2",
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "destination": "merida",
+      "trip": {
+        "title": "Mérida · 2 días",
+        "type": "fin de curso",
+        "start": "2027-04-05",
+        "end": "2027-04-06",
+        "destinations": [
+          {
+            "city": "Mérida",
+            "country": "ES",
+            "timezone": "Europe/Madrid"
+          }
+        ],
+        "modules": [
+          "portada",
+          "itinerario",
+          "mapa",
+          "visitas",
+          "normas",
+          "emergencias"
+        ],
+        "itinerary": [
+          {
+            "date": "2027-04-05",
+            "activities": [
+              {
+                "title": "Visita propuesta: Teatro Romano",
+                "time": "09:00",
+                "duration": 60,
+                "zone": "Europe/Madrid"
+              },
+              {
+                "title": "Visita propuesta: Puente Romano",
+                "time": "12:00",
+                "duration": 30,
+                "zone": "Europe/Madrid"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Madrid"
+              }
+            ]
+          },
+          {
+            "date": "2027-04-06",
+            "activities": [
+              {
+                "title": "Visita propuesta: Templo de Diana",
+                "time": "09:00",
+                "duration": 30,
+                "zone": "Europe/Madrid"
+              },
+              {
+                "title": "Puesta en común y reflexión didáctica (lugar por confirmar)",
+                "time": "12:30",
+                "duration": 30,
+                "zone": "Europe/Madrid"
+              }
+            ]
+          }
+        ]
+      },
+      "reviewNote": "Programa orientativo sin reservas, desplazamientos ni horarios de apertura comprobados. Requiere aprobación del superadministrador."
+    }
+  ],
+  "plannedDestinations": [
+    "Londres",
+    "París",
+    "Roma",
+    "Mérida"
+  ]
+}

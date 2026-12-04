@@ -1,0 +1,8 @@
+import {journalEntry,exportJournal,quizOf,grade,surveyStats} from './learning.js';
+const key='itinera:personal:17';
+export function personalStore(storage){
+ function read(){const raw=storage.getItem(key);if(!raw)return [];if(raw.length>1500000)throw Error('Copia demasiado grande');const v=JSON.parse(raw);return JSON.parse(exportJournal(v));}
+ return {read,add(e){const next=[...read(),journalEntry(e.date,e.place,e.note,e.reflection)];const raw=exportJournal(next);if(raw.length>1500000)throw Error('Copia demasiado grande');storage.setItem(key,raw);return next;},remove(i){const v=read();if(!Number.isInteger(i)||i<0||i>=v.length)throw Error('Entrada inexistente');v.splice(i,1);storage.setItem(key,exportJournal(v));return v;},clear(){storage.removeItem(key);},export(){return exportJournal(read());}};
+}
+export function gymkhana(tasks,completed=[]){if(!Array.isArray(tasks)||tasks.length<1||tasks.length>100||tasks.some(t=>typeof t!=='string'||!t.trim()||t.length>500)||!Array.isArray(completed)||completed.some(i=>!Number.isInteger(i)||i<0||i>=tasks.length)||new Set(completed).size!==completed.length)throw Error('Gymkana inválida');return {total:tasks.length,done:completed.length,remaining:tasks.filter((_,i)=>!completed.includes(i))};}
+export function noticeList(items,audience,now=Date.now()){if(!['student','family'].includes(audience)||!Array.isArray(items)||!Number.isFinite(now))throw Error('Avisos inválidos');return items.filter(n=>n&&['student','family','all'].includes(n.audience)&&(n.audience===audience||n.audience==='all')&&typeof n.text==='string'&&n.text.trim()&&n.text.length<=1000&&Number.isFinite(n.start)&&Number.isFinite(n.end)&&n.start<=now&&now<n.end).map(n=>({text:n.text}));}

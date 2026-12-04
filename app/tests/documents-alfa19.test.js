@@ -1,0 +1,8 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {familyPdf,dossierPdf,demoPosterPdf} from '../core/pdf-export.js';import {demoLinks} from '../core/qr-preview.js';
+const trip=JSON.parse(readFileSync('data/templates/index.json')).templates[0].trip;
+const decode=b=>new TextDecoder().decode(b);const hex=s=>Buffer.from(s,'latin1').toString('hex');
+test('programa familias sin datos privados',()=>{const p=decode(familyPdf({...trip,ownerId:'SECRETO'}));assert.ok(p.includes(hex('Programa para familias')));assert.ok(!p.includes(hex('SECRETO')));});
+test('dossier con lista de preparación',()=>assert.ok(decode(dossierPdf(trip)).includes(hex('Confirmar reservas, transporte y accesibilidad.'))));
+test('carteles QR diferenciados y vectoriales',()=>{for(const x of demoLinks('https://example.invalid/itinera/profesor/')){const p=decode(demoPosterPdf(x.link,x.audience));assert.match(p,/ re f/);assert.ok(p.includes(hex(x.audience==='student'?'Alumnado':'Familias')));}});
+test('cartel rechaza audiencia incorrecta y acceso real',()=>{const x=demoLinks('https://example.invalid/itinera/profesor/')[0];assert.throws(()=>demoPosterPdf(x.link,'family'));assert.throws(()=>demoPosterPdf(x.link.replace('?demo=1',''),'student'));});
+test('controles de documentos conectados',()=>{const h=readFileSync('profesor/index.html','utf8'),js=readFileSync('core/learning-panel.js','utf8');for(const id of ['portable-family-save','portable-dossier-save','portable-qr-student','portable-qr-family'])assert.ok(h.includes(`id="${id}"`));assert.ok(js.includes('demoPosterPdf(link,audience)'));assert.ok(js.includes('familyPdf(trip)'));assert.ok(js.includes('dossierPdf(trip)'));});

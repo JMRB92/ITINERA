@@ -1,0 +1,1502 @@
+
+> itinera@1.0.0-alpha.15 test
+> node --test
+
+TAP version 13
+# Subtest: aceptación migración vacía
+ok 1 - aceptación migración vacía
+  ---
+  duration_ms: 31.748894
+  type: 'test'
+  ...
+# Subtest: aceptación migración multidestino
+ok 2 - aceptación migración multidestino
+  ---
+  duration_ms: 3.378748
+  type: 'test'
+  ...
+# Subtest: aceptación migración 60 días y 2400 actividades, orden y rechazo de corrupción
+ok 3 - aceptación migración 60 días y 2400 actividades, orden y rechazo de corrupción
+  ---
+  duration_ms: 3675.970843
+  type: 'test'
+  ...
+# Subtest: versión del paquete y núcleo coherentes
+ok 4 - versión del paquete y núcleo coherentes
+  ---
+  duration_ms: 0.401865
+  type: 'test'
+  ...
+# Subtest: centro normalizado y campos permitidos
+ok 5 - centro normalizado y campos permitidos
+  ---
+  duration_ms: 4.257975
+  type: 'test'
+  ...
+# Subtest: centro inválido {"id":"a/b","name":"Centro","active":true}
+ok 6 - centro inválido {"id":"a/b","name":"Centro","active":true}
+  ---
+  duration_ms: 0.50243
+  type: 'test'
+  ...
+# Subtest: centro inválido {"id":"a","name":" ","active":true}
+ok 7 - centro inválido {"id":"a","name":" ","active":true}
+  ---
+  duration_ms: 0.15133
+  type: 'test'
+  ...
+# Subtest: centro inválido {"id":"a","name":"Centro","active":"true"}
+ok 8 - centro inválido {"id":"a","name":"Centro","active":"true"}
+  ---
+  duration_ms: 0.137422
+  type: 'test'
+  ...
+# Subtest: perfil docente sin escalada ni contraseña
+ok 9 - perfil docente sin escalada ni contraseña
+  ---
+  duration_ms: 0.248908
+  type: 'test'
+  ...
+# Subtest: perfil inválido {"centerId":"z"}
+ok 10 - perfil inválido {"centerId":"z"}
+  ---
+  duration_ms: 0.168436
+  type: 'test'
+  ...
+# Subtest: perfil inválido {"centerId":"d"}
+ok 11 - perfil inválido {"centerId":"d"}
+  ---
+  duration_ms: 0.108833
+  type: 'test'
+  ...
+# Subtest: perfil inválido {"uid":"a/b"}
+ok 12 - perfil inválido {"uid":"a/b"}
+  ---
+  duration_ms: 0.162708
+  type: 'test'
+  ...
+# Subtest: perfil inválido {"name":""}
+ok 13 - perfil inválido {"name":""}
+  ---
+  duration_ms: 0.955689
+  type: 'test'
+  ...
+# Subtest: perfil inválido {"active":1}
+ok 14 - perfil inválido {"active":1}
+  ---
+  duration_ms: 0.502721
+  type: 'test'
+  ...
+# Subtest: perfil suspendido en centro inactivo
+ok 15 - perfil suspendido en centro inactivo
+  ---
+  duration_ms: 0.258171
+  type: 'test'
+  ...
+# Subtest: administrador activo
+ok 16 - administrador activo
+  ---
+  duration_ms: 0.21549
+  type: 'test'
+  ...
+# Subtest: administración denegada null
+ok 17 - administración denegada null
+  ---
+  duration_ms: 0.311369
+  type: 'test'
+  ...
+# Subtest: administración denegada {"uid":"a","active":true,"role":"teacher"}
+ok 18 - administración denegada {"uid":"a","active":true,"role":"teacher"}
+  ---
+  duration_ms: 0.09408
+  type: 'test'
+  ...
+# Subtest: administración denegada {"uid":"a","active":false,"role":"superadmin"}
+ok 19 - administración denegada {"uid":"a","active":false,"role":"superadmin"}
+  ---
+  duration_ms: 0.068399
+  type: 'test'
+  ...
+# Subtest: filtro combinado
+ok 20 - filtro combinado
+  ---
+  duration_ms: 0.240957
+  type: 'test'
+  ...
+# Subtest: profesor
+ok 21 - profesor
+  ---
+  duration_ms: 1.417284
+  type: 'test'
+  ...
+# Subtest: centro suspendido
+ok 22 - centro suspendido
+  ---
+  duration_ms: 0.241461
+  type: 'test'
+  ...
+# Subtest: sin centro
+ok 23 - sin centro
+  ---
+  duration_ms: 0.269807
+  type: 'test'
+  ...
+# Subtest: perfil suspendido
+ok 24 - perfil suspendido
+  ---
+  duration_ms: 0.162948
+  type: 'test'
+  ...
+# Subtest: sin perfil
+ok 25 - sin perfil
+  ---
+  duration_ms: 0.163314
+  type: 'test'
+  ...
+# Subtest: uid distinto
+ok 26 - uid distinto
+  ---
+  duration_ms: 0.129602
+  type: 'test'
+  ...
+# Subtest: escalada
+ok 27 - escalada
+  ---
+  duration_ms: 0.262277
+  type: 'test'
+  ...
+# Subtest: admin
+ok 28 - admin
+  ---
+  duration_ms: 1.381333
+  type: 'test'
+  ...
+# Subtest: admin en profesor
+ok 29 - admin en profesor
+  ---
+  duration_ms: 0.461728
+  type: 'test'
+  ...
+# Subtest: sin configuración no conecta
+ok 30 - sin configuración no conecta
+  ---
+  duration_ms: 1.534725
+  type: 'test'
+  ...
+# Subtest: legacy revision
+ok 31 - legacy revision
+  ---
+  duration_ms: 1.538637
+  type: 'test'
+  ...
+# Subtest: revision increment
+ok 32 - revision increment
+  ---
+  duration_ms: 1.150205
+  type: 'test'
+  ...
+# Subtest: stale rejected
+ok 33 - stale rejected
+  ---
+  duration_ms: 0.935853
+  type: 'test'
+  ...
+# Subtest: missing expected rejected
+ok 34 - missing expected rejected
+  ---
+  duration_ms: 0.298058
+  type: 'test'
+  ...
+# Subtest: invalid revision rejected
+ok 35 - invalid revision rejected
+  ---
+  duration_ms: 0.27879
+  type: 'test'
+  ...
+# Subtest: grant same center
+ok 36 - grant same center
+  ---
+  duration_ms: 0.587498
+  type: 'test'
+  ...
+# Subtest: other center denied
+ok 37 - other center denied
+  ---
+  duration_ms: 0.532841
+  type: 'test'
+  ...
+# Subtest: inactive denied
+ok 38 - inactive denied
+  ---
+  duration_ms: 0.281066
+  type: 'test'
+  ...
+# Subtest: editor cannot grant
+ok 39 - editor cannot grant
+  ---
+  duration_ms: 0.645141
+  type: 'test'
+  ...
+# Subtest: invalid role denied
+ok 40 - invalid role denied
+  ---
+  duration_ms: 1.342672
+  type: 'test'
+  ...
+# Subtest: self grant denied
+ok 41 - self grant denied
+  ---
+  duration_ms: 0.401562
+  type: 'test'
+  ...
+# Subtest: revoke
+ok 42 - revoke
+  ---
+  duration_ms: 0.287474
+  type: 'test'
+  ...
+# Subtest: transfer
+ok 43 - transfer
+  ---
+  duration_ms: 0.678408
+  type: 'test'
+  ...
+# Subtest: transfer nonmember denied
+ok 44 - transfer nonmember denied
+  ---
+  duration_ms: 5.642845
+  type: 'test'
+  ...
+# Subtest: transfer other center denied
+ok 45 - transfer other center denied
+  ---
+  duration_ms: 0.19576
+  type: 'test'
+  ...
+# Subtest: archived denied
+ok 46 - archived denied
+  ---
+  duration_ms: 0.133013
+  type: 'test'
+  ...
+# Subtest: history metadata only
+ok 47 - history metadata only
+  ---
+  duration_ms: 0.180384
+  type: 'test'
+  ...
+# Subtest: publicación compacta incluye itinerario depurado
+ok 48 - publicación compacta incluye itinerario depurado
+  ---
+  duration_ms: 38.824891
+  type: 'test'
+  ...
+# Subtest: familia excluye cuaderno y contactos
+ok 49 - familia excluye cuaderno y contactos
+  ---
+  duration_ms: 4.840464
+  type: 'test'
+  ...
+# Subtest: respeta módulo desactivado
+ok 50 - respeta módulo desactivado
+  ---
+  duration_ms: 1.527433
+  type: 'test'
+  ...
+# Subtest: acceso compacto válido
+ok 51 - acceso compacto válido
+  ---
+  duration_ms: 80.882166
+  type: 'test'
+  ...
+# Subtest: acceso cruzado denegado
+ok 52 - acceso cruzado denegado
+  ---
+  duration_ms: 21.134579
+  type: 'test'
+  ...
+# Subtest: acceso compacto caducado
+ok 53 - acceso compacto caducado
+  ---
+  duration_ms: 11.526586
+  type: 'test'
+  ...
+# Subtest: acceso compacto revocado
+ok 54 - acceso compacto revocado
+  ---
+  duration_ms: 10.588169
+  type: 'test'
+  ...
+# Subtest: QR matriz cuadrada
+ok 55 - QR matriz cuadrada
+  ---
+  duration_ms: 16.671438
+  type: 'test'
+  ...
+# Subtest: QR SVG local
+ok 56 - QR SVG local
+  ---
+  duration_ms: 12.059943
+  type: 'test'
+  ...
+# Subtest: QR rechaza enlaces inseguros
+ok 57 - QR rechaza enlaces inseguros
+  ---
+  duration_ms: 2.406347
+  type: 'test'
+  ...
+# Subtest: no emitir antes de revisar datos públicos
+ok 58 - no emitir antes de revisar datos públicos
+  ---
+  duration_ms: 0.347556
+  type: 'test'
+  ...
+# Subtest: no confiar en actor falsificado
+ok 59 - no confiar en actor falsificado
+  ---
+  duration_ms: 0.218485
+  type: 'test'
+  ...
+# Subtest: se rechaza campo privado en publicación manipulada
+ok 60 - se rechaza campo privado en publicación manipulada
+  ---
+  duration_ms: 10.117472
+  type: 'test'
+  ...
+# Subtest: se rechaza campo privado anidado en publicación manipulada
+ok 61 - se rechaza campo privado anidado en publicación manipulada
+  ---
+  duration_ms: 9.397386
+  type: 'test'
+  ...
+# Subtest: QR se emite para cada acceso real de prueba
+ok 62 - QR se emite para cada acceso real de prueba
+  ---
+  duration_ms: 22.756249
+  type: 'test'
+  ...
+# Subtest: directorio muestra solo docentes activos del mismo centro
+ok 63 - directorio muestra solo docentes activos del mismo centro
+  ---
+  duration_ms: 3.809857
+  type: 'test'
+  ...
+# Subtest: directorio no expone email ni auditoría
+ok 64 - directorio no expone email ni auditoría
+  ---
+  duration_ms: 1.734746
+  type: 'test'
+  ...
+# Subtest: directorio rechaza perfil no autorizado
+ok 65 - directorio rechaza perfil no autorizado
+  ---
+  duration_ms: 1.234214
+  type: 'test'
+  ...
+# Subtest: directorio rechaza centro desactivado
+ok 66 - directorio rechaza centro desactivado
+  ---
+  duration_ms: 0.347251
+  type: 'test'
+  ...
+# Subtest: directorio rechaza otro centro y suspensión
+ok 67 - directorio rechaza otro centro y suspensión
+  ---
+  duration_ms: 0.5336
+  type: 'test'
+  ...
+# Subtest: selección autorizada permite invitar y transferir en el núcleo local
+ok 68 - selección autorizada permite invitar y transferir en el núcleo local
+  ---
+  duration_ms: 0.957528
+  type: 'test'
+  ...
+# Subtest: 30 módulos configurables
+ok 69 - 30 módulos configurables
+  ---
+  duration_ms: 39.388848
+  type: 'test'
+  ...
+# Subtest: orden independiente
+ok 70 - orden independiente
+  ---
+  duration_ms: 0.371038
+  type: 'test'
+  ...
+# Subtest: límite de orden
+ok 71 - límite de orden
+  ---
+  duration_ms: 0.19984
+  type: 'test'
+  ...
+# Subtest: rechaza módulos duplicados
+ok 72 - rechaza módulos duplicados
+  ---
+  duration_ms: 0.343395
+  type: 'test'
+  ...
+# Subtest: diseño oficial
+ok 73 - diseño oficial
+  ---
+  duration_ms: 0.229631
+  type: 'test'
+  ...
+# Subtest: rechaza imagen externa
+ok 74 - rechaza imagen externa
+  ---
+  duration_ms: 0.144252
+  type: 'test'
+  ...
+# Subtest: rechaza colores arbitrarios
+ok 75 - rechaza colores arbitrarios
+  ---
+  duration_ms: 0.430762
+  type: 'test'
+  ...
+# Subtest: rechaza iconos arbitrarios
+ok 76 - rechaza iconos arbitrarios
+  ---
+  duration_ms: 0.229186
+  type: 'test'
+  ...
+# Subtest: diseño en borrador
+ok 77 - diseño en borrador
+  ---
+  duration_ms: 1.389341
+  type: 'test'
+  ...
+# Subtest: diseño conservado al duplicar
+ok 78 - diseño conservado al duplicar
+  ---
+  duration_ms: 1.547643
+  type: 'test'
+  ...
+# Subtest: diseño editable
+ok 79 - diseño editable
+  ---
+  duration_ms: 1.037065
+  type: 'test'
+  ...
+# Subtest: previsualización equivalente a proyección student
+ok 80 - previsualización equivalente a proyección student
+  ---
+  duration_ms: 2.063729
+  type: 'test'
+  ...
+# Subtest: previsualización equivalente a proyección family
+ok 81 - previsualización equivalente a proyección family
+  ---
+  duration_ms: 0.903263
+  type: 'test'
+  ...
+# Subtest: vista familias excluye diario
+ok 82 - vista familias excluye diario
+  ---
+  duration_ms: 0.579103
+  type: 'test'
+  ...
+# Subtest: plantilla no aprobada
+ok 83 - plantilla no aprobada
+  ---
+  duration_ms: 0.245035
+  type: 'test'
+  ...
+# Subtest: plantilla independiente
+ok 84 - plantilla independiente
+  ---
+  duration_ms: 0.768203
+  type: 'test'
+  ...
+# Subtest: copia temporal con debounce
+ok 85 - copia temporal con debounce
+  ---
+  duration_ms: 0.50291
+  type: 'test'
+  ...
+# Subtest: copia temporal se elimina al cerrar
+ok 86 - copia temporal se elimina al cerrar
+  ---
+  duration_ms: 0.362095
+  type: 'test'
+  ...
+# Subtest: catálogo de cuatro destinos válido
+ok 87 - catálogo de cuatro destinos válido
+  ---
+  duration_ms: 1.412415
+  type: 'test'
+  ...
+# Subtest: configuración no activa servicios
+ok 88 - configuración no activa servicios
+  ---
+  duration_ms: 0.451393
+  type: 'test'
+  ...
+# Subtest: hora en Roma y Londres
+ok 89 - hora en Roma y Londres
+  ---
+  duration_ms: 31.989643
+  type: 'test'
+  ...
+# Subtest: hora inexistente primavera
+ok 90 - hora inexistente primavera
+  ---
+  duration_ms: 0.828498
+  type: 'test'
+  ...
+# Subtest: hora ambigua otoño
+ok 91 - hora ambigua otoño
+  ---
+  duration_ms: 0.539779
+  type: 'test'
+  ...
+# Subtest: fecha inválida
+ok 92 - fecha inválida
+  ---
+  duration_ms: 0.279083
+  type: 'test'
+  ...
+# Subtest: normalización sin campos privados
+ok 93 - normalización sin campos privados
+  ---
+  duration_ms: 1.837949
+  type: 'test'
+  ...
+# Subtest: día fuera de viaje
+ok 94 - día fuera de viaje
+  ---
+  duration_ms: 0.268038
+  type: 'test'
+  ...
+# Subtest: día duplicado
+ok 95 - día duplicado
+  ---
+  duration_ms: 0.707447
+  type: 'test'
+  ...
+# Subtest: zona ajena
+ok 96 - zona ajena
+  ---
+  duration_ms: 0.254796
+  type: 'test'
+  ...
+# Subtest: duración cero
+ok 97 - duración cero
+  ---
+  duration_ms: 0.52759
+  type: 'test'
+  ...
+# Subtest: solapamiento internacional
+ok 98 - solapamiento internacional
+  ---
+  duration_ms: 1.364129
+  type: 'test'
+  ...
+# Subtest: actividades contiguas no solapan
+ok 99 - actividades contiguas no solapan
+  ---
+  duration_ms: 0.794793
+  type: 'test'
+  ...
+# Subtest: solapamiento tras medianoche
+ok 100 - solapamiento tras medianoche
+  ---
+  duration_ms: 0.814468
+  type: 'test'
+  ...
+# Subtest: reordenación inmutable
+ok 101 - reordenación inmutable
+  ---
+  duration_ms: 0.35965
+  type: 'test'
+  ...
+# Subtest: duplicar día independiente
+ok 102 - duplicar día independiente
+  ---
+  duration_ms: 1.512359
+  type: 'test'
+  ...
+# Subtest: duplicar a fecha ocupada
+ok 103 - duplicar a fecha ocupada
+  ---
+  duration_ms: 0.196607
+  type: 'test'
+  ...
+# Subtest: desplazar fecha y preservar hora
+ok 104 - desplazar fecha y preservar hora
+  ---
+  duration_ms: 0.393494
+  type: 'test'
+  ...
+# Subtest: salto año bisiesto
+ok 105 - salto año bisiesto
+  ---
+  duration_ms: 0.155062
+  type: 'test'
+  ...
+# Subtest: importar texto
+ok 106 - importar texto
+  ---
+  duration_ms: 0.807193
+  type: 'test'
+  ...
+# Subtest: importación informa línea inválida
+ok 107 - importación informa línea inválida
+  ---
+  duration_ms: 0.199569
+  type: 'test'
+  ...
+# Subtest: borrador persiste itinerario
+ok 108 - borrador persiste itinerario
+  ---
+  duration_ms: 2.82992
+  type: 'test'
+  ...
+# Subtest: duplicación conserva itinerario sin alias
+ok 109 - duplicación conserva itinerario sin alias
+  ---
+  duration_ms: 9.060888
+  type: 'test'
+  ...
+# Subtest: edición incluye itinerario
+ok 110 - edición incluye itinerario
+  ---
+  duration_ms: 5.911849
+  type: 'test'
+  ...
+# Subtest: itinerario privado no se proyecta automáticamente
+ok 111 - itinerario privado no se proyecta automáticamente
+  ---
+  duration_ms: 3.30911
+  type: 'test'
+  ...
+# Subtest: recuperación separada por usuario
+ok 112 - recuperación separada por usuario
+  ---
+  duration_ms: 1.213487
+  type: 'test'
+  ...
+# Subtest: recuperación caduca
+ok 113 - recuperación caduca
+  ---
+  duration_ms: 0.28072
+  type: 'test'
+  ...
+# Subtest: recuperación excluye credenciales y metadatos privados
+ok 114 - recuperación excluye credenciales y metadatos privados
+  ---
+  duration_ms: 0.4455
+  type: 'test'
+  ...
+# Subtest: borrar recuperación
+ok 115 - borrar recuperación
+  ---
+  duration_ms: 0.344706
+  type: 'test'
+  ...
+# Subtest: recuperación no guarda objetos arbitrarios dentro de campos de texto
+ok 116 - recuperación no guarda objetos arbitrarios dentro de campos de texto
+  ---
+  duration_ms: 0.558312
+  type: 'test'
+  ...
+# Subtest: recuperación elimina una copia manipulada
+ok 117 - recuperación elimina una copia manipulada
+  ---
+  duration_ms: 0.347696
+  type: 'test'
+  ...
+# Subtest: recuperación permite borrador incompleto de texto
+ok 118 - recuperación permite borrador incompleto de texto
+  ---
+  duration_ms: 0.451993
+  type: 'test'
+  ...
+# Subtest: doce referencias geográficas con fuente y sin confundirlas con entradas
+ok 119 - doce referencias geográficas con fuente y sin confundirlas con entradas
+  ---
+  duration_ms: 3.78903
+  type: 'test'
+  ...
+# Subtest: viaje multidestino
+ok 120 - viaje multidestino
+  ---
+  duration_ms: 21.872614
+  type: 'test'
+  ...
+# Subtest: fecha inexistente
+ok 121 - fecha inexistente
+  ---
+  duration_ms: 0.620492
+  type: 'test'
+  ...
+# Subtest: orden fechas
+ok 122 - orden fechas
+  ---
+  duration_ms: 0.36973
+  type: 'test'
+  ...
+# Subtest: zona horaria
+ok 123 - zona horaria
+  ---
+  duration_ms: 0.218344
+  type: 'test'
+  ...
+# Subtest: módulo duplicado
+ok 124 - módulo duplicado
+  ---
+  duration_ms: 0.398062
+  type: 'test'
+  ...
+# Subtest: sin destinos
+ok 125 - sin destinos
+  ---
+  duration_ms: 0.52426
+  type: 'test'
+  ...
+# Subtest: tipos
+ok 126 - tipos
+  ---
+  duration_ms: 0.252764
+  type: 'test'
+  ...
+# Subtest: módulos
+ok 127 - módulos
+  ---
+  duration_ms: 0.096201
+  type: 'test'
+  ...
+# Subtest: propietario publica
+ok 128 - propietario publica
+  ---
+  duration_ms: 0.441211
+  type: 'test'
+  ...
+# Subtest: editor publica autorizado
+ok 129 - editor publica autorizado
+  ---
+  duration_ms: 3.021716
+  type: 'test'
+  ...
+# Subtest: editor no elimina
+ok 130 - editor no elimina
+  ---
+  duration_ms: 3.003878
+  type: 'test'
+  ...
+# Subtest: colaborador avisa
+ok 131 - colaborador avisa
+  ---
+  duration_ms: 0.908103
+  type: 'test'
+  ...
+# Subtest: colaborador no edita
+ok 132 - colaborador no edita
+  ---
+  duration_ms: 0.148502
+  type: 'test'
+  ...
+# Subtest: otro centro denegado incluso con invitación
+ok 133 - otro centro denegado incluso con invitación
+  ---
+  duration_ms: 0.172327
+  type: 'test'
+  ...
+# Subtest: centro suspendido
+ok 134 - centro suspendido
+  ---
+  duration_ms: 145.992046
+  type: 'test'
+  ...
+# Subtest: profesor suspendido
+ok 135 - profesor suspendido
+  ---
+  duration_ms: 4.063831
+  type: 'test'
+  ...
+# Subtest: usuario sin sesión
+ok 136 - usuario sin sesión
+  ---
+  duration_ms: 0.11138
+  type: 'test'
+  ...
+# Subtest: profesor ajeno
+ok 137 - profesor ajeno
+  ---
+  duration_ms: 0.112477
+  type: 'test'
+  ...
+# Subtest: profesor no gestiona plantillas
+ok 138 - profesor no gestiona plantillas
+  ---
+  duration_ms: 0.074463
+  type: 'test'
+  ...
+# Subtest: admin gestiona plantillas
+ok 139 - admin gestiona plantillas
+  ---
+  duration_ms: 0.066743
+  type: 'test'
+  ...
+# Subtest: acceso vigente
+ok 140 - acceso vigente
+  ---
+  duration_ms: 0.095897
+  type: 'test'
+  ...
+# Subtest: acceso caducado exacto
+ok 141 - acceso caducado exacto
+  ---
+  duration_ms: 0.154829
+  type: 'test'
+  ...
+# Subtest: acceso revocado
+ok 142 - acceso revocado
+  ---
+  duration_ms: 0.048906
+  type: 'test'
+  ...
+# Subtest: audiencia inválida
+ok 143 - audiencia inválida
+  ---
+  duration_ms: 0.040402
+  type: 'test'
+  ...
+# Subtest: conserva los doce monumentos y cuatro destinos
+ok 144 - conserva los doce monumentos y cuatro destinos
+  ---
+  duration_ms: 0.850508
+  type: 'test'
+  ...
+# Subtest: cuatro fichas con fuentes oficiales y estado parcial
+ok 145 - cuatro fichas con fuentes oficiales y estado parcial
+  ---
+  duration_ms: 0.478779
+  type: 'test'
+  ...
+# Subtest: migración ida y vuelta sin pérdida
+ok 146 - migración ida y vuelta sin pérdida
+  ---
+  duration_ms: 147.639673
+  type: 'test'
+  ...
+# Subtest: rechaza revisión distinta
+ok 147 - rechaza revisión distinta
+  ---
+  duration_ms: 1.459508
+  type: 'test'
+  ...
+# Subtest: rechaza actividad huérfana
+ok 148 - rechaza actividad huérfana
+  ---
+  duration_ms: 1.303145
+  type: 'test'
+  ...
+# Subtest: rechaza actividad ausente
+ok 149 - rechaza actividad ausente
+  ---
+  duration_ms: 1.203909
+  type: 'test'
+  ...
+# Subtest: rechaza posición repetida
+ok 150 - rechaza posición repetida
+  ---
+  duration_ms: 1.230512
+  type: 'test'
+  ...
+# Subtest: valida actividad intermedia
+ok 151 - valida actividad intermedia
+  ---
+  duration_ms: 1.425148
+  type: 'test'
+  ...
+# Subtest: historial niega otro centro
+ok 152 - historial niega otro centro
+  ---
+  duration_ms: 0.627886
+  type: 'test'
+  ...
+# Subtest: historial conserva revisión
+ok 153 - historial conserva revisión
+  ---
+  duration_ms: 1.971813
+  type: 'test'
+  ...
+# Subtest: estimación de cuotas
+ok 154 - estimación de cuotas
+  ---
+  duration_ms: 0.859256
+  type: 'test'
+  ...
+# Subtest: cuota rechaza exceso
+ok 155 - cuota rechaza exceso
+  ---
+  duration_ms: 1.063592
+  type: 'test'
+  ...
+# Subtest: códigos independientes de 128 bits
+ok 156 - códigos independientes de 128 bits
+  ---
+  duration_ms: 6.814257
+  type: 'test'
+  ...
+# Subtest: enlaces diferenciados
+ok 157 - enlaces diferenciados
+  ---
+  duration_ms: 2.243143
+  type: 'test'
+  ...
+# Subtest: caducidad y revocación
+ok 158 - caducidad y revocación
+  ---
+  duration_ms: 3.018235
+  type: 'test'
+  ...
+# Subtest: no cruza audiencias
+ok 159 - no cruza audiencias
+  ---
+  duration_ms: 2.692322
+  type: 'test'
+  ...
+# Subtest: deniega publicación por colaborador
+ok 160 - deniega publicación por colaborador
+  ---
+  duration_ms: 3.637063
+  type: 'test'
+  ...
+# Subtest: deniega acceso vencido al emitir
+ok 161 - deniega acceso vencido al emitir
+  ---
+  duration_ms: 0.831543
+  type: 'test'
+  ...
+# Subtest: publicación y consulta por los tokens de ambos QR
+ok 162 - publicación y consulta por los tokens de ambos QR
+  ---
+  duration_ms: 185.628821
+  type: 'test'
+  ...
+# Subtest: registro sobrevive a reapertura del adaptador
+ok 163 - registro sobrevive a reapertura del adaptador
+  ---
+  duration_ms: 9.285907
+  type: 'test'
+  ...
+# Subtest: revocación bloquea las dos audiencias
+ok 164 - revocación bloquea las dos audiencias
+  ---
+  duration_ms: 8.367783
+  type: 'test'
+  ...
+# Subtest: regeneración invalida tokens previos
+ok 165 - regeneración invalida tokens previos
+  ---
+  duration_ms: 17.482426
+  type: 'test'
+  ...
+# Subtest: caducidad exacta
+ok 166 - caducidad exacta
+  ---
+  duration_ms: 8.743489
+  type: 'test'
+  ...
+# Subtest: revisión obsoleta no altera accesos
+ok 167 - revisión obsoleta no altera accesos
+  ---
+  duration_ms: 11.456638
+  type: 'test'
+  ...
+# Subtest: fallo de almacenamiento conserva publicación anterior
+ok 168 - fallo de almacenamiento conserva publicación anterior
+  ---
+  duration_ms: 15.613075
+  type: 'test'
+  ...
+# Subtest: no publica profesor suspendido
+ok 169 - no publica profesor suspendido
+  ---
+  duration_ms: 0.50101
+  type: 'test'
+  ...
+# Subtest: no publica sin revisión de contenido
+ok 170 - no publica sin revisión de contenido
+  ---
+  duration_ms: 7.024606
+  type: 'test'
+  ...
+# Subtest: migración rechaza campo extra en actividad
+ok 171 - migración rechaza campo extra en actividad
+  ---
+  duration_ms: 1.965792
+  type: 'test'
+  ...
+# Subtest: migración rechaza campo extra en día
+ok 172 - migración rechaza campo extra en día
+  ---
+  duration_ms: 0.967044
+  type: 'test'
+  ...
+# Subtest: migración rechaza campo extra en manifiesto
+ok 173 - migración rechaza campo extra en manifiesto
+  ---
+  duration_ms: 0.92642
+  type: 'test'
+  ...
+# Subtest: dos fichas nuevas contienen fuentes y pendientes explícitos
+ok 174 - dos fichas nuevas contienen fuentes y pendientes explícitos
+  ---
+  duration_ms: 0.782219
+  type: 'test'
+  ...
+# Subtest: no publica una excursión archivada
+ok 175 - no publica una excursión archivada
+  ---
+  duration_ms: 0.200885
+  type: 'test'
+  ...
+# Subtest: revoca aun con colaborador suspendido
+ok 176 - revoca aun con colaborador suspendido
+  ---
+  duration_ms: 7.567389
+  type: 'test'
+  ...
+# Subtest: revocación rechaza propietario suspendido
+ok 177 - revocación rechaza propietario suspendido
+  ---
+  duration_ms: 8.735603
+  type: 'test'
+  ...
+# Subtest: revocación rechaza otro profesor
+ok 178 - revocación rechaza otro profesor
+  ---
+  duration_ms: 6.546721
+  type: 'test'
+  ...
+# Subtest: propietario falsificado no revoca publicación ajena
+ok 179 - propietario falsificado no revoca publicación ajena
+  ---
+  duration_ms: 8.054354
+  type: 'test'
+  ...
+# Subtest: proyección no expone campos privados
+ok 180 - proyección no expone campos privados
+  ---
+  duration_ms: 14.092189
+  type: 'test'
+  ...
+# Subtest: familia no recibe cuaderno
+ok 181 - familia no recibe cuaderno
+  ---
+  duration_ms: 0.662778
+  type: 'test'
+  ...
+# Subtest: audiencia desconocida rechazada
+ok 182 - audiencia desconocida rechazada
+  ---
+  duration_ms: 0.838322
+  type: 'test'
+  ...
+# Subtest: miembros válidos
+ok 183 - miembros válidos
+  ---
+  duration_ms: 0.456922
+  type: 'test'
+  ...
+# Subtest: miembro otro centro
+ok 184 - miembro otro centro
+  ---
+  duration_ms: 0.41153
+  type: 'test'
+  ...
+# Subtest: miembro suspendido
+ok 185 - miembro suspendido
+  ---
+  duration_ms: 0.333491
+  type: 'test'
+  ...
+# Subtest: colaborador no publica
+ok 186 - colaborador no publica
+  ---
+  duration_ms: 0.292409
+  type: 'test'
+  ...
+# Subtest: publicación propietario
+ok 187 - publicación propietario
+  ---
+  duration_ms: 0.872677
+  type: 'test'
+  ...
+# Subtest: editor sin permiso no publica
+ok 188 - editor sin permiso no publica
+  ---
+  duration_ms: 1.171484
+  type: 'test'
+  ...
+# Subtest: creación ajena denegada
+ok 189 - creación ajena denegada
+  ---
+  duration_ms: 0.982705
+  type: 'test'
+  ...
+# Subtest: activo no booleano denegado
+ok 190 - activo no booleano denegado
+  ---
+  duration_ms: 0.353404
+  type: 'test'
+  ...
+# Subtest: acceso válido
+ok 191 - acceso válido
+  ---
+  duration_ms: 0.244649
+  type: 'test'
+  ...
+# Subtest: cruce audiencia denegado
+ok 192 - cruce audiencia denegado
+  ---
+  duration_ms: 0.554767
+  type: 'test'
+  ...
+# Subtest: revisión antigua denegada
+ok 193 - revisión antigua denegada
+  ---
+  duration_ms: 0.198131
+  type: 'test'
+  ...
+# Subtest: caducidad denegada
+ok 194 - caducidad denegada
+  ---
+  duration_ms: 0.114582
+  type: 'test'
+  ...
+# Subtest: borrador denegado
+ok 195 - borrador denegado
+  ---
+  duration_ms: 0.145705
+  type: 'test'
+  ...
+# Subtest: excursión distinta denegada
+ok 196 - excursión distinta denegada
+  ---
+  duration_ms: 0.126587
+  type: 'test'
+  ...
+# Subtest: QR de demostración resuelve rutas reales relativas a GitHub Pages
+ok 197 - QR de demostración resuelve rutas reales relativas a GitHub Pages
+  ---
+  duration_ms: 171.562171
+  type: 'test'
+  ...
+# Subtest: ambos QR apuntan al registro sintético de su audiencia
+ok 198 - ambos QR apuntan al registro sintético de su audiencia
+  ---
+  duration_ms: 724.988697
+  type: 'test'
+  ...
+# Subtest: modo QR normal rechaza consultas demo
+ok 199 - modo QR normal rechaza consultas demo
+  ---
+  duration_ms: 18.769239
+  type: 'test'
+  ...
+# Subtest: modo QR demo rechaza parámetros o tokens ajenos
+ok 200 - modo QR demo rechaza parámetros o tokens ajenos
+  ---
+  duration_ms: 0.224261
+  type: 'test'
+  ...
+# Subtest: no se generan QR de demostración con HTTP ni credenciales
+ok 201 - no se generan QR de demostración con HTTP ni credenciales
+  ---
+  duration_ms: 0.31663
+  type: 'test'
+  ...
+# Subtest: las doce fichas tienen contenido educativo y fuentes
+ok 202 - las doce fichas tienen contenido educativo y fuentes
+  ---
+  duration_ms: 1.174327
+  type: 'test'
+  ...
+# Subtest: repositorio candidato reconstruye días y actividades
+ok 203 - repositorio candidato reconstruye días y actividades
+  ---
+  duration_ms: 330.562758
+  type: 'test'
+  ...
+# Subtest: historial sobrevive a recrear adaptador
+ok 204 - historial sobrevive a recrear adaptador
+  ---
+  duration_ms: 6.742055
+  type: 'test'
+  ...
+# Subtest: rechaza edición obsoleta sin perder historia
+ok 205 - rechaza edición obsoleta sin perder historia
+  ---
+  duration_ms: 9.610876
+  type: 'test'
+  ...
+# Subtest: restaura como revisión nueva
+ok 206 - restaura como revisión nueva
+  ---
+  duration_ms: 6.655416
+  type: 'test'
+  ...
+# Subtest: no restaura revisión inexistente
+ok 207 - no restaura revisión inexistente
+  ---
+  duration_ms: 1.895422
+  type: 'test'
+  ...
+# Subtest: otro profesor no accede al mismo almacenamiento lógico
+ok 208 - otro profesor no accede al mismo almacenamiento lógico
+  ---
+  duration_ms: 1.451491
+  type: 'test'
+  ...
+# Subtest: centro suspendido bloquea lecturas
+ok 209 - centro suspendido bloquea lecturas
+  ---
+  duration_ms: 18.039045
+  type: 'test'
+  ...
+# Subtest: borrar historial local
+ok 210 - borrar historial local
+  ---
+  duration_ms: 2.428829
+  type: 'test'
+  ...
+# Subtest: fallo de cuota no modifica versión previa
+ok 211 - fallo de cuota no modifica versión previa
+  ---
+  duration_ms: 188.953663
+  type: 'test'
+  ...
+# Subtest: historial candidato no guarda campos desconocidos de la excursión
+ok 212 - historial candidato no guarda campos desconocidos de la excursión
+  ---
+  duration_ms: 3.932825
+  type: 'test'
+  ...
+# Subtest: aceptación con almacenamiento real en disco y reapertura
+ok 213 - aceptación con almacenamiento real en disco y reapertura
+  ---
+  duration_ms: 140.963974
+  type: 'test'
+  ...
+# Subtest: estructura y recursos index.html
+ok 214 - estructura y recursos index.html
+  ---
+  duration_ms: 3.167474
+  type: 'test'
+  ...
+# Subtest: estructura y recursos admin/index.html
+ok 215 - estructura y recursos admin/index.html
+  ---
+  duration_ms: 0.612814
+  type: 'test'
+  ...
+# Subtest: estructura y recursos profesor/index.html
+ok 216 - estructura y recursos profesor/index.html
+  ---
+  duration_ms: 0.547085
+  type: 'test'
+  ...
+# Subtest: estructura y recursos viaje/index.html
+ok 217 - estructura y recursos viaje/index.html
+  ---
+  duration_ms: 0.331465
+  type: 'test'
+  ...
+# Subtest: estructura y recursos viaje/familias/index.html
+ok 218 - estructura y recursos viaje/familias/index.html
+  ---
+  duration_ms: 0.882204
+  type: 'test'
+  ...
+# Subtest: manifest y dimensiones PNG
+ok 219 - manifest y dimensiones PNG
+  ---
+  duration_ms: 0.545973
+  type: 'test'
+  ...
+# Subtest: separación de vistas
+ok 220 - separación de vistas
+  ---
+  duration_ms: 0.687498
+  type: 'test'
+  ...
+# Subtest: hoja de estilos común y colores legibles
+ok 221 - hoja de estilos común y colores legibles
+  ---
+  duration_ms: 0.486025
+  type: 'test'
+  ...
+# Subtest: borrador multidestino
+ok 222 - borrador multidestino
+  ---
+  duration_ms: 1.508858
+  type: 'test'
+  ...
+# Subtest: no importa propietario o permisos de entrada
+ok 223 - no importa propietario o permisos de entrada
+  ---
+  duration_ms: 1.040881
+  type: 'test'
+  ...
+# Subtest: docente suspendido
+ok 224 - docente suspendido
+  ---
+  duration_ms: 0.35468
+  type: 'test'
+  ...
+# Subtest: centro suspendido
+ok 225 - centro suspendido
+  ---
+  duration_ms: 0.132718
+  type: 'test'
+  ...
+# Subtest: fecha inválida
+ok 226 - fecha inválida
+  ---
+  duration_ms: 0.60035
+  type: 'test'
+  ...
+# Subtest: zona horaria inválida
+ok 227 - zona horaria inválida
+  ---
+  duration_ms: 0.485817
+  type: 'test'
+  ...
+# Subtest: duplicar sin permisos ni estado heredado
+ok 228 - duplicar sin permisos ni estado heredado
+  ---
+  duration_ms: 2.090317
+  type: 'test'
+  ...
+# Subtest: duplicación de otro centro denegada
+ok 229 - duplicación de otro centro denegada
+  ---
+  duration_ms: 0.141369
+  type: 'test'
+  ...
+# Subtest: duplicación por editor autorizado
+ok 230 - duplicación por editor autorizado
+  ---
+  duration_ms: 8.503764
+  type: 'test'
+  ...
+# Subtest: archivar borrador
+ok 231 - archivar borrador
+  ---
+  duration_ms: 0.824889
+  type: 'test'
+  ...
+# Subtest: recuperar archivada
+ok 232 - recuperar archivada
+  ---
+  duration_ms: 0.215427
+  type: 'test'
+  ...
+# Subtest: archivar publicada bloqueado
+ok 233 - archivar publicada bloqueado
+  ---
+  duration_ms: 0.222085
+  type: 'test'
+  ...
+# Subtest: editor no archiva
+ok 234 - editor no archiva
+  ---
+  duration_ms: 0.086952
+  type: 'test'
+  ...
+# Subtest: editar solo campos permitidos
+ok 235 - editar solo campos permitidos
+  ---
+  duration_ms: 0.562449
+  type: 'test'
+  ...
+# Subtest: editar archivada bloqueado
+ok 236 - editar archivada bloqueado
+  ---
+  duration_ms: 0.145605
+  type: 'test'
+  ...
+# Subtest: filtros con acentos y estado
+ok 237 - filtros con acentos y estado
+  ---
+  duration_ms: 0.649657
+  type: 'test'
+  ...
+# Subtest: plantilla oficial copia independiente
+ok 238 - plantilla oficial copia independiente
+  ---
+  duration_ms: 0.613162
+  type: 'test'
+  ...
+# Subtest: plantilla no aprobada bloqueada
+ok 239 - plantilla no aprobada bloqueada
+  ---
+  duration_ms: 0.282419
+  type: 'test'
+  ...
+# Subtest: registro administrativo mínimo
+ok 240 - registro administrativo mínimo
+  ---
+  duration_ms: 0.244559
+  type: 'test'
+  ...
+# Subtest: registro deniega profesor
+ok 241 - registro deniega profesor
+  ---
+  duration_ms: 0.088201
+  type: 'test'
+  ...
+# Subtest: registro deniega acción desconocida
+ok 242 - registro deniega acción desconocida
+  ---
+  duration_ms: 0.101612
+  type: 'test'
+  ...
+# Subtest: vista alumnado renderiza programa y cuaderno
+ok 243 - vista alumnado renderiza programa y cuaderno
+  ---
+  duration_ms: 89.041914
+  type: 'test'
+  ...
+# Subtest: vista familia excluye cuaderno
+ok 244 - vista familia excluye cuaderno
+  ---
+  duration_ms: 21.074227
+  type: 'test'
+  ...
+# Subtest: vista cruzada se oculta
+ok 245 - vista cruzada se oculta
+  ---
+  duration_ms: 5.647885
+  type: 'test'
+  ...
+# Subtest: consulta por código y respuesta inválida
+ok 246 - consulta por código y respuesta inválida
+  ---
+  duration_ms: 306.411241
+  type: 'test'
+  ...
+# Subtest: respuesta tardía no aparece tras cambiar código
+ok 247 - respuesta tardía no aparece tras cambiar código
+  ---
+  duration_ms: 18.138434
+  type: 'test'
+  ...
+# Subtest: previsualización emite dos imágenes QR locales
+ok 248 - previsualización emite dos imágenes QR locales
+  ---
+  duration_ms: 215.447896
+  type: 'test'
+  ...
+1..248
+# tests 248
+# suites 0
+# pass 248
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4535.30417

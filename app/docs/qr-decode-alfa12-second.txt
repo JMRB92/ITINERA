@@ -1,0 +1,11 @@
+OK matriz y SVG: https://example.org/viaje/#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+OK matriz y SVG: https://example.org/viaje/familias/#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+OK matriz y SVG: https://example.org/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/viaje/#cccccccccccccccccccccccccccccccc
+OK matriz y SVG: https://example.invalid/itinera/viaje/#87a8d6d9812c8f82edec7d58aca8d7c7
+OK matriz y SVG: https://example.invalid/itinera/viaje/familias/#42051299c959e646fc7fc321a3671c3f
+OK matriz y SVG: https://example.org/ITINERA/viaje/?demo=1#11111111111111111111111111111111
+Traceback (most recent call last):
+  File "/mnt/data/ITINERA-alfa12/ITINERA-alfa11/tests/qr-decode.py", line 18, in <module>
+    assert any(cv2.QRCodeDetector().detectAndDecode(cv2.resize(im,None,fx=scale,fy=scale,interpolation=cv2.INTER_NEAREST))[0]==link for scale in (1,0.8,1.2,0.6,1.6)),link
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: https://example.org/ITINERA/viaje/familias/?demo=1#22222222222222222222222222222222
