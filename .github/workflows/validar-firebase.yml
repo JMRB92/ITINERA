@@ -1,0 +1,56 @@
+name: Validar seguridad Firebase Alfa 20
+on:
+  push:
+    branches: ['validation/firebase-alfa20']
+  pull_request:
+    branches: [main]
+    paths: ['validation/firebase-security-source.zip', '.github/workflows/validar-firebase.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  firestore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar fuente exacta
+        run: |
+          echo '6636b588bfb99fd5c01b0deeaa2d645cc386eca5ff545b4b0649b5f279c802ae  validation/firebase-security-source.zip' | sha256sum -c -
+          unzip -tq validation/firebase-security-source.zip
+          unzip -q validation/firebase-security-source.zip -d security-source
+          cd security-source
+          echo 'fdfb626e9fec0865e839b8f2a001fdc196ce6f670d0b5d79d2d9d75e17be8f4b  firestore.rules' | sha256sum -c -
+          echo 'e160511f6003ba0e9aab8bd6cd4bf92b0c7bb04af77afe088d7153dac7c0a7b3  validation/rules.mjs' | sha256sum -c -
+          mkdir -p ../evidence
+      - name: Aplicar corrección de reglas
+        run: |
+          python3 validation/patch-rules.py
+          echo 'b6ef1bc34c3f73e10c1e6c7b286e27a7ec7f6f2e74cf39884183081a510fd6af  security-source/firestore.rules' | sha256sum -c -
+      - name: Validar solo campos modificados
+        run: |
+          python3 validation/patch-efficient.py
+          echo 'c8c14f8c5a5c565e1fd523224ce05922867e3f08c3c1cbf445c300df7fc1b0f8  security-source/firestore.rules' | sha256sum -c -
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Instalar emulador
+        working-directory: security-source
+        run: |
+          set -o pipefail
+          npm install --no-save --package-lock=false firebase@11.6.1 @firebase/rules-unit-testing@4.0.1 firebase-tools@14.6.0 2>&1 | tee ../evidence/install.log
+      - name: Ejecutar 70 comprobaciones
+        working-directory: security-source
+        run: |
+          set -o pipefail
+          npx --no-install firebase emulators:exec --only firestore --project demo-itinera 'node validation/rules.mjs' 2>&1 | tee ../evidence/firestore.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firestore-evidence
+          path: evidence/
+          retention-days: 7
