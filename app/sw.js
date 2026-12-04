@@ -1,5 +1,5 @@
 // Solo recursos estáticos propios. No cachear consultas, tokens ni Firebase.
-const CACHE='itinera-shell-beta1-r1';
+const CACHE='itinera-shell-beta1-r2';
 const SHELL=['./','./index.html','./style.css','./manifest.webmanifest','./assets/logo.svg','./assets/skyline.svg','./assets/icon-192.png','./assets/icon-512.png','./viaje/index.html','./viaje/familias/index.html','./profesor/index.html','./admin/index.html','./core/learning-panel.js','./core/local-learning-store.js','./core/learning.js','./core/travel-tools.js','./core/local-documents.js','./core/itinerary.js','./core/model.js','./core/editor-model.js'];
 SHELL.push(...["./core/itinerary-ui.js", "./core/qr-preview.js", "./core/visitor-ui.js", "./core/directory.js", "./core/learning-panel.js", "./core/teacher-model.js", "./core/model.js", "./core/normalized.js", "./core/login.js", "./core/recovery.js", "./core/compact.js", "./core/admin-panel.js", "./core/admin-model.js", "./core/teacher-panel.js", "./core/editor-ui.js", "./core/firebase-client.js", "./core/collaboration.js", "./core/qr.js", "./core/editor-model.js", "./core/itinerary.js", "./core/publication.js", "./core/learning.js", "./core/publication-store.js", "./core/visitor-demo.js", "./core/access-candidate.js", "./core/revision-store.js", "./core/local-lab.js", "./core/audit-model.js", "./core/local-documents.js", "./core/travel-tools.js", "./core/local-learning-store.js"], "./viaje/", "./viaje/familias/", "./profesor/", "./admin/", "./core/pwa.js");
 SHELL.push("./core/encrypted-journal.js","./core/xlsx.js","./core/pdf-export.js","./vendor/qr.js");
@@ -8,5 +8,5 @@ SHELL.push("./core/local-notices.js","./core/notice-panel.js","./core/template-p
 SHELL.push('./core/module-content.js','./core/interactive-modules.js','./core/firebase-config.js');
 const allowed=new Set(SHELL.map(x=>new URL(x,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll([...new Set(SHELL)]))));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('itinera-shell-')&&k!==CACHE).map(k=>caches.delete(k))))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('itinera-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!allowed.has(e.request.url))return;e.respondWith(fetch(e.request).catch(()=>caches.open(CACHE).then(c=>c.match(e.request))));});
