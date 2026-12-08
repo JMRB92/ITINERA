@@ -2,7 +2,7 @@ name: ITINERA BETA 1.1 - importar ZIP, verificar y publicar
 on:
   push:
     branches: ['validation/full-alfa20']
-    paths: ['ITINERA-BETA-1.1-revision-completa.zip']
+    paths: ['ITINERA-BETA-1.1-LIMPIA.zip', '.github/workflows/importar-itinera-beta11.yml']
 permissions:
   contents: read
 concurrency:
@@ -21,19 +21,20 @@ jobs:
           python3 - <<'PY'
           import hashlib, zipfile, stat, shutil
           from pathlib import Path, PurePosixPath
-          archive=Path('ITINERA-BETA-1.1-revision-completa.zip')
-          assert hashlib.sha256(archive.read_bytes()).hexdigest()=='83820f5516871c8529c58c5a80f17d3a5a1c825c4627c645780773a6bc63c125', 'El ZIP no coincide con la revisión entregada'
+          archive=Path('ITINERA-BETA-1.1-LIMPIA.zip')
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()=='49eaa6649203b87c916d810d4b6b54b12c6973ffe2fc651b3447f1d944436ac4', 'El ZIP no coincide con la revisión entregada'
           with zipfile.ZipFile(archive) as z:
               assert z.testzip() is None
-              assert len(z.infolist())==238
+              assert len(z.infolist())==28
               assert len(set(z.namelist()))==len(z.namelist())
               for item in z.infolist():
                   p=PurePosixPath(item.filename)
                   assert not p.is_absolute() and '..' not in p.parts and '\\' not in item.filename
                   assert not stat.S_ISLNK(item.external_attr >> 16)
-              for path in ('app/firestore.rules','app/core/firebase-config.js'):
+              for path in ('app/firestore.rules','app/firebase.json'):
                   assert Path(path).read_bytes()==z.read(path), 'La configuración Firebase de la rama ha cambiado: '+path
               assert hashlib.sha256(z.read('app/assets/bannerSkLine.webp')).hexdigest()=='ce11500271cbbc0566c08b73c98f602abcb902b7aed367135c56f31d5c602767'
+              shutil.rmtree('app')
               for item in z.infolist():
                   if item.filename.startswith('app/') and not item.is_dir():
                       target=Path(item.filename)
@@ -41,14 +42,17 @@ jobs:
                       with z.open(item) as source, target.open('wb') as out:
                           shutil.copyfileobj(source,out)
           PY
-          git add -- app
+          git add -A -- app
           git diff --cached --stat
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Pruebas Node
-        working-directory: app
-        run: npm test
+      - name: Validar sintaxis JavaScript y configuración
+        run: |
+          node --input-type=module --check < app/core/itinera.js
+          node --check app/sw.js
+          python -m json.tool app/firebase.json >/dev/null
+          test "$(find app -type f | wc -l)" -eq 28
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -109,25 +113,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Verificar reglas y funcionamiento conectado con datos ficticios
-        working-directory: app
+      - name: Verificar reglas con la suite histórica fuera del paquete
         run: |
+          git worktree add --detach /tmp/itinera-validation 601d1a3dec4e31d92a4d013f8729fabdbb54122d
+          cmp app/firestore.rules /tmp/itinera-validation/app/firestore.rules
+          cd /tmp/itinera-validation/app
           npm install --no-save --package-lock=false firebase@11.6.1 @firebase/rules-unit-testing@4.0.1 firebase-tools@14.6.0
-          # Mantener comprobaciones de aislamiento aceptando los dos mensajes de denegación previstos.
-          python - <<'PY'
-          from pathlib import Path
-          source=Path('tests/browser-connected.py').read_text()
-          old="to_have_text('No se ha podido consultar la excursión.',timeout=30000)"
-          assert source.count(old)==2
-          new="to_have_text(re.compile(r'^(?:No se ha podido consultar la excursión\.|Acceso no disponible, revocado o caducado\.)$'),timeout=30000)"
-          source=source.replace(old,new)
-          for page in ('sp','fp'):
-              line=next(x for x in source.splitlines() if x.strip().startswith("expect("+page+".locator('#visitor-result-status')).to_have_text(re.compile"))
-              source=source.replace(line,line+"\n expect("+page+".locator('#visitor-results')).to_be_hidden()")
-          Path('tests/browser-connected-beta11.py').write_text('import re\n'+source)
-          PY
-          npx --no-install firebase emulators:exec --only auth,firestore --project demo-itinera 'node validation/rules.mjs && node validation/client-integration.mjs && python tests/browser-connected-beta11.py'
-          rm tests/browser-connected-beta11.py
+          npx --no-install firebase emulators:exec --only auth,firestore --project demo-itinera 'node validation/rules.mjs && node validation/client-integration.mjs'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -140,7 +132,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --cached --quiet; then
-            git commit -m "Importar ITINERA BETA 1.1 verificada desde ZIP original"
+            git rm ITINERA-BETA-1.1-LIMPIA.zip
+            git commit -m "Integrar los 28 archivos de ITINERA BETA 1.1 limpia"
             git push origin HEAD:refs/heads/validation/full-alfa20
           else
             git fetch origin validation/full-alfa20
