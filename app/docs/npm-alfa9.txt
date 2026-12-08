@@ -1,1 +1,0 @@
-getent exit=2

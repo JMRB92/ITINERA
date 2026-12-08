@@ -1,7 +1,0 @@
-# Alfa 11 — cierre de actuaciones existentes
-Base: ZIP Alfa 10, extraído íntegramente. Regresión inicial 219/219; final 233/233. QR: 5 enlaces x 2 formatos, decodificación independiente. Se conserva roadmap de 200 tareas, 9 cerradas. No se cierran nuevas tareas integradas.
-- Nuevo adaptador publication-store: publica ambas audiencias, comprueba revisión y autorización, invalida tokens previos, revoca y consulta; únicamente en pruebas locales con almacenamiento inyectado. No conectado a la UI o a Firestore; no protege frente a manipulación de almacenamiento ni concurrencia entre pestañas. El registro conserva tokens anteriores desactivados y tiene límite de tamaño. No usar con datos reales.
-- Migración: rechazo de campos inesperados y límites de documentos individuales. Sin migración remota.
-- Tower Bridge y Torre Eiffel: fuentes oficiales y ejercicios; faltan coordenadas, accesibilidad e ilustraciones. Se preservan las cuatro fichas anteriores. No se consideran completas.
-- Bloqueos: 65 pruebas Firestore sin ejecutar por ERR_MODULE_NOT_FOUND; Chromium ERR_BLOCKED_BY_ADMINISTRATOR; GitHub jmrb92/ITINERA 404. No se ha modificado la política del entorno ni desplegado reglas. Auditoría administrativa, directorio, colaboración, historial remoto y publicación real siguen pendientes.
-- Siguiente paso: habilitar repositorio privado accesible, ejecutar workflow sin despliegue. Ver docs/ci-runbook-alfa10.md (usar rama validation/alfa11).

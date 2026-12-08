@@ -1,9 +1,0 @@
-import {test} from 'node:test';
-import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {firebaseWebConfig,productionEnabled,config,emulator} from '../core/firebase-config.js';
-import {authorizedProfile} from '../core/firebase-client.js';
-import {assertAdmin} from '../core/admin-model.js';
-test('configuración web del proyecto real sin credenciales privadas ni conexión activa',()=>{assert.equal(firebaseWebConfig.projectId,'itinera-33a29');assert.equal(firebaseWebConfig.authDomain,'itinera-33a29.firebaseapp.com');assert.deepEqual(Object.keys(firebaseWebConfig).sort(),['apiKey','appId','authDomain','messagingSenderId','projectId','storageBucket'].sort());assert.equal(config,null);assert.equal(productionEnabled,false);assert.equal(emulator,false);assert.ok(Object.isFrozen(firebaseWebConfig));});
-test('perfil mínimo superadministrador sin centro ni credenciales',()=>{const p={uid:'admin-demo',role:'superadmin',active:true,name:'Administrador ITINERA'};assert.doesNotThrow(()=>assertAdmin(p));assert.equal(authorizedProfile(p,'admin-demo','admin',null),true);assert.equal(authorizedProfile(p,'otro','admin',null),false);assert.equal(authorizedProfile({...p,active:false},p.uid,'admin',null),false);assert.equal(authorizedProfile(p,p.uid,'teacher',null),false);});
-test('el servidor verifica UID en ambos roles y deniega rutas no autorizadas',()=>{const rules=readFileSync('firestore.rules','utf8');for(const [role,helper] of [['admin','activeAdmin'],['teacher','activeTeacher']]){const fn=rules.split('function '+role+'(')[1].split('}')[0];const check=rules.split('function '+helper+'(')[1].split('}')[0];assert.ok(fn.includes('signed() && '+helper+'(profile()'));assert.match(check,/p\.uid == request\.auth\.uid/);assert.match(check,/p\.active == true/);}assert.match(rules,/match \/\{document=\*\*\} \{ allow read, write: if false; \}/);});

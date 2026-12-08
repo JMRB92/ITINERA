@@ -1,1 +1,0 @@
-@xmldom/xmldom 0.9.8, MIT. Copia de la dependencia local del entorno de desarrollo para pruebas Node reproducibles. No se carga en el navegador; se usa el DOMParser nativo. No se habilita DTD ni entidades externas.

@@ -1,5 +1,0 @@
-OK matriz y SVG: https://example.org/viaje/#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-OK matriz y SVG: https://example.org/viaje/familias/#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-OK matriz y SVG: https://example.org/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/viaje/#cccccccccccccccccccccccccccccccc
-OK matriz y SVG: https://example.invalid/itinera/viaje/#9eaec03b7d810e6a4de9ae5ad64f9619
-OK matriz y SVG: https://example.invalid/itinera/viaje/familias/#32784982f588e6ae8913186801d5e082

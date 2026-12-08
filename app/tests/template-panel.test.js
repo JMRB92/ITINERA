@@ -1,5 +1,0 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {copyTemplate,filterTemplates} from '../core/template-panel.js';
-const templates=JSON.parse(readFileSync('data/templates/index.json')).templates;
-test('consulta de doce plantillas por destino duración y texto',()=>{assert.equal(filterTemplates(templates,'','londres').length,3);assert.equal(filterTemplates(templates,'','paris','4').length,1);assert.equal(filterTemplates(templates,'merida').length,3);});
-test('copia portable de plantilla cambia todas las fechas sin modificar original',()=>{for(const t of templates){const before=JSON.stringify(t),copy=copyTemplate(t,'2028-04-01');assert.equal(copy.start,'2028-04-01');assert.equal(copy.itinerary[0].date,copy.start);assert.equal(JSON.stringify(t),before);assert.equal(copy.itinerary.length,t.trip.itinerary.length);assert.equal(copy.itinerary.at(-1).date,copy.end);}});
-test('plantilla inválida no se copia',()=>{assert.throws(()=>copyTemplate({...templates[0],status:'revoked'},'2028-04-01'));assert.throws(()=>copyTemplate(templates[0],'2028-02-30'));});

@@ -1,2 +1,0 @@
-# Biblioteca oficial
-Catálogo vacío a propósito: ninguna plantilla turística ha sido verificada. El administrador mantiene el JSON en GitHub. Cada entrada futura tendrá schemaVersion: 1, status: approved, id, revision, trip (title, type, destinations, modules), fuentes y fecha de revisión. La copia recibe identificador, propietario, centro y fechas nuevos. No incluir datos personales. No se permite escritura desde perfiles docentes.
