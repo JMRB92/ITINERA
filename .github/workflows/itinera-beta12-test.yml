@@ -22,6 +22,8 @@ jobs:
           node --check app/sw.js
           python -m json.tool app/firebase.json >/dev/null
           test "$(find app -type f | wc -l)" -eq 31
+          grep -q 'itinera-shell-beta12-usabilidad' app/sw.js
+          for page in app/index.html app/admin/index.html app/profesor/index.html app/viaje/index.html app/viaje/familias/index.html; do grep -q 'BETA 1.2' "$page"; done
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -123,8 +125,13 @@ jobs:
                 page.locator('.activity-row input[type=text]').first.press('Tab')
                 page.locator('#editor-next').click()
                 expect(page.locator('.module-group')).to_have_count(4)
+                page.locator('#module-list label').filter(has_text='cuaderno').locator('input[type=checkbox]').check()
                 page.locator('#editor-next').click()
                 expect(page.locator('#trip-preview')).to_contain_text('Viaje de prueba')
+                page.locator('#preview-audience').select_option('student')
+                expect(page.locator('#trip-preview .module-card').filter(has_text='Cuaderno')).to_be_visible()
+                page.locator('#preview-audience').select_option('family')
+                expect(page.locator('#trip-preview .module-card').filter(has_text='Cuaderno')).to_have_count(0)
                 page.locator('#editor-next').click()
                 expect(page.locator('#editor-progress')).to_contain_text('Paso 6 de 6')
                 page.screenshot(path=f'evidence/wizard-{width}.png',full_page=True)
@@ -140,6 +147,20 @@ jobs:
                 page.get_by_text('Más opciones y exportaciones',exact=True).click()
                 page.get_by_role('button',name='Duplicar',exact=True).click()
                 expect(page.locator('#teacher-results')).to_contain_text('Copia de prueba')
+                page.get_by_role('button',name='Crear excursión',exact=True).click()
+                expect(page.locator('.template-card').first).to_be_visible()
+                page.on('dialog',lambda dialog: dialog.accept())
+                page.locator('.template-card').first.click()
+                assert page.locator('[name=title]').input_value().strip()
+                assert page.locator('[name=destinations]').input_value().strip()
+                page.locator('#persistent-optin').evaluate("(el)=>{el.closest('details').open=true;el.click()}")
+                page.locator('[name=title]').fill('Borrador recuperable')
+                page.wait_for_timeout(1200)
+                page.locator('#persistent-restore').click()
+                expect(page.locator('[name=title]')).to_have_value('Borrador recuperable')
+                page.locator('#trip-cancel').click()
+                page.locator('#teacher-results article').first.get_by_text('Revisar contenido antes de publicar',exact=True).click()
+                expect(page.locator('#teacher-results article').first.locator('.module-cards').first).to_be_visible()
                 assert not errors,errors
                 print('OK asistente, creación, edición y copia',width)
                 page.close()
