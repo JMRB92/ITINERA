@@ -6,7 +6,7 @@ service cloud.firestore {
   function admin() { return signed() && activeAdmin(profile()); }
   function activeAdmin(p) { return p.uid == request.auth.uid && p.active == true && p.role == 'superadmin'; }
   function teacher(c) { return signed() && activeTeacher(profile(),c); }
-  function activeTeacher(p,c) { return p.uid == request.auth.uid && p.active == true && p.role == 'teacher' && p.centerId == c && get(/databases/$(database)/documents/centers/$(c)).data.active == true; }
+  function activeTeacher(p,c) { return p.uid == request.auth.uid && p.active == true && (p.role == 'superadmin' || (p.role == 'teacher' && p.centerId == c)) && get(/databases/$(database)/documents/centers/$(c)).data.active == true; }
   function owner(t) { return signed() && t.ownerId == request.auth.uid && teacher(t.centerId); }
   function member(t) { return teacher(t.centerId) && request.auth.uid in t.members && t.members[request.auth.uid].role in ['editor','collaborator']; }
   function editor(t) { return member(t) && t.members[request.auth.uid].role == 'editor'; }
@@ -94,7 +94,7 @@ service cloud.firestore {
   function publicOwnerActive(t, rev) {
    let trip = get(/databases/$(database)/documents/trips/$(t)).data;
    let p = get(/databases/$(database)/documents/users/$(trip.ownerId)).data;
-   return trip.status == 'published' && trip.get('revision',0) == rev && p.uid == trip.ownerId && p.role == 'teacher' && p.active == true && p.centerId == trip.centerId && get(/databases/$(database)/documents/centers/$(trip.centerId)).data.active == true;
+   return trip.status == 'published' && trip.get('revision',0) == rev && p.uid == trip.ownerId && p.active == true && (p.role == 'superadmin' || (p.role == 'teacher' && p.centerId == trip.centerId)) && get(/databases/$(database)/documents/centers/$(trip.centerId)).data.active == true;
   }
   function validPublicRecord(v, code) {
    let trip = get(/databases/$(database)/documents/trips/$(v.tripId)).data;
