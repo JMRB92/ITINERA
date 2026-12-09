@@ -1,4 +1,4 @@
-// ITINERA BETA 1.1 — módulos de producción agrupados. Código original conservado por secciones.
+// ITINERA BETA 1.2 — módulos de producción agrupados. Código original conservado por secciones.
 const factories=Object.create(null), cache=new Map();
 
 // Cabeceras de destino: selección local, sin peticiones a servicios externos.
@@ -63,7 +63,7 @@ return {dateValid,shiftDate,instant,normalizeItinerary,overlaps,moveActivity,dup
 factories["core/model.js"]=async function(load){
 const {moduleContent}=await load("core/module-content.js");
 const {normalizeItinerary}=await load("core/itinerary.js");
-const VERSION='1.1 BETA';
+const VERSION='1.2 BETA';
 const TYPES=['multipaís','erasmus','intercambio','día','empresa','fin de curso','deporte','senderismo','idiomas','ciencia'];
 const {MODULES}=await load("core/module-list.js");
 
