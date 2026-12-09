@@ -171,6 +171,47 @@ jobs:
         run: |
           git worktree add --detach /tmp/itinera-validation 601d1a3dec4e31d92a4d013f8729fabdbb54122d
           cp app/firestore.rules /tmp/itinera-validation/app/firestore.rules
+          cp app/core/itinera.js /tmp/itinera-validation/app/validation/beta12-bundle.mjs
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('/tmp/itinera-validation/app/validation/client-integration.mjs')
+          s=p.read_text().replace("import {createClient} from '../core/firebase-client.js';","import {load} from './beta12-bundle.mjs';\nconst {createClient}=await load('core/firebase-client.js');")
+          p.with_name('beta12-client.mjs').write_text(s)
+          anchor=" await teacher.api.logout();await assert.rejects(teacher.api.teacherList());"
+          assert anchor in s
+          extra=""" await admin.api.saveCenter({id:'c2',name:'Segundo centro',active:true});
+           await admin.api.saveCenter({id:'inactive',name:'Centro inactivo',active:false});
+           assert.deepEqual((await admin.api.teachingCenters()).map(x=>x.id).sort(),['c','c2']);
+           await assert.rejects(admin.api.selectTeachingCenter('inactive'));
+           await assert.rejects(admin.api.selectTeachingCenter('missing'));
+           await assert.rejects(admin.api.teacherList());
+           await assert.rejects(teacher.api.selectTeachingCenter('c2'));
+           const scoped=await admin.api.selectTeachingCenter('c');
+           assert.equal(scoped.uid,a);assert.equal(scoped.centerId,'c');assert.equal(scoped.role,'teacher');
+           await admin.api.createTrip({title:'Excursión del administrador',type:'día',start:'2027-04-01',end:'2027-04-01',destinations:[{city:'Roma',country:'IT',timezone:'Europe/Rome'}],modules:['portada','familias','cuaderno']});
+           const own=(await admin.api.teacherList())[0];assert.equal(own.ownerId,a);assert.equal(own.centerId,'c');
+           assert.ok((await teacher.api.teacherList()).every(x=>x.ownerId===t));
+           await assert.rejects(teacher.api.openShared(own.id));
+           const ac=await admin.api.publishTrip(own.id,0,Date.now()+3600000,true);
+           assert.ok(await visitor.api.lookupPublic(ac[0].code,ac[0].audience));
+           await admin.api.selectTeachingCenter('c2');assert.equal((await admin.api.teacherList()).length,0);
+           await assert.rejects(admin.api.publicationCodes(own.id));
+           await assert.rejects(admin.api.openShared(own.id));
+           await admin.api.selectTeachingCenter('c');
+           assert.equal((await admin.api.publicationCodes(own.id)).length,2);
+           await admin.api.unpublishTrip(own.id,1);
+           await assert.rejects(visitor.api.lookupPublic(ac[0].code,ac[0].audience));
+           await admin.api.saveCenter({id:'c',name:'Centro de prueba',active:false});
+           await assert.rejects(admin.api.teacherList());
+           await admin.api.saveCenter({id:'c',name:'Centro de prueba',active:true});
+           await admin.api.logout();
+           await admin.api.login('admin@example.test',password,'teacher');
+           await admin.api.selectTeachingCenter('c2');
+           assert.equal((await admin.api.teacherList()).length,0);
+           console.log('OK: doble perfil real, selección de centro, creación, publicación, aislamiento, revocación y acceso directo');
+          """
+          p.with_name('beta12-dual.mjs').write_text(s.replace(anchor,extra+anchor))
+          PY
           cd /tmp/itinera-validation/app
           npm install --no-save --package-lock=false firebase@11.6.1 @firebase/rules-unit-testing@4.0.1 firebase-tools@14.6.0
-          npx --no-install firebase emulators:exec --only auth,firestore --project demo-itinera 'node validation/rules.mjs && node validation/client-integration.mjs'
+          npx --no-install firebase emulators:exec --only auth,firestore --project demo-itinera 'node validation/rules.mjs && node validation/beta12-dual.mjs'
