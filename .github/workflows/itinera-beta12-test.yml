@@ -210,7 +210,7 @@ jobs:
            assert.equal((await admin.api.teacherList()).length,0);
            console.log('OK: doble perfil real, selección de centro, creación, publicación, aislamiento, revocación y acceso directo');
           """
-          p.with_name('beta12-dual.mjs').write_text(s.replace(anchor,extra+anchor))
+          p.with_name('beta12-dual.mjs').write_text(s.replace(anchor,extra+anchor).replace('const apps=[];','await env.clearFirestore();\nconst apps=[];'))
           PY
           cd /tmp/itinera-validation/app
           npm install --no-save --package-lock=false firebase@11.6.1 @firebase/rules-unit-testing@4.0.1 firebase-tools@14.6.0
