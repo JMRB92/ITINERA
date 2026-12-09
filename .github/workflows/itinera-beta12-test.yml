@@ -1,0 +1,176 @@
+name: ITINERA BETA 1.2 - pruebas sin publicación
+on:
+  push:
+    branches: ['beta12-usabilidad']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar sintaxis JavaScript y configuración
+        run: |
+          node --input-type=module --check < app/core/itinera.js
+          node --check app/sw.js
+          python -m json.tool app/firebase.json >/dev/null
+          test "$(find app -type f | wc -l)" -eq 31
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar Chromium
+        run: |
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Comprobar las cinco interfaces y accesos de demostración
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from threading import Thread
+          from functools import partial
+          from playwright.sync_api import sync_playwright,expect
+          root=Path('app').resolve()
+          server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
+          Thread(target=server.serve_forever,daemon=True).start()
+          base='http://127.0.0.1:'+str(server.server_port)+'/'
+          try:
+              with sync_playwright() as p:
+                  browser=p.chromium.launch(args=['--no-sandbox'])
+                  for width in (360,1280):
+                      page=browser.new_page(viewport={'width':width,'height':900})
+                      errors=[]
+                      page.on('pageerror',lambda e: errors.append(str(e)))
+                      page.on('response',lambda r: errors.append(str(r.status)+' '+r.url) if r.url.startswith(base) and r.status>=400 else None)
+                      for route,title in [('', 'ITINERA'),('admin/','Superadministrador'),('profesor/','Profesorado'),('viaje/','Alumnado'),('viaje/familias/','Familias')]:
+                          page.goto(base+route+'index.html')
+                          expect(page.locator('h1')).to_have_text(title)
+                          expect(page.locator('.hero img')).to_be_visible()
+                          assert page.locator('.hero img').evaluate("(i)=>i.complete && i.naturalWidth>0 && i.src.endsWith('/bannerSkLine.webp')")
+                          assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (title,width,'Desbordamiento horizontal')
+                          if not route:
+                              expect(page.locator('.home-access a')).to_have_count(4)
+                              for name in ['banner-paris.webp','banner-roma.webp','banner-merida.webp']:
+                                  assert page.evaluate('async (url)=>{const i=new Image();i.src=url;await i.decode();return i.naturalWidth>0 && i.naturalHeight>0}',base+'assets/'+name)
+                          page.screenshot(path='evidence/'+str(width)+'-'+title+'.png',full_page=True)
+                          print('OK',width,title)
+                      for route,token,wrong,is_family in [('viaje/','1'*32,'2'*32,False),('viaje/familias/','2'*32,'1'*32,True)]:
+                          page.goto(base+route+'index.html?demo=1#'+token)
+                          result=page.locator('#visitor-results')
+                          expect(result).to_be_visible()
+                          expect(result).to_contain_text('Visita de ejemplo')
+                          expect(result.locator('.module-cards')).to_be_visible()
+                          expect(result.locator('.destination-art img')).to_have_attribute('src',base+'assets/banner-merida.webp')
+                          expect(result.locator('.destination-art img')).to_be_visible()
+                          assert result.locator('.destination-art img').evaluate('(i)=>i.complete && i.naturalWidth>0')
+                          page.screenshot(path='evidence/'+str(width)+'-'+('familias' if is_family else 'alumnado')+'-merida.png',full_page=True)
+                          expect(result.locator('#mod-cuaderno')).to_have_count(0 if is_family else 1)
+                          page.locator('#code').fill(wrong)
+                          page.locator('#visitor-submit-wrap button').click()
+                          expect(result).to_be_hidden()
+                          expect(page.locator('#visitor-result-status')).to_contain_text('no disponible')
+                          print('OK',width,route,'aislamiento de audiencia')
+                      assert not errors,errors
+                      page.close()
+                  browser.close()
+          finally:
+              server.shutdown()
+          PY
+      - name: Probar asistente y gestión con API simulada en Chromium
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from threading import Thread
+          from functools import partial
+          from playwright.sync_api import sync_playwright,expect
+          root=Path('app').resolve()
+          server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
+          Thread(target=server.serve_forever,daemon=True).start()
+          base='http://127.0.0.1:'+str(server.server_port)+'/'
+          try:
+            with sync_playwright() as p:
+              browser=p.chromium.launch(args=['--no-sandbox'])
+              for width in (360,768,1280):
+                page=browser.new_page(viewport={'width':width,'height':900})
+                errors=[]
+                page.on('pageerror',lambda e: errors.append(str(e)))
+                page.route('https://www.gstatic.com/**',lambda route: route.abort())
+                page.goto(base+'profesor/index.html')
+                page.evaluate("""async()=>{const {load}=await import('../core/itinera.js'); const {mountTeacher}=await load('core/teacher-panel.js'); const records=[]; const api={teacherList:async()=>records,sharedList:async()=>[],createTrip:async v=>{records.push({...v,id:'test-trip',ownerId:'test-user',centerId:'test-center',status:'draft',members:{},revision:0})},editTrip:async(id,v)=>Object.assign(records.find(r=>r.id===id),v),copyTrip:async id=>records.push({...structuredClone(records.find(r=>r.id===id)),id:'copy',title:'Copia de prueba'})};window.testRecords=records;window.testPanel=mountTeacher(api);await window.testPanel.show({uid:'test-user',centerId:'test-center',role:'teacher',active:true});}""")
+                page.get_by_role('button',name='Crear excursión',exact=True).click()
+                expect(page.locator('#editor-progress')).to_contain_text('Paso 1 de 6')
+                page.locator('[name=title]').fill('Viaje de prueba')
+                page.locator('[name=start]').fill('2027-04-12')
+                page.locator('[name=end]').fill('2027-04-14')
+                page.locator('#editor-next').click()
+                expect(page.locator('#editor-progress')).to_contain_text('Paso 2 de 6')
+                expect(page.locator('#city-cards button').first).to_be_visible()
+                page.locator('#city-cards button').first.click()
+                page.locator('#editor-next').click()
+                expect(page.locator('#editor-progress')).to_contain_text('Paso 3 de 6')
+                expect(page.locator('#itinerary-days .itinerary-day')).to_have_count(3)
+                page.get_by_role('button',name='Añadir actividad',exact=True).first.click()
+                page.locator('.activity-row input[type=text]').first.fill('Visita de prueba')
+                page.locator('.activity-row input[type=text]').first.press('Tab')
+                page.locator('#editor-next').click()
+                expect(page.locator('.module-group')).to_have_count(4)
+                page.locator('#editor-next').click()
+                expect(page.locator('#trip-preview')).to_contain_text('Viaje de prueba')
+                page.locator('#editor-next').click()
+                expect(page.locator('#editor-progress')).to_contain_text('Paso 6 de 6')
+                page.screenshot(path=f'evidence/wizard-{width}.png',full_page=True)
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Desbordamiento'
+                page.locator('#trip-submit').click()
+                expect(page.locator('#teacher-results')).to_contain_text('Viaje de prueba')
+                assert page.evaluate('testRecords.length')==1
+                page.get_by_role('button',name='Editar',exact=True).click()
+                expect(page.locator('[name=title]')).to_have_value('Viaje de prueba')
+                page.locator('[name=title]').fill('Viaje actualizado')
+                page.locator('#trip-submit').click()
+                expect(page.locator('#teacher-results')).to_contain_text('Viaje actualizado')
+                page.get_by_text('Más opciones y exportaciones',exact=True).click()
+                page.get_by_role('button',name='Duplicar',exact=True).click()
+                expect(page.locator('#teacher-results')).to_contain_text('Copia de prueba')
+                assert not errors,errors
+                print('OK asistente, creación, edición y copia',width)
+                page.close()
+              browser.close()
+          finally:
+            server.shutdown()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencias-beta12
+          path: evidence/
+          if-no-files-found: ignore
+  firestore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Probar reglas actualizadas y cliente histórico con emuladores
+        run: |
+          git worktree add --detach /tmp/itinera-validation 601d1a3dec4e31d92a4d013f8729fabdbb54122d
+          cp app/firestore.rules /tmp/itinera-validation/app/firestore.rules
+          cd /tmp/itinera-validation/app
+          npm install --no-save --package-lock=false firebase@11.6.1 @firebase/rules-unit-testing@4.0.1 firebase-tools@14.6.0
+          npx --no-install firebase emulators:exec --only auth,firestore --project demo-itinera 'node validation/rules.mjs && node validation/client-integration.mjs'
