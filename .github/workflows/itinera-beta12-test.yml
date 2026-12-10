@@ -216,7 +216,9 @@ jobs:
           p.with_name('beta12-client.mjs').write_text(s)
           anchor=" await teacher.api.logout();await assert.rejects(teacher.api.teacherList());"
           assert anchor in s
-          extra=""" await admin.api.saveCenter({id:'c2',name:'Segundo centro',active:true});
+          extra=""" await admin.api.saveTeacher({uid:t,name:'Profesor de prueba',centerId:'c',active:true,email:'teacher@example.test'});
+           assert.equal((await admin.api.adminList()).users.find(x=>x.uid===t).email,'teacher@example.test');
+           await admin.api.saveCenter({id:'c2',name:'Segundo centro',active:true});
            await admin.api.saveCenter({id:'inactive',name:'Centro inactivo',active:false});
            assert.deepEqual((await admin.api.teachingCenters()).map(x=>x.id).sort(),['c','c2']);
            await assert.rejects(admin.api.selectTeachingCenter('inactive'));
@@ -261,4 +263,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check functions/index.mjs && node --test functions/short-core.test.mjs
+      - run: node --check worker/index.mjs && node --test functions/short-core.test.mjs worker/index.test.mjs
