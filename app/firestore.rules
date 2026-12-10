@@ -62,7 +62,7 @@ service cloud.firestore {
   match /users/{uid} {
    allow get: if admin() || (signed() && request.auth.uid == uid);
    allow list: if admin();
-   allow create, update: if admin() && request.resource.data.keys().hasOnly(['uid','role','centerId','active','name','email','lastAuditId']) && (!('email' in request.resource.data) || (request.resource.data.email is string && request.resource.data.email.size() <= 254 && request.resource.data.email.matches('^[^ @]+@[^ @]+[.][^ @]+ && request.resource.data.uid == uid && request.resource.data.role == 'teacher' && request.resource.data.centerId is string && request.resource.data.active is bool && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 160 && exists(/databases/$(database)/documents/centers/$(request.resource.data.centerId)) && (!request.resource.data.active || get(/databases/$(database)/documents/centers/$(request.resource.data.centerId)).data.active == true) && (!exists(/databases/$(database)/documents/users/$(uid)) || (resource.data.role == 'teacher' && resource.data.centerId == request.resource.data.centerId));
+   allow create, update: if admin() && request.resource.data.keys().hasOnly(['uid','role','centerId','active','name','email','lastAuditId']) && (!('email' in request.resource.data) || (request.resource.data.email is string && request.resource.data.email.size() <= 254 && request.resource.data.email.matches('^[^ @]+@[^ @]+[.][^ @]+$'))) && auditRequired('teacher.save',uid) && request.resource.data.uid == uid && request.resource.data.role == 'teacher' && request.resource.data.centerId is string && request.resource.data.active is bool && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 160 && exists(/databases/$(database)/documents/centers/$(request.resource.data.centerId)) && (!request.resource.data.active || get(/databases/$(database)/documents/centers/$(request.resource.data.centerId)).data.active == true) && (!exists(/databases/$(database)/documents/users/$(uid)) || (resource.data.role == 'teacher' && resource.data.centerId == request.resource.data.centerId));
   }
   match /trips/{id} {
    allow get: if admin() || owner(resource.data) || member(resource.data);
@@ -116,67 +116,9 @@ service cloud.firestore {
    allow delete: if signed() && publicationOwner(resource.data.tripId);
   }
 
-  // Server-only short-code index and counters. Admin SDK alone accesses these.
   match /shortAliases/{id} { allow read, write: if false; }
   match /shortByToken/{id} { allow read, write: if false; }
   match /shortLimits/{id} { allow read, write: if false; }
-  match /{document=**} { allow read, write: if false; }
- }
-}
-))) && auditRequired('teacher.save',uid) && request.resource.data.uid == uid && request.resource.data.role == 'teacher' && request.resource.data.centerId is string && request.resource.data.active is bool && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 160 && exists(/databases/$(database)/documents/centers/$(request.resource.data.centerId)) && (!request.resource.data.active || get(/databases/$(database)/documents/centers/$(request.resource.data.centerId)).data.active == true) && (!exists(/databases/$(database)/documents/users/$(uid)) || (resource.data.role == 'teacher' && resource.data.centerId == request.resource.data.centerId));
-  }
-  match /trips/{id} {
-   allow get: if admin() || owner(resource.data) || member(resource.data);
-   allow list: if admin() || owner(resource.data) || member(resource.data);
-   allow create: if validTrip(request.resource.data,id) && owner(request.resource.data) && request.resource.data.get('revision',0) == 0 && !('memberChange' in request.resource.data) && request.resource.data.members.size() == 0 && request.resource.data.status == 'draft' && request.resource.data.destinations.size() > 0;
-   // Dispatch publication separately to avoid evaluating unrelated authorization branches.
-   allow update: if nextRevision() && (resource.data.status == 'published' || request.resource.data.status == 'published' ? publicationTransition(id,resource.data,request.resource.data) : request.resource.data.keys().hasAll(['id','centerId','ownerId','title','type','start','end','destinations','modules','status','members']) && allowedTripUpdate(resource.data,request.resource.data));
-   allow delete: if false;
-  }
-  match /adminAudit/{id} {
-   allow get, list: if admin();
-   allow create: if admin() && request.resource.data.keys().hasOnly(['actorUid','kind','targetId','at']) && request.resource.data.actorUid == request.auth.uid && request.resource.data.kind in ['center.save','teacher.save'] && request.resource.data.targetId is string && request.resource.data.targetId.matches('^[A-Za-z0-9_-]{1,128}$') && request.resource.data.at == request.time && linkedTarget(request.resource.data.kind,request.resource.data.targetId,id);
-   allow update, delete: if false;
-  }
-  // Each audience gets an independent unguessable capability. No public collection queries.
-  function publicationTransition(id,old,t) {
-   let changed = t.diff(old).affectedKeys();
-   return owner(old) && ((old.status == 'draft' && t.status == 'published' && changed.hasOnly(['status','revision','publication']) &&
-    t.publication is map && t.publication.keys().hasOnly(['student','family']) && t.publication.student is string && t.publication.family is string && t.publication.student != t.publication.family &&
-    linkedCapability(id,t.publication.student,'student',t.revision) && linkedCapability(id,t.publication.family,'family',t.revision)) ||
-    (old.status == 'published' && t.status == 'draft' && changed.hasOnly(['status','revision','publication']) && !('publication' in t)));
-  }
-  function linkedCapability(id,code,audience,rev) {
-   let path = /databases/$(database)/documents/publicAccess/$(code);
-   let v = getAfter(path).data;
-   return !exists(path) && v.tripId == id && v.audience == audience && v.revision == rev && v.enabled == true;
-  }
-  function publicationOwner(t) { return owner(get(/databases/$(database)/documents/trips/$(t)).data); }
-  function publicOwnerActive(t, rev) {
-   let trip = get(/databases/$(database)/documents/trips/$(t)).data;
-   let p = get(/databases/$(database)/documents/users/$(trip.ownerId)).data;
-   return trip.status == 'published' && trip.get('revision',0) == rev && p.uid == trip.ownerId && p.active == true && (p.role == 'superadmin' || (p.role == 'teacher' && p.centerId == trip.centerId)) && get(/databases/$(database)/documents/centers/$(trip.centerId)).data.active == true;
-  }
-  function validPublicRecord(v, code) {
-   let trip = get(/databases/$(database)/documents/trips/$(v.tripId)).data;
-   return code.matches('^[a-f0-9]{32}$') && v.keys().hasOnly(['tripId','audience','expiresAt','enabled','data','revision']) &&
-    v.audience in ['student','family'] && v.enabled == true && v.expiresAt is timestamp && v.expiresAt > request.time && v.expiresAt <= request.time + duration.value(366,'d') &&
-    trip.status == 'draft' && v.revision == trip.get('revision',0)+1 && getAfter(/databases/$(database)/documents/trips/$(v.tripId)).data.status == 'published' && getAfter(/databases/$(database)/documents/trips/$(v.tripId)).data.revision == v.revision && v.data is map && v.data.keys().hasOnly(['title','start','end','type','destinations','modules','audience','itinerary','content']) &&
-    v.data.title == trip.title && v.data.start == trip.start && v.data.end == trip.end && v.data.type == trip.type && v.data.destinations == trip.destinations &&
-    v.data.audience == v.audience && v.data.modules is list && v.data.modules.toSet().difference(trip.modules.toSet()).size() == 0 &&
-    validModuleContent(v.data.get('content',{}),v.data.modules) && v.data.get('content',{}).diff(trip.get('content',{})).addedKeys().size() == 0 && v.data.get('content',{}).diff(trip.get('content',{})).changedKeys().size() == 0 && !v.data.modules.hasAny(['contactos','documentación','personalizado']) &&
-    (v.audience != 'family' || v.data.modules.hasOnly(['portada','presentación','itinerario','mapa','visitas','alojamiento','vuelos','autobuses','trenes','metro','comidas','meteorología','equipaje','normas','emergencias','moneda','idioma','avisos','familias','descargas','cultura','práctica'])) &&
-    (v.audience != 'student' || !v.data.modules.hasAny(['familias'])) &&
-    (!('itinerary' in v.data) || (v.data.modules.hasAny(['itinerario']) && v.data.itinerary == trip.get('itinerary',[])));
-  }
-  match /publicAccess/{code} {
-   allow get: if (signed() && publicationOwner(resource.data.tripId)) || (resource.data.enabled == true && request.time < resource.data.expiresAt && publicOwnerActive(resource.data.tripId,resource.data.revision));
-   allow list: if false;
-   allow create: if signed() && publicationOwner(request.resource.data.tripId) && validPublicRecord(request.resource.data,code) && getAfter(/databases/$(database)/documents/trips/$(request.resource.data.tripId)).data.publication[request.resource.data.audience] == code;
-   allow update: if signed() && publicationOwner(resource.data.tripId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['enabled']) && request.resource.data.enabled == false;
-   allow delete: if signed() && publicationOwner(resource.data.tripId);
-  }
-
   match /{document=**} { allow read, write: if false; }
  }
 }
