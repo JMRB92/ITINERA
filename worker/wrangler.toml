@@ -1,0 +1,17 @@
+name = "itinera-short-access"
+main = "index.mjs"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[vars]
+FIREBASE_PROJECT = "itinera-33a29"
+FIREBASE_API_KEY = "AIzaSyDmkyrhOMcd-S48f0J3cvrWTAvKpls9tIs"
+
+[[durable_objects.bindings]]
+name = "ALIASES"
+class_name = "AliasStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AliasStore"]
