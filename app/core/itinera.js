@@ -1,4 +1,4 @@
-// ITINERA BETA 1.2 — módulos de producción agrupados. Código original conservado por secciones.
+// ITINERA 1.0 — módulos de producción agrupados. Código original conservado por secciones.
 const factories=Object.create(null), cache=new Map();
 
 // Cabeceras de destino: selección local, sin peticiones a servicios externos.
@@ -63,7 +63,7 @@ return {dateValid,shiftDate,instant,normalizeItinerary,overlaps,moveActivity,dup
 factories["core/model.js"]=async function(load){
 const {moduleContent}=await load("core/module-content.js");
 const {normalizeItinerary}=await load("core/itinerary.js");
-const VERSION='1.2 BETA';
+const VERSION='1.0';
 const TYPES=['multipaís','erasmus','intercambio','día','empresa','fin de curso','deporte','senderismo','idiomas','ciencia'];
 const {MODULES}=await load("core/module-list.js");
 
@@ -1586,7 +1586,7 @@ return {interactiveHints,questions,renderInteractive};
 // --- core/firebase-config.js ---
 factories["core/firebase-config.js"]=async function(load){
 // Configuración pública del SDK web. No contiene credenciales administrativas.
-// Conexión beta: requiere publicar las reglas Firestore de esta rama antes de usar datos reales.
+// Conexión de producción con Firebase Spark.
 const firebaseWebConfig = Object.freeze({
   apiKey: "AIzaSyDmkyrhOMcd-S48f0J3cvrWTAvKpls9tIs",
   authDomain: "itinera-33a29.firebaseapp.com",
@@ -1776,7 +1776,7 @@ function renderVisitor(container,data,audience,now=Date.now()){
  }
  container.hidden=false;return true;
 }
-// Injection point for a future verified read-only backend. No backend is enabled in Alfa 10.
+// Interfaz de consulta de publicaciones por audiencia.
 function mountVisitor({code,button,status,out,audience,lookup,hash=''}){
  if(typeof lookup!=='function')return;
  let generation=0;code.disabled=false;button.disabled=false;const access=code.closest('section');const change=document.createElement('button');change.type='button';change.className='ui-change-trip';change.textContent='Cambiar excursión';change.dataset.uiIcon='refresh';change.hidden=true;access.before(change);const setOpen=opened=>{access.hidden=opened;change.hidden=!opened;document.body.classList.toggle('ui-trip-open',opened);};change.onclick=()=>{generation++;out.replaceChildren();out.hidden=true;code.value='';status.textContent='Introduce el código de acceso.';setOpen(false);code.focus();};

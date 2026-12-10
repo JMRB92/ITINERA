@@ -1,4 +1,4 @@
-name: ITINERA BETA 1.2 - publicar revision verificada
+name: ITINERA 1.0 - publicar revision verificada
 on:
   push:
     branches: ['validation/full-alfa20']
@@ -24,12 +24,12 @@ jobs:
           cp -a app/assets app/core app/data app/vendor app/profesor app/admin app/viaje site/
           touch site/.nojekyll
           printf '%s\n' "$GITHUB_SHA" > site/version.txt
-          (cd site && zip -qr ../ITINERA-BETA-1.2.zip .)
+          (cd site && zip -qr ../ITINERA-1.0.zip .)
       - uses: actions/upload-artifact@v4
         with:
-          name: ITINERA-BETA-1.2
+          name: ITINERA-1.0
           path: |
-            ITINERA-BETA-1.2.zip
+            ITINERA-1.0.zip
             app/firestore.rules
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -45,7 +45,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publicar beta verificada
+      - name: Publicar versión estable
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Verificar sitio publicado
@@ -56,7 +56,7 @@ jobs:
           for i in $(seq 1 12); do
             if test "$(curl -fsSL "${URL%/}/version.txt?rev=$GITHUB_SHA")" = "$GITHUB_SHA"; then
               for path in index.html admin/index.html profesor/index.html viaje/index.html viaje/familias/index.html; do
-                curl -fsSL "${URL%/}/$path?rev=$GITHUB_SHA" | grep -q 'BETA 1.2'
+                curl -fsSL "${URL%/}/$path?rev=$GITHUB_SHA" | grep -Fq 'ITINERA · 1.0 · Sin servicios de pago'
               done
               exit 0
             fi

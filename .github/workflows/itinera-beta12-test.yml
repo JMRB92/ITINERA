@@ -1,7 +1,7 @@
-name: ITINERA BETA 1.2 - pruebas sin publicación
+name: ITINERA - pruebas de aplicación
 on:
   push:
-    branches: ['beta12-usabilidad', 'ui-beta-1.3', 'ui-simplificada']
+    branches: ['beta12-usabilidad', 'ui-beta-1.3', 'ui-simplificada', 'validation/full-alfa20']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,8 +22,8 @@ jobs:
           node --check app/sw.js
           python -m json.tool app/firebase.json >/dev/null
           test "$(find app -type f | wc -l)" -eq 31
-          grep -Eq 'itinera-shell-beta12-(usabilidad|ui-preview1|ui-simple1)' app/sw.js
-          for page in app/index.html app/admin/index.html app/profesor/index.html app/viaje/index.html app/viaje/familias/index.html; do grep -q 'BETA 1.2' "$page"; done
+          grep -Eq 'itinera-shell-(beta12-(usabilidad|ui-preview1|ui-simple1)|v1\.0)' app/sw.js
+          for page in app/index.html app/admin/index.html app/profesor/index.html app/viaje/index.html app/viaje/familias/index.html; do grep -Eq 'BETA 1\.2|ITINERA · 1\.0 · Sin servicios de pago' "$page"; done
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
