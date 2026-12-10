@@ -116,6 +116,10 @@ service cloud.firestore {
    allow delete: if signed() && publicationOwner(resource.data.tripId);
   }
 
+  // Server-only short-code index and counters. Admin SDK alone accesses these.
+  match /shortAliases/{id} { allow read, write: if false; }
+  match /shortByToken/{id} { allow read, write: if false; }
+  match /shortLimits/{id} { allow read, write: if false; }
   match /{document=**} { allow read, write: if false; }
  }
 }
