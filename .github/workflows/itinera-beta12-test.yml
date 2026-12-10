@@ -1,7 +1,7 @@
 name: ITINERA BETA 1.2 - pruebas sin publicación
 on:
   push:
-    branches: ['beta12-usabilidad']
+    branches: ['beta12-usabilidad', 'ui-beta-1.3']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +22,7 @@ jobs:
           node --check app/sw.js
           python -m json.tool app/firebase.json >/dev/null
           test "$(find app -type f | wc -l)" -eq 31
-          grep -q 'itinera-shell-beta12-usabilidad' app/sw.js
+          grep -Eq 'itinera-shell-beta12-(usabilidad|ui-preview1)' app/sw.js
           for page in app/index.html app/admin/index.html app/profesor/index.html app/viaje/index.html app/viaje/familias/index.html; do grep -q 'BETA 1.2' "$page"; done
       - uses: actions/setup-python@v5
         with:
@@ -125,7 +125,13 @@ jobs:
                 page.locator('.activity-row input[type=text]').first.press('Tab')
                 page.locator('#editor-next').click()
                 expect(page.locator('.module-group')).to_have_count(4)
+                page.locator('#module-list label').filter(has_text='cuaderno').locator('input[type=checkbox]').evaluate("el=>{const group=el.closest('.ui-module-fold');if(group)group.open=true;}")
                 page.locator('#module-list label').filter(has_text='cuaderno').locator('input[type=checkbox]').check()
+                if page.locator('.ui-progress').count():
+                    expect(page.locator('.ui-progress')).to_have_attribute('max','6')
+                    assert page.locator('.ui-progress').evaluate('el=>el.value')==4
+                    expect(page.locator('.ui-module-fold[open]')).to_have_count(1)
+                    expect(page.locator('.ui-module-fold[open]')).to_contain_text('Aprendizaje')
                 page.locator('#editor-next').click()
                 expect(page.locator('#trip-preview')).to_contain_text('Viaje de prueba')
                 page.locator('#preview-audience').select_option('student')
