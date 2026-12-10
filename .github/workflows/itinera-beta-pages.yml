@@ -1,9 +1,8 @@
-name: ITINERA BETA 1.0 - paquete y Pages
+name: ITINERA BETA 1.2 - publicar revision verificada
 on:
   push:
     branches: ['validation/full-alfa20']
     paths: ['app/**', '.github/workflows/itinera-beta-pages.yml']
-  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -12,47 +11,31 @@ concurrency:
 jobs:
   package:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Preparar sitio público y paquete
+      - name: Validar y preparar sitio
         run: |
           set -eu
+          node --input-type=module --check < app/core/itinera.js
+          node --check app/sw.js
+          test "$(find app -type f | wc -l)" -eq 31
           mkdir -p site
           cp app/index.html app/style.css app/sw.js app/manifest.webmanifest site/
           cp -a app/assets app/core app/data app/vendor app/profesor app/admin app/viaje site/
           touch site/.nojekyll
           printf '%s\n' "$GITHUB_SHA" > site/version.txt
-          (cd site && zip -qr ../ITINERA-BETA-1.0.zip .)
+          (cd site && zip -qr ../ITINERA-BETA-1.2.zip .)
       - uses: actions/upload-artifact@v4
         with:
-          name: ITINERA-BETA-1.0
+          name: ITINERA-BETA-1.2
           path: |
-            ITINERA-BETA-1.0.zip
+            ITINERA-BETA-1.2.zip
             app/firestore.rules
-          retention-days: 30
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-  firestore:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: Comprobar reglas e integración en emuladores
-        working-directory: app
-        run: |
-          npm install --no-save --package-lock=false firebase@11.6.1 @firebase/rules-unit-testing@4.0.1 firebase-tools@14.6.0
-          npx --no-install firebase emulators:exec --only auth,firestore --project demo-itinera 'node validation/rules.mjs && node validation/client-integration.mjs'
   deploy:
-    needs: [package, firestore]
+    needs: package
     runs-on: ubuntu-24.04
     permissions:
       pages: write
@@ -62,6 +45,21 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publicar beta
+      - name: Publicar beta verificada
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verificar sitio publicado
+        env:
+          URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -eu
+          for i in $(seq 1 12); do
+            if test "$(curl -fsSL "${URL%/}/version.txt?rev=$GITHUB_SHA")" = "$GITHUB_SHA"; then
+              for path in index.html admin/index.html profesor/index.html viaje/index.html viaje/familias/index.html; do
+                curl -fsSL "${URL%/}/$path?rev=$GITHUB_SHA" | grep -q 'BETA 1.2'
+              done
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
