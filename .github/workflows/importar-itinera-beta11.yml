@@ -1,0 +1,181 @@
+name: ITINERA BETA 1.1 - importar ZIP, verificar y publicar
+on:
+  push:
+    branches: ['validation/full-alfa20']
+    paths: ['ITINERA-BETA-1.1-ILUSTRADA.zip', '.github/workflows/importar-itinera-beta11.yml']
+permissions:
+  contents: read
+concurrency:
+  group: itinera-beta-pages
+  cancel-in-progress: false
+jobs:
+  import_and_verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verificar ZIP exacto y extraer únicamente app
+        run: |
+          python3 - <<'PY'
+          import hashlib, zipfile, stat, shutil
+          from pathlib import Path, PurePosixPath
+          archive=Path('ITINERA-BETA-1.1-ILUSTRADA.zip')
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()=='0dfa10d5cde8d8e74718d28560420864f7a4ce9ed6519e968943c30a4c64d700', 'El ZIP no coincide con la revisión entregada'
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              assert len(z.infolist())==31
+              assert len(set(z.namelist()))==len(z.namelist())
+              for item in z.infolist():
+                  p=PurePosixPath(item.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in item.filename
+                  assert not stat.S_ISLNK(item.external_attr >> 16)
+              for path in ('app/firestore.rules','app/firebase.json'):
+                  assert Path(path).read_bytes()==z.read(path), 'La configuración Firebase de la rama ha cambiado: '+path
+              assert hashlib.sha256(z.read('app/assets/bannerSkLine.webp')).hexdigest()=='ce11500271cbbc0566c08b73c98f602abcb902b7aed367135c56f31d5c602767'
+              shutil.rmtree('app')
+              for item in z.infolist():
+                  if item.filename.startswith('app/') and not item.is_dir():
+                      target=Path(item.filename)
+                      target.parent.mkdir(parents=True,exist_ok=True)
+                      with z.open(item) as source, target.open('wb') as out:
+                          shutil.copyfileobj(source,out)
+          PY
+          git add -A -- app
+          git diff --cached --stat
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar sintaxis JavaScript y configuración
+        run: |
+          node --input-type=module --check < app/core/itinera.js
+          node --check app/sw.js
+          python -m json.tool app/firebase.json >/dev/null
+          test "$(find app -type f | wc -l)" -eq 31
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar Chromium
+        run: |
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Comprobar las cinco interfaces y accesos de demostración
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from threading import Thread
+          from functools import partial
+          from playwright.sync_api import sync_playwright,expect
+          root=Path('app').resolve()
+          server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
+          Thread(target=server.serve_forever,daemon=True).start()
+          base='http://127.0.0.1:'+str(server.server_port)+'/'
+          try:
+              with sync_playwright() as p:
+                  browser=p.chromium.launch(args=['--no-sandbox'])
+                  for width in (360,1280):
+                      page=browser.new_page(viewport={'width':width,'height':900})
+                      errors=[]
+                      page.on('pageerror',lambda e: errors.append(str(e)))
+                      page.on('response',lambda r: errors.append(str(r.status)+' '+r.url) if r.url.startswith(base) and r.status>=400 else None)
+                      for route,title in [('', 'ITINERA'),('admin/','Superadministrador'),('profesor/','Profesorado'),('viaje/','Alumnado'),('viaje/familias/','Familias')]:
+                          page.goto(base+route+'index.html')
+                          expect(page.locator('h1')).to_have_text(title)
+                          expect(page.locator('.hero img')).to_be_visible()
+                          assert page.locator('.hero img').evaluate("(i)=>i.complete && i.naturalWidth>0 && i.src.endsWith('/bannerSkLine.webp')")
+                          assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (title,width,'Desbordamiento horizontal')
+                          if not route:
+                              expect(page.locator('.home-access a')).to_have_count(4)
+                              for name in ['banner-paris.webp','banner-roma.webp','banner-merida.webp']:
+                                  assert page.evaluate('async (url)=>{const i=new Image();i.src=url;await i.decode();return i.naturalWidth>0 && i.naturalHeight>0}',base+'assets/'+name)
+                          page.screenshot(path='evidence/'+str(width)+'-'+title+'.png',full_page=True)
+                          print('OK',width,title)
+                      for route,token,wrong,is_family in [('viaje/','1'*32,'2'*32,False),('viaje/familias/','2'*32,'1'*32,True)]:
+                          page.goto(base+route+'index.html?demo=1#'+token)
+                          result=page.locator('#visitor-results')
+                          expect(result).to_be_visible()
+                          expect(result).to_contain_text('Visita de ejemplo')
+                          expect(result.locator('.module-cards')).to_be_visible()
+                          expect(result.locator('.destination-art img')).to_have_attribute('src',base+'assets/banner-merida.webp')
+                          expect(result.locator('.destination-art img')).to_be_visible()
+                          assert result.locator('.destination-art img').evaluate('(i)=>i.complete && i.naturalWidth>0')
+                          page.screenshot(path='evidence/'+str(width)+'-'+('familias' if is_family else 'alumnado')+'-merida.png',full_page=True)
+                          expect(result.locator('#mod-cuaderno')).to_have_count(0 if is_family else 1)
+                          page.locator('#code').fill(wrong)
+                          page.locator('#visitor-submit-wrap button').click()
+                          expect(result).to_be_hidden()
+                          expect(page.locator('#visitor-result-status')).to_contain_text('no disponible')
+                          print('OK',width,route,'aislamiento de audiencia')
+                      assert not errors,errors
+                      page.close()
+                  browser.close()
+          finally:
+              server.shutdown()
+          PY
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verificar reglas con la suite histórica fuera del paquete
+        run: |
+          git worktree add --detach /tmp/itinera-validation 601d1a3dec4e31d92a4d013f8729fabdbb54122d
+          cmp app/firestore.rules /tmp/itinera-validation/app/firestore.rules
+          cd /tmp/itinera-validation/app
+          npm install --no-save --package-lock=false firebase@11.6.1 @firebase/rules-unit-testing@4.0.1 firebase-tools@14.6.0
+          npx --no-install firebase emulators:exec --only auth,firestore --project demo-itinera 'node validation/rules.mjs && node validation/client-integration.mjs'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencias-beta11
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Guardar revisión verificada sin sobrescribir historial
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git rm --ignore-unmatch ITINERA-BETA-1.1-ILUSTRADA.zip ITINERA-BETA-1.1-LIMPIA.zip
+            git commit -m "Integrar los 31 archivos de ITINERA BETA 1.1 ilustrada"
+            git push origin HEAD:refs/heads/validation/full-alfa20
+          else
+            git fetch origin validation/full-alfa20
+            test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          fi
+      - name: Generar paquete y sitio Pages
+        run: |
+          mkdir -p site
+          cp app/index.html app/style.css app/sw.js app/manifest.webmanifest site/
+          cp -a app/assets app/core app/data app/vendor app/profesor app/admin app/viaje site/
+          touch site/.nojekyll
+          git rev-parse HEAD > site/version.txt
+          (cd site && zip -qr ../ITINERA-BETA-1.1.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ITINERA-BETA-1.1
+          path: |
+            ITINERA-BETA-1.1.zip
+            app/firestore.rules
+          retention-days: 30
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: import_and_verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar beta verificada
+        id: deployment
+        uses: actions/deploy-pages@v4
