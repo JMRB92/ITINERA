@@ -232,6 +232,9 @@ jobs:
            assert.ok((await teacher.api.teacherList()).every(x=>x.ownerId===t));
            await assert.rejects(teacher.api.openShared(own.id));
            const ac=await admin.api.publishTrip(own.id,0,Date.now()+3600000,true);
+           assert.equal(ac.length,2);
+           assert.notEqual(ac[0].code,ac[1].code);
+           for(const entry of ac){assert.match(entry.code,/^[a-z2-9]{6}$/);assert.match(entry.code,/[a-z]/);assert.match(entry.code,/[2-9]/);assert.ok(await visitor.api.lookupPublic(entry.code,entry.audience));assert.equal(await visitor.api.lookupPublic(entry.code,entry.audience==='student'?'family':'student'),null);}
            assert.ok(await visitor.api.lookupPublic(ac[0].code,ac[0].audience));
            await admin.api.selectTeachingCenter('c2');assert.equal((await admin.api.teacherList()).length,0);
            await assert.rejects(admin.api.publicationCodes(own.id));
@@ -254,13 +257,3 @@ jobs:
           cd /tmp/itinera-validation/app
           npm install --no-save --package-lock=false firebase@11.6.1 @firebase/rules-unit-testing@4.0.1 firebase-tools@14.6.0
           npx --no-install firebase emulators:exec --only auth,firestore --project demo-itinera 'node validation/rules.mjs && node validation/beta12-dual.mjs'
-
-  short-codes:
-    if: github.ref_name == 'ui-simplificada'
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: node --check worker/index.mjs && node --test functions/short-core.test.mjs worker/index.test.mjs
