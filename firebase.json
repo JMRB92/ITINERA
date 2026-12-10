@@ -1,9 +1,0 @@
-{
-  "firestore": {
-    "rules": "app/firestore.rules"
-  },
-  "functions": {
-    "source": "functions",
-    "runtime": "nodejs22"
-  }
-}
