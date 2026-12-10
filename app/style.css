@@ -76,3 +76,27 @@ main{max-width:1100px}button,a,input,select,textarea{touch-action:manipulation}b
 #admin-panel form{border:1px solid var(--line);border-radius:12px;padding:1rem;background:#faf8f3}
 #admin-results>p{padding:.65rem;border-bottom:1px solid var(--line)}
 @media(max-width:600px){.ui-wizard-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.ui-admin-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.ui-demo-grid{grid-template-columns:1fr;gap:.25rem}.ui-demo-grid dd{margin-bottom:.65rem}#teacher-panel,#admin-panel{padding:.75rem}.ui-session button{width:auto}#trip-form>section[data-step]{padding:.75rem}}
+
+/* Compact workspace, mobile-first */
+body.ui-authenticated main>.hero{display:none}
+body.ui-authenticated main>.note{font-size:.8rem;margin:.5rem 0;padding:.4rem .8rem}
+.ui-session{padding:.65rem 1rem;margin:.6rem 0}
+.ui-dashboard-actions{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:.5rem!important}
+.ui-dashboard-actions button{min-height:48px}
+.ui-editor-toolbar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;background:rgba(250,248,243,.98);border-top:1px solid var(--line);padding:.6rem .25rem max(.6rem,env(safe-area-inset-bottom))}
+.ui-editor-toolbar #editor-next{margin-left:auto}
+.ui-editor-toolbar #trip-cancel{font-size:.85rem}
+.ui-day-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:.4rem;padding:.3rem 0 .65rem}
+.ui-day-nav button{flex:0 0 auto;background:#f5f2e9;color:var(--ink);border:1px solid var(--line);font-size:.85rem}
+.ui-day-nav button[aria-pressed=true]{background:var(--ink);color:white}
+#itinerary-days .itinerary-day{margin:.5rem 0;padding:.85rem}
+#itinerary-days .itinerary-day h4{margin:.2rem 0}
+#itinerary-days .activity-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;align-items:end}
+#itinerary-days .activity-row label{min-width:0;margin:.3rem 0}
+#itinerary-days .activity-row button{font-size:.8rem;padding:.45rem}
+#itinerary-days .activity-row input,#itinerary-days .activity-row select{min-width:0;width:100%}
+#trip-dashboard #teacher-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.7rem;align-items:start}
+#trip-dashboard #teacher-results>article{margin:0;min-width:0;overflow-wrap:anywhere}
+#admin-panel form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+#admin-panel form h3,#admin-panel form button{grid-column:1/-1}
+@media(max-width:600px){#itinerary-days .activity-row{grid-template-columns:repeat(2,minmax(0,1fr))}.ui-editor-toolbar button{font-size:.8rem;padding:.55rem .65rem}#admin-panel form{grid-template-columns:1fr}.ui-dashboard-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.ui-wizard-tabs button{font-size:.76rem}}
