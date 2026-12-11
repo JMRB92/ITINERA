@@ -1666,7 +1666,7 @@ async function connect(){
 }
 async function createClient(auth,db,instance,{useEmulator=false}={}){
  const a=auth.getAuth(instance),d=db.getFirestore(instance);
- if(useEmulator){if(typeof location!=='undefined'&&!['localhost','127.0.0.1'].includes(location.hostname))throw new Error('Emulador solo local');auth.connectAuthEmulator(a,'http://127.0.0.1:9099');db.connectFirestoreEmulator(d,'127.0.0.1',8080);}
+ if(useEmulator){if(typeof location!=='undefined'&&!['localhost','127.0.0.1'].includes(location.hostname))throw new Error('Emulador solo local');auth.connectAuthEmulator(a,'http://127.0.0.1:9099',{disableWarnings:true});db.connectFirestoreEmulator(d,'127.0.0.1',8080);}
  await auth.setPersistence(a,auth.inMemoryPersistence);
  let current=null, selectedCenter=null;
  const list=async name=>(await db.getDocsFromServer(db.collection(d,name))).docs.map(x=>({...x.data(),id:x.id}));
