@@ -1,7 +1,7 @@
 name: ITINERA - pruebas de aplicación
 on:
   push:
-    branches: ['beta12-usabilidad', 'ui-beta-1.3', 'ui-simplificada', 'validation/full-alfa20']
+    branches: ['beta12-usabilidad', 'ui-beta-1.3', 'ui-simplificada', 'reparacion-intensiva', 'validation/full-alfa20']
   workflow_dispatch:
 permissions:
   contents: read
@@ -189,8 +189,12 @@ jobs:
                 copy=page.locator('#teacher-results article').filter(has_text='Copia de prueba')
                 copy.get_by_role('button',name='Editar',exact=True).click()
                 page.locator('[name=title]').fill('Copia guardada')
+                page.locator('[name=start]').fill('2027-05-12')
+                page.locator('[name=end]').fill('2027-05-14')
                 page.locator('#trip-submit').click()
                 expect(page.locator('#teacher-results')).to_contain_text('Copia guardada')
+                assert page.evaluate("testRecords.find(t=>t.title==='Copia guardada').itinerary.some(d=>d.date==='2027-05-12'&&d.activities.some(a=>a.title==='Visita de prueba'))")
+                assert page.evaluate("testRecords.find(t=>t.title==='Viaje actualizado').itinerary.some(d=>d.date==='2027-04-12')")
                 page.get_by_role('button',name='Crear excursión',exact=True).click()
                 expect(page.locator('.template-card').first).to_be_visible()
                 page.on('dialog',lambda dialog: dialog.accept())
@@ -279,6 +283,19 @@ jobs:
            const cc=await admin.api.publishTrip(saved.id,1,Date.now()+3600000,true);
            assert.equal(cc.length,2);
            for(const entry of cc)assert.equal((await visitor.api.lookupPublic(entry.code,entry.audience)).title,saved.title);
+           const {MODULES}=await load('core/model.js');
+           const rich={title:'Auditoría 30 módulos',type:'día',start:'2027-06-01',end:'2027-06-03',destinations:[{city:'Roma',country:'IT',timezone:'Europe/Rome'},{city:'París',country:'FR',timezone:'Europe/Paris'}],modules:MODULES,content:Object.fromEntries(MODULES.map(m=>[m,m==='cuestionarios'?'Capital de Italia | Roma | París':'Contenido de '+m])),itinerary:[{date:'2027-06-01',activities:[{title:'Visita al museo',time:'10:00',zone:'Europe/Rome',duration:90}]},{date:'2027-06-03',activities:[{title:'Paseo',time:'12:00',zone:'Europe/Paris',duration:60}]}]};
+           const richId=await admin.api.createTrip(rich);
+           const richCodes=await admin.api.publishTrip(richId,0,Date.now()+3600000,true);
+           for(const entry of richCodes){const data=await visitor.api.lookupPublic(entry.code,entry.audience);assert.ok(data);assert.equal(data.title,rich.title);assert.equal(data.itinerary.length,2);for(const m of data.modules)assert.equal(data.content[m],rich.content[m]);}
+           await admin.api.copyTrip(richId);
+           const richCopy=(await admin.api.teacherList()).find(x=>x.title===rich.title+' (copia)');
+           assert.ok(richCopy);assert.equal(richCopy.modules.length,30);
+           const {reconcileDates}=await load('core/itinerary.js');
+           const moved=reconcileDates(richCopy.itinerary,richCopy.start,'2027-07-01','2027-07-03');
+           await admin.api.editTrip(richCopy.id,{...richCopy,start:'2027-07-01',end:'2027-07-03',itinerary:moved},0);
+           const newCodes=await admin.api.publishTrip(richCopy.id,1,Date.now()+3600000,true);
+           for(const entry of newCodes)assert.equal((await visitor.api.lookupPublic(entry.code,entry.audience)).itinerary[0].date,'2027-07-01');
            await admin.api.unpublishTrip(own.id,1);
            await assert.rejects(visitor.api.lookupPublic(ac[0].code,ac[0].audience));
            await admin.api.saveCenter({id:'c',name:'Centro de prueba',active:false});
