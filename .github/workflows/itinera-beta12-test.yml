@@ -22,7 +22,7 @@ jobs:
           node --check app/sw.js
           python -m json.tool app/firebase.json >/dev/null
           test "$(find app -type f | wc -l)" -eq 31
-          grep -Eq 'itinera-shell-(beta12-(usabilidad|ui-preview1|ui-simple1)|v1\.0(\.[1234])?)' app/sw.js
+          grep -Eq 'itinera-shell-(beta12-(usabilidad|ui-preview1|ui-simple1)|v1\.0(\.[12345])?)' app/sw.js
           for page in app/index.html app/admin/index.html app/profesor/index.html app/viaje/index.html app/viaje/familias/index.html; do grep -Eq 'BETA 1\.2|ITINERA · 1\.0</footer>' "$page"; done
       - uses: actions/setup-python@v5
         with:

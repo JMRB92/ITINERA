@@ -1,5 +1,5 @@
 // Recursos estáticos únicamente; no cachear Firebase ni códigos de acceso.
-const CACHE="itinera-shell-v1.0.4";
+const CACHE="itinera-shell-v1.0.5";
 const SHELL=["./", "./admin/", "./admin/index.html", "./assets/bannerSkLine.webp", "./assets/banner-paris.webp", "./assets/banner-roma.webp", "./assets/banner-merida.webp", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/icono_IntPlaces.jpg", "./assets/icono_buses.jpg", "./assets/icono_contact.jpg", "./assets/icono_hotel.jpg", "./assets/icono_mapa.jpg", "./assets/icono_metro.jpg", "./assets/icono_schedule.jpg", "./assets/icono_traductor.jpg", "./assets/icono_weather.jpg", "./assets/logo.svg", "./core/itinera.js", "./data/destinations/index.json", "./data/monuments/index.json", "./data/templates/index.json", "./index.html", "./manifest.webmanifest", "./profesor/", "./profesor/index.html", "./style.css", "./sw.js", "./viaje/", "./viaje/familias/", "./viaje/familias/index.html", "./viaje/index.html"];
 const allowed=new Set(SHELL.map(x=>new URL(x,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll([...new Set(SHELL)]).then(()=>self.skipWaiting()))));
