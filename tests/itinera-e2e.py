@@ -56,8 +56,19 @@ try:
             page.locator('#module-list details').evaluate_all('(xs)=>xs.forEach(x=>x.open=true)')
             checks=page.locator('#module-list input[type=checkbox]:not(:checked)')
             if checks.count()==0: break
-            checks.first.check()
+            check=checks.first
+            check.evaluate('(el)=>el.scrollIntoView({block:"center"})')
+            check.click()
         assert page.locator('#module-list input[type=checkbox]:checked').count()==30
+        modules=page.locator('#module-list .module-choice textarea').evaluate_all("(xs)=>xs.map(x=>x.getAttribute('aria-label').slice('Contenido de '.length))")
+        assert len(set(modules))==30,modules
+        for module in modules:
+            area=page.get_by_label('Contenido de '+module,exact=True)
+            area.evaluate("(el)=>{el.closest('.ui-module-fold').open=true;el.closest('details').open=true}")
+            content={'cuestionarios':'Capital de Italia | Roma | París','gymkanas':'Localizar monumento','actividades':'Dibujar una columna','evaluación':'Organización'}.get(module,'Prueba '+module)
+            area.fill(content)
+        print('OK edición individual de los 30 módulos')
+
         page.locator('#trip-submit').click()
         card=page.locator('#teacher-results article').filter(has_text='Viaje integral navegador')
         expect(card).to_be_visible()
@@ -74,6 +85,56 @@ try:
             visitor=browser.new_page()
             visitor.goto(href.replace('#','?emulator=1#'))
             expect(visitor.locator('#visitor-results')).to_contain_text('Viaje integral navegador')
+            result=visitor.locator('#visitor-results')
+            family='/familias/' in href
+            expected=[m for m in modules if m not in (['contactos','documentación','personalizado','familias'] if not family else ['contactos','documentación','personalizado','actividades','gymkanas','cuestionarios','cuaderno','evaluación'])]
+            assert result.locator('.module-card').count()==len(expected)
+            for module in expected:
+                result.get_by_role('button',name=module.capitalize(),exact=True).click()
+                section=result.locator('[id="mod-'+module+'"]')
+                expect(section).to_be_visible()
+                expect(result.locator('.module-section:visible')).to_have_count(1)
+            if not family:
+                def open_module(name):
+                    result.get_by_role('button',name=name.capitalize(),exact=True).click()
+                    return result.locator('[id="mod-'+name+'"]')
+                quiz=open_module('cuestionarios')
+                quiz.get_by_text('Roma',exact=True).click()
+                quiz.get_by_role('button',name='Corregir',exact=True).click()
+                expect(quiz).to_contain_text('1 / 1 aciertos')
+                for module in ['gymkanas','actividades']:
+                    section=open_module(module)
+                    section.locator('input[type=checkbox]').first.check()
+                    expect(section).to_contain_text('1 / 1 completadas')
+                    with visitor.expect_download() as downloaded:
+                        section.get_by_role('button',name='Descargar progreso').click()
+                    assert json.loads(Path(downloaded.value.path()).read_text())[0]['completed'] is True
+                assessment=open_module('evaluación')
+                assessment.locator('select').first.select_option('5')
+                with visitor.expect_download() as downloaded:
+                    assessment.get_by_role('button',name='Descargar valoración').click()
+                assert json.loads(Path(downloaded.value.path()).read_text())[0]['value']==5
+                journal=open_module('cuaderno')
+                journal.locator('input[type=checkbox]').check()
+                journal.get_by_label('Contraseña del cuaderno').fill('Prueba-local-2027!')
+                journal.get_by_role('button',name='Abrir cuaderno').click()
+                expect(journal).to_contain_text('Cuaderno abierto')
+                journal.get_by_label('Lugar',exact=True).fill('Roma')
+                journal.get_by_label('Experiencia',exact=True).fill('Entrada de prueba cifrada')
+                journal.get_by_label('Reflexión',exact=True).fill('Aprendizaje')
+                journal.get_by_role('button',name='Guardar entrada').click()
+                expect(journal).to_contain_text('Entrada de prueba cifrada')
+                assert not visitor.evaluate("JSON.stringify(localStorage).includes('Entrada de prueba cifrada')")
+                journal.get_by_role('button',name='Bloquear',exact=True).click()
+                expect(journal.get_by_label('Experiencia',exact=True)).to_be_hidden()
+                journal.get_by_label('Contraseña del cuaderno').fill('Prueba-local-2027!')
+                journal.get_by_role('button',name='Abrir cuaderno').click()
+                expect(journal).to_contain_text('Entrada de prueba cifrada')
+                print('OK herramientas educativas y cuaderno cifrado')
+            else:
+                expect(result.locator('#mod-cuaderno')).to_have_count(0)
+            print('OK módulos visibles por audiencia',len(expected))
+
             visitor.close()
         card.get_by_role('button',name='Gestión',exact=True).click()
         card.get_by_role('button',name='Duplicar',exact=True).click()
