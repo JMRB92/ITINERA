@@ -10,7 +10,7 @@ function renderCityArt(doc,host,destinations){const art=doc.createElement('div')
 factories["core/pwa.js"]=async function(load){
 // No se habilita caché hasta consentimiento explícito; no se cachean publicaciones privadas.
 const button=document.getElementById('offline-enable');const status=document.getElementById('offline-status');
-if(button)button.onclick=async()=>{try{if(!('serviceWorker'in navigator))throw Error('Navegador sin soporte');await navigator.serviceWorker.register(new URL('../sw.js',import.meta.url));status.textContent='Registro solicitado. La instalación offline requiere comprobar el navegador.';}catch(e){status.textContent=e.message;}};
+if('serviceWorker'in navigator && location.protocol==='https:')navigator.serviceWorker.register(new URL('../sw.js',import.meta.url)).catch(()=>{});
 
 return {};
 };

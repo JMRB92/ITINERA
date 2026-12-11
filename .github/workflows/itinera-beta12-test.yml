@@ -22,8 +22,8 @@ jobs:
           node --check app/sw.js
           python -m json.tool app/firebase.json >/dev/null
           test "$(find app -type f | wc -l)" -eq 31
-          grep -Eq 'itinera-shell-(beta12-(usabilidad|ui-preview1|ui-simple1)|v1\.0)' app/sw.js
-          for page in app/index.html app/admin/index.html app/profesor/index.html app/viaje/index.html app/viaje/familias/index.html; do grep -Eq 'BETA 1\.2|ITINERA · 1\.0 · Sin servicios de pago' "$page"; done
+          grep -Eq 'itinera-shell-(beta12-(usabilidad|ui-preview1|ui-simple1)|v1\.0(\.1)?)' app/sw.js
+          for page in app/index.html app/admin/index.html app/profesor/index.html app/viaje/index.html app/viaje/familias/index.html; do grep -Eq 'BETA 1\.2|ITINERA · 1\.0</footer>' "$page"; done
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -60,6 +60,10 @@ jobs:
                           assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (title,width,'Desbordamiento horizontal')
                           if not route:
                               expect(page.locator('.home-access a')).to_have_count(4)
+                              if page.locator('body.home-screen').count():
+                                  expect(page.locator('main details, #offline-enable, main .tag')).to_have_count(0)
+                                  expect(page.locator('footer')).to_have_text('ITINERA · 1.0')
+                                  assert page.evaluate('document.documentElement.scrollHeight <= innerHeight+2'), 'Portada no cabe en una pantalla'
                               for name in ['banner-paris.webp','banner-roma.webp','banner-merida.webp']:
                                   assert page.evaluate('async (url)=>{const i=new Image();i.src=url;await i.decode();return i.naturalWidth>0 && i.naturalHeight>0}',base+'assets/'+name)
                           page.screenshot(path='evidence/'+str(width)+'-'+title+'.png',full_page=True)
