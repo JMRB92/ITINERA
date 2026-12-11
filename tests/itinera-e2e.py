@@ -190,6 +190,57 @@ try:
         copy.get_by_text('Revisar contenido antes de publicar',exact=True).click()
         copy.get_by_role('button',name='Publicar accesos',exact=True).click()
         expect(copy).to_contain_text('Publicada')
+        copy.get_by_role('button',name='Publicación',exact=True).click()
+        copy.get_by_role('button',name='Consultar códigos y QR',exact=True).click()
+        codes=copy.locator('[data-published-codes]')
+        expect(codes.locator('a')).to_have_count(2)
+        urls=[link.get_attribute('href') for link in codes.locator('a').all()]
+        assert len({url.split('#')[-1] for url in urls})==2
+        for url in urls:
+            assert len(url.split('#')[-1])==6
+        # QR generation uses HTTPS production URLs; inspect real SVG downloads in a safe local preview.
+        qr=page.evaluate("""async()=>{const {load}=await import('../core/itinera.js');const {qrSvg}=await load('core/qr.js');return qrSvg('https://jmrb92.github.io/ITINERA/viaje/#abc234')}""")
+        assert qr.startswith('<svg') and 'viewBox' in qr and '<path' in qr
+        codes.get_by_role('button',name='Revocar alumnado',exact=True).click()
+        expect(page.locator('#teacher-status')).to_contain_text('Operación completada')
+        for url in urls:
+            visitor=browser.new_page()
+            visitor.goto(url.replace('#','?emulator=1#'))
+            if '/familias/' in url:
+                expect(visitor.locator('#visitor-results')).to_contain_text('Copia integral')
+            else:
+                expect(visitor.locator('#visitor-result-status')).to_contain_text('no disponible',ignore_case=True)
+            visitor.close()
+        copy.get_by_role('button',name='Publicación',exact=True).click()
+        copy.get_by_role('button',name='Retirar publicación',exact=True).click()
+        expect(copy).to_contain_text('Borrador')
+        page.get_by_role('button',name='Crear excursión',exact=True).click()
+        page.locator('[name=title]').fill('Recuperación tras cerrar sesión')
+        page.locator('[name=start]').fill('2027-08-01')
+        page.locator('[name=end]').fill('2027-08-02')
+        page.locator('#editor-next').click()
+        page.locator('#city-cards button').first.click()
+        page.locator('#persistent-optin').evaluate("(e)=>{e.closest('details').open=true;}")
+        page.locator('#persistent-optin').check()
+        expect(page.locator('#autosave-status')).to_contain_text('Copia local de recuperación guardada')
+        page.locator('.ui-account-toggle').click()
+        page.locator('#logout').click()
+        expect(page.locator('#email')).to_be_visible()
+        page.locator('#email').fill('browser@example.test')
+        page.locator('#password').fill(PASSWORD)
+        page.get_by_role('button',name='Iniciar sesión',exact=True).click()
+        expect(page.locator('#admin-panel')).to_be_visible()
+        page.locator('.ui-account-toggle').click()
+        page.get_by_label('Centro educativo',exact=True).select_option('browser-center')
+        page.get_by_role('button',name='Trabajar como profesor',exact=True).click()
+        expect(page.locator('#teacher-panel')).to_be_visible()
+        page.get_by_role('button',name='Recuperar copia',exact=True).click()
+        expect(page.locator('[name=title]')).to_have_value('Recuperación tras cerrar sesión')
+        expect(page.locator('[name=start]')).to_have_value('2027-08-01')
+        expect(page.locator('[name=end]')).to_have_value('2027-08-02')
+        page.locator('#trip-submit').click()
+        expect(page.locator('#teacher-results')).to_contain_text('Recuperación tras cerrar sesión')
+        print('OK recuperación persistente y revocación por audiencia',flush=True)
         templates=json.loads((root/'data/templates/index.json').read_text())['templates']
         for template in templates:
             title=template['trip']['title']
