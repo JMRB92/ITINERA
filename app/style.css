@@ -271,3 +271,9 @@ header .ui-header-session{margin-left:0}header .theme-toggle{margin-left:auto}
 @media(max-width:600px){.ui-account-body{right:0}.ui-account-toggle{width:40px;height:40px}}
 
 #wizard-status:not(:empty){display:block;position:relative;margin:.5rem 0;padding:.7rem .85rem;border:1px solid var(--gold);border-radius:8px;color:var(--ink);background:var(--surface-alt);font-weight:600;scroll-margin-top:85px}
+
+/* Reserve scroll clearance for the sticky editor controls; never cover fields. */
+html{scroll-padding-top:calc(var(--header-offset,80px) + 52px);scroll-padding-bottom:132px}
+#trip-form :is(input,textarea,select,button,summary){scroll-margin-block:12px}
+#trip-form .ui-editor-toolbar{position:static;z-index:auto}
+@media(max-width:600px){html{scroll-padding-bottom:100px}}
