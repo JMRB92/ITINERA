@@ -241,3 +241,22 @@ button.theme-toggle::before{display:none}
 .ui-authenticated .ui-environment{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.65rem}.ui-environment h2{font-family:inherit;font-size:.85rem;margin:0}.ui-environment select{width:auto;max-width:100%;min-height:36px;padding:.4rem}.ui-authenticated main>.note{display:none}
 @media(min-width:900px){.admin-workspace .admin-editor{max-width:760px}.admin-workspace .ui-admin-tabs button{padding-inline:1.3rem!important}.ui-authenticated main{max-width:1200px}}
 @media(max-width:600px){.admin-metrics{gap:.35rem}.admin-metrics>div{padding:.65rem .5rem}.admin-metrics strong{font-size:1.35rem}.admin-metrics span{font-size:.65rem}.admin-toolbar input[type=search]{flex-basis:100%}.admin-toolbar select{flex:1;max-width:none}.admin-workspace .admin-editor form{grid-template-columns:1fr;gap:.4rem}.admin-workspace .admin-editor form button{grid-column:1}.admin-workspace .ui-admin-tabs button{padding-inline:.65rem!important}.admin-record{gap:.4rem!important;padding:.65rem!important}}
+
+/* Header account menu: session and environment outside scrolling content. */
+header{flex-wrap:nowrap;overflow:visible}
+header .ui-header-session{display:flex;align-items:center;gap:.65rem;margin:0 0 0 auto;padding:0;border:0;background:transparent;box-shadow:none;flex:none}
+header .ui-header-session+.theme-toggle{margin-left:0}
+.ui-current-area{font-size:.82rem;font-weight:600;color:var(--muted)}
+.ui-account{position:relative;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.ui-account-toggle{display:grid;place-items:center;list-style:none;width:36px;height:36px;border-radius:50%;background:var(--surface-alt);border:1px solid var(--line);font-size:.85rem;color:var(--gold);font-weight:700;cursor:pointer}
+.ui-account-toggle::-webkit-details-marker{display:none}.ui-account-toggle::marker{content:''}
+.ui-account-body{position:absolute;top:calc(100% + .6rem);right:0;width:min(310px,calc(100vw - 24px));padding:.85rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 35px #0003;display:flex;flex-direction:column;gap:.65rem;z-index:40}
+.ui-account-body>strong{font-size:.8rem;overflow-wrap:anywhere}.ui-account-body>p{margin:0;font-size:.75rem;line-height:1.35}
+.ui-account-body .ui-environment{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;background:transparent;border:0;padding:.6rem 0 0;margin:0;box-shadow:none;border-top:1px solid var(--line)}
+.ui-account-body .ui-environment h2,.ui-account-body .ui-environment select{grid-column:1/-1}.ui-account-body .ui-environment select{width:100%;min-width:0}.ui-account-body .ui-environment button{font-size:.75rem}.ui-account-body #logout{align-self:flex-end;background:var(--surface-alt);color:var(--ink)}
+.ui-authenticated main{padding-top:.8rem}.ui-workspace.tile{border:0;background:transparent;box-shadow:none;padding:.75rem 0}.ui-workspace>h2{font-family:inherit;font-size:1.5rem;font-weight:650;margin:.2rem 0 .65rem}
+.ui-trip-filters{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}.ui-trip-filters input{flex:1 1 180px;width:auto;min-width:0}.ui-trip-filters select{width:auto}.ui-trip-filters input,.ui-trip-filters select{min-height:36px;font-size:.85rem;padding:.45rem .65rem}.ui-trip-filters #trip-refresh{background:var(--surface);color:var(--ink)}
+.ui-shared-access{padding:.55rem .75rem;margin:.5rem 0;font-size:.8rem;border-radius:8px}.ui-shared-row{display:flex;align-items:center;gap:.5rem;margin:.5rem 0 0}.ui-shared-row input{min-width:0;min-height:36px;font-size:.8rem}.ui-shared-row button{flex:none}
+#teacher-status:empty{display:none}#teacher-status{margin:.4rem 0;font-size:.85rem}
+#trip-form{scroll-margin-top:80px}
+@media(max-width:600px){header .ui-header-session{gap:.35rem}header .ui-current-area{display:none}.ui-account-toggle{width:34px;height:34px}.ui-account-body{right:-45px}.ui-trip-filters input{flex-basis:100%}.ui-trip-filters select{flex:1}.ui-shared-row{flex-wrap:wrap}.ui-shared-row input{flex:1 1 100%}}
