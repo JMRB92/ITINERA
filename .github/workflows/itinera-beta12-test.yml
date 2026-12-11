@@ -343,3 +343,18 @@ jobs:
           cd /tmp/itinera-validation/app
           npm install --no-save --package-lock=false firebase@11.6.1 @firebase/rules-unit-testing@4.0.1 firebase-tools@14.6.0
           npx --no-install firebase emulators:exec --only auth,firestore --project demo-itinera 'node validation/rules.mjs && node validation/beta12-dual.mjs'
+          # Browser uses the actual deployed application bundle, not a mock API.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar navegador integrado
+        run: |
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Chromium autenticado con Firebase Emulator
+        run: |
+          export ITINERA_APP="$GITHUB_WORKSPACE/app"
+          export ITINERA_E2E="$GITHUB_WORKSPACE/tests/itinera-e2e.py"
+          cd /tmp/itinera-validation/app
+          npx --no-install firebase emulators:exec --only auth,firestore --project demo-itinera 'python "$ITINERA_E2E"'
+
