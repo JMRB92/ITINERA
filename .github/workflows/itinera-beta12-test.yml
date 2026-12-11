@@ -55,6 +55,9 @@ jobs:
                       for route,title in [('', 'ITINERA'),('admin/','Superadministrador'),('profesor/','Profesorado'),('viaje/','Alumnado'),('viaje/familias/','Familias')]:
                           page.goto(base+route+'index.html')
                           expect(page.locator('h1')).to_have_text(title)
+                          if page.locator('header .brand-home').count():
+                              expect(page.locator('header .brand-home')).to_have_attribute('href', '../../' if route=='viaje/familias/' else '../' if route else './')
+                              expect(page.locator('header .brand-home img')).to_be_visible()
                           if page.locator('#theme-toggle').count():
                               toggle=page.locator('#theme-toggle')
                               expect(toggle).to_be_visible()
