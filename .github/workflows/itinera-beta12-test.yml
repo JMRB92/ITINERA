@@ -285,6 +285,8 @@ jobs:
            for(const entry of cc)assert.equal((await visitor.api.lookupPublic(entry.code,entry.audience)).title,saved.title);
            const {MODULES}=await load('core/model.js');
            const rich={title:'Auditoría 30 módulos',type:'día',start:'2027-06-01',end:'2027-06-03',destinations:[{city:'Roma',country:'IT',timezone:'Europe/Rome'},{city:'París',country:'FR',timezone:'Europe/Paris'}],modules:MODULES,content:Object.fromEntries(MODULES.map(m=>[m,m==='cuestionarios'?'Capital de Italia | Roma | París':'Contenido de '+m])),itinerary:[{date:'2027-06-01',activities:[{title:'Visita al museo',time:'10:00',zone:'Europe/Rome',duration:90}]},{date:'2027-06-03',activities:[{title:'Paseo',time:'12:00',zone:'Europe/Paris',duration:60}]}]};
+           await assert.rejects(admin.api.createTrip({...rich,content:{portada:'x'.repeat(4001)}}));
+           await assert.rejects(admin.api.createTrip({...rich,content:{portada:123}}));
            const richId=await admin.api.createTrip(rich);
            const richCodes=await admin.api.publishTrip(richId,0,Date.now()+3600000,true);
            for(const entry of richCodes){const data=await visitor.api.lookupPublic(entry.code,entry.audience);assert.ok(data);assert.equal(data.title,rich.title);assert.equal(data.itinerary.length,2);for(const m of data.modules)assert.equal(data.content[m],rich.content[m]);}
@@ -315,6 +317,16 @@ jobs:
            await admin.api.transferTrip(lifecycleId,t,7);
            assert.ok((await teacher.api.teacherList()).some(x=>x.id===lifecycleId&&x.ownerId===t));
            console.log('OK: colaboración, conflicto de revisión, revocación, archivo, copia y transferencia');
+           const {exportTrip,importTrip,importCsv}=await load('core/local-documents.js');
+           const {programPdf,familyPdf,dossierPdf}=await load('core/pdf-export.js');
+           const {itineraryXlsx,itineraryRows}=await load('core/xlsx.js');
+           const {qrSvg}=await load('core/qr.js');
+           assert.deepEqual(importTrip(exportTrip(rich)).itinerary,rich.itinerary);
+           assert.deepEqual(importCsv('fecha,hora,titulo,duracion,zona\\n2027-06-01,10:00,Visita al museo,90,Europe/Rome',rich),rich.itinerary.slice(0,1));
+           for(const pdf of [programPdf,familyPdf,dossierPdf])assert.ok(new TextDecoder().decode(pdf(rich)).startsWith('%PDF-1.4'));
+           assert.equal(itineraryXlsx(itineraryRows(rich))[0],80);
+           for(const entry of newCodes)assert.ok(qrSvg('https://jmrb92.github.io/ITINERA/viaje/'+(entry.audience==='family'?'familias/':'')+'#'+entry.code).startsWith('<svg'));
+           console.log('OK: JSON, CSV, PDF, Excel y QR');
            await admin.api.unpublishTrip(own.id,1);
            await assert.rejects(visitor.api.lookupPublic(ac[0].code,ac[0].audience));
            await admin.api.saveCenter({id:'c',name:'Centro de prueba',active:false});
