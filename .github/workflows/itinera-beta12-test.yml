@@ -22,7 +22,7 @@ jobs:
           node --check app/sw.js
           python -m json.tool app/firebase.json >/dev/null
           test "$(find app -type f | wc -l)" -eq 31
-          grep -Eq 'itinera-shell-(beta12-(usabilidad|ui-preview1|ui-simple1)|v1\.0(\.[1234567])?)' app/sw.js
+          grep -Eq 'itinera-shell-(beta12-(usabilidad|ui-preview1|ui-simple1)|v1\.0(\.[12345678])?)' app/sw.js
           for page in app/index.html app/admin/index.html app/profesor/index.html app/viaje/index.html app/viaje/familias/index.html; do grep -Eq 'BETA 1\.2|ITINERA · 1\.0</footer>' "$page"; done
       - uses: actions/setup-python@v5
         with:
@@ -186,6 +186,11 @@ jobs:
                 page.locator('.ui-management-tabs').first.get_by_role('button',name='Gestión',exact=True).click()
                 page.get_by_role('button',name='Duplicar',exact=True).click()
                 expect(page.locator('#teacher-results')).to_contain_text('Copia de prueba')
+                copy=page.locator('#teacher-results article').filter(has_text='Copia de prueba')
+                copy.get_by_role('button',name='Editar',exact=True).click()
+                page.locator('[name=title]').fill('Copia guardada')
+                page.locator('#trip-submit').click()
+                expect(page.locator('#teacher-results')).to_contain_text('Copia guardada')
                 page.get_by_role('button',name='Crear excursión',exact=True).click()
                 expect(page.locator('.template-card').first).to_be_visible()
                 page.on('dialog',lambda dialog: dialog.accept())
@@ -265,6 +270,15 @@ jobs:
            await assert.rejects(admin.api.openShared(own.id));
            await admin.api.selectTeachingCenter('c');
            assert.equal((await admin.api.publicationCodes(own.id)).length,2);
+           await admin.api.copyTrip(own.id);
+           const copied=(await admin.api.teacherList()).find(x=>x.id!==own.id);
+           assert.ok(copied);assert.equal(copied.status,'draft');
+           await admin.api.editTrip(copied.id,{...copied,title:'Copia editada y guardada'},0);
+           const saved=(await admin.api.teacherList()).find(x=>x.id===copied.id);
+           assert.equal(saved.title,'Copia editada y guardada');assert.equal(saved.revision,1);
+           const cc=await admin.api.publishTrip(saved.id,1,Date.now()+3600000,true);
+           assert.equal(cc.length,2);
+           for(const entry of cc)assert.equal((await visitor.api.lookupPublic(entry.code,entry.audience)).title,saved.title);
            await admin.api.unpublishTrip(own.id,1);
            await assert.rejects(visitor.api.lookupPublic(ac[0].code,ac[0].audience));
            await admin.api.saveCenter({id:'c',name:'Centro de prueba',active:false});
