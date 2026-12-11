@@ -136,6 +136,45 @@ try:
             print('OK módulos visibles por audiencia',len(expected))
 
             visitor.close()
+        card.get_by_role('button',name='Exportar',exact=True).click()
+        with page.expect_download() as downloaded:
+            card.get_by_role('button',name='Exportar Excel',exact=True).click()
+        excel=Path(downloaded.value.path()).read_bytes()
+        with page.expect_download() as downloaded:
+            card.get_by_role('button',name='Exportar PDF programa',exact=True).click()
+        pdf=Path(downloaded.value.path()).read_bytes()
+        with page.expect_download() as downloaded:
+            card.get_by_role('button',name='Exportar JSON',exact=True).click()
+        original=json.loads(Path(downloaded.value.path()).read_text())
+        original=original.get('trip',original)
+        for extension,content,mime,message in [
+            ('.xlsx',excel,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','Importación incorporada'),
+            ('.pdf',pdf,'application/pdf','Revisa el itinerario importado')]:
+            page.get_by_role('button',name='Crear excursión',exact=True).click()
+            page.locator('[name=title]').fill('Importación '+extension)
+            page.locator('[name=start]').fill('2027-05-01')
+            page.locator('[name=end]').fill('2027-05-03')
+            page.locator('#editor-next').click()
+            page.locator('#city-cards button').first.click()
+            page.locator('#trip-form details').filter(has=page.get_by_text('Importar excursión o itinerario',exact=True)).evaluate_all('(xs)=>xs.forEach(x=>x.open=true)')
+            upload=page.locator('#trip-form input[type=file][accept="'+extension+'"]')
+            upload.evaluate("(e)=>{for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;}")
+            upload.set_input_files({'name':'itinerario'+extension,'mimeType':mime,'buffer':content})
+            expect(page.locator('#wizard-status')).to_contain_text(message)
+            page.locator('#trip-submit').click()
+            imported=page.locator('#teacher-results article').filter(has_text='Importación '+extension)
+            expect(imported).to_be_visible()
+            imported.get_by_role('button',name='Exportar',exact=True).click()
+            with page.expect_download() as downloaded:
+                imported.get_by_role('button',name='Exportar JSON',exact=True).click()
+            result=json.loads(Path(downloaded.value.path()).read_text())
+            result=result.get('trip',result)
+            def activities(trip):
+                return [(d['date'],a) for d in trip['itinerary'] for a in d['activities']]
+            assert activities(result)==activities(original),(extension,result,original)
+            assert result['start']==original['start'] and result['end']==original['end']
+            if extension=='.pdf': assert result['itinerary']==original['itinerary']
+            print('OK exportación e importación real',extension,flush=True)
         card.get_by_role('button',name='Gestión',exact=True).click()
         card.get_by_role('button',name='Duplicar',exact=True).click()
         copy=page.locator('#teacher-results article').filter(has_text='Viaje integral navegador (copia)')
