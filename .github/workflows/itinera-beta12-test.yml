@@ -22,7 +22,7 @@ jobs:
           node --check app/sw.js
           python -m json.tool app/firebase.json >/dev/null
           test "$(find app -type f | wc -l)" -eq 31
-          grep -Eq 'itinera-shell-(beta12-(usabilidad|ui-preview1|ui-simple1)|v1\.0(\.1)?)' app/sw.js
+          grep -Eq 'itinera-shell-(beta12-(usabilidad|ui-preview1|ui-simple1)|v1\.0(\.[12])?)' app/sw.js
           for page in app/index.html app/admin/index.html app/profesor/index.html app/viaje/index.html app/viaje/familias/index.html; do grep -Eq 'BETA 1\.2|ITINERA · 1\.0</footer>' "$page"; done
       - uses: actions/setup-python@v5
         with:
@@ -55,6 +55,21 @@ jobs:
                       for route,title in [('', 'ITINERA'),('admin/','Superadministrador'),('profesor/','Profesorado'),('viaje/','Alumnado'),('viaje/familias/','Familias')]:
                           page.goto(base+route+'index.html')
                           expect(page.locator('h1')).to_have_text(title)
+                          if page.locator('#theme-toggle').count():
+                              toggle=page.locator('#theme-toggle')
+                              expect(toggle).to_be_visible()
+                              page.evaluate("localStorage.setItem('itinera-theme','light')")
+                              page.reload()
+                              expect(page.locator('html')).to_have_attribute('data-theme','light')
+                              toggle.click()
+                              expect(page.locator('html')).to_have_attribute('data-theme','dark')
+                              expect(toggle).to_have_attribute('aria-pressed','true')
+                              assert page.locator('body').evaluate("e=>getComputedStyle(e).backgroundColor")=='rgb(23, 25, 30)'
+                              assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                              page.reload()
+                              expect(page.locator('html')).to_have_attribute('data-theme','dark')
+                              toggle.click()
+                              expect(page.locator('html')).to_have_attribute('data-theme','light')
                           expect(page.locator('.hero img')).to_be_visible()
                           assert page.locator('.hero img').evaluate("(i)=>i.complete && i.naturalWidth>0 && i.src.endsWith('/bannerSkLine.webp')")
                           assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (title,width,'Desbordamiento horizontal')
