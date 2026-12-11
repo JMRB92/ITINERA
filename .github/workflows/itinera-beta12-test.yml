@@ -22,7 +22,7 @@ jobs:
           node --check app/sw.js
           python -m json.tool app/firebase.json >/dev/null
           test "$(find app -type f | wc -l)" -eq 31
-          grep -Eq 'itinera-shell-(beta12-(usabilidad|ui-preview1|ui-simple1)|v1\.0(\.[12])?)' app/sw.js
+          grep -Eq 'itinera-shell-(beta12-(usabilidad|ui-preview1|ui-simple1)|v1\.0(\.[1234])?)' app/sw.js
           for page in app/index.html app/admin/index.html app/profesor/index.html app/viaje/index.html app/viaje/familias/index.html; do grep -Eq 'BETA 1\.2|ITINERA · 1\.0</footer>' "$page"; done
       - uses: actions/setup-python@v5
         with:
@@ -182,7 +182,8 @@ jobs:
                 page.locator('[name=title]').fill('Viaje actualizado')
                 page.locator('#trip-submit').click()
                 expect(page.locator('#teacher-results')).to_contain_text('Viaje actualizado')
-                page.get_by_text('Más opciones y exportaciones',exact=True).click()
+                expect(page.locator('.ui-management-tabs').first).to_be_visible()
+                page.locator('.ui-management-tabs').first.get_by_role('button',name='Gestión',exact=True).click()
                 page.get_by_role('button',name='Duplicar',exact=True).click()
                 expect(page.locator('#teacher-results')).to_contain_text('Copia de prueba')
                 page.get_by_role('button',name='Crear excursión',exact=True).click()
@@ -197,6 +198,7 @@ jobs:
                 page.locator('#persistent-restore').click()
                 expect(page.locator('[name=title]')).to_have_value('Borrador recuperable')
                 page.locator('#trip-cancel').click()
+                page.locator('#teacher-results article').first.locator('.ui-management-tabs').get_by_role('button',name='Publicación',exact=True).click()
                 page.locator('#teacher-results article').first.get_by_text('Revisar contenido antes de publicar',exact=True).click()
                 expect(page.locator('#teacher-results article').first.locator('.module-cards').first).to_be_visible()
                 assert not errors,errors
