@@ -94,4 +94,19 @@ for path in root.rglob("*"):
             safe = re.sub(r"(apiKey\s*[:=]\s*)['\"][^'\"]+['\"]", r"\1'[redacted]'", line)
             print(f"firebase-code {rel}:{n}: {safe[:600]}")
 
+
+print("SW DETAILS")
+for sw_path in root.rglob("sw.js"):
+    rel = sw_path.relative_to(root)
+    for n, line in enumerate(sw_path.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+        if n <= 20:
+            print(f"sw-detail {rel}:{n}: {line[:600]}")
+print("FIREBASE PROJECT IDS")
+for path in root.rglob("*"):
+    if not path.is_file() or path.suffix.lower() not in {".js", ".mjs", ".ts"}:
+        continue
+    for n, line in enumerate(path.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+        if "projectId" in line or "authDomain" in line:
+            print(f"firebase-project {path.relative_to(root)}:{n}: {line[:300]}")
+
 PY
