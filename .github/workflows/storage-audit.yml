@@ -1,5 +1,7 @@
 name: ITINERA source storage audit
 on:
+  push:
+    branches: [audit/storage-scan-20261224]
   pull_request:
     paths:
       - "ITINERA-Alfa20-Firebase-revision2.zip"
