@@ -8,6 +8,13 @@ unzip -tq "$ZIP"
 rm -rf "$WORK"
 mkdir -p "$WORK"
 unzip -q "$ZIP" -d "$WORK"
+APP_DIR="$WORK/ITINERA-alfa20"
+if [[ -f "$APP_DIR/package.json" ]]; then
+  echo "RUNNING ITINERA PACKAGE TESTS"
+  (cd "$APP_DIR" && npm test)
+else
+  echo "ITINERA package.json not found at expected root; package tests deferred"
+fi
 
 echo "ARCHIVE: $ZIP"
 echo "FILES: $(find "$WORK" -type f | wc -l | tr -d ' ')"
