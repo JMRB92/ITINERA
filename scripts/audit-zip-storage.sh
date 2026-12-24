@@ -68,6 +68,11 @@ for path in root.rglob("*"):
         project = re.search(r"projectId\s*:\s*['\"]([^'\"]+)", content)
         auth = re.search(r"authDomain\s*:\s*['\"]([^'\"]+)", content)
         print(f"firebase {rel}: projectId={project.group(1) if project else 'not detected'}; authDomain={auth.group(1) if auth else 'not detected'}")
+    if path.name in {"notice-panel.js", "learning-panel.js", "firebase-client.js"}:
+        for n, line in enumerate(content.splitlines()[:20], 1):
+            if path.name == "firebase-client.js":
+                line = re.sub(r"apiKey\s*[:=]\s*['\"][^'\"]+['\"]", "apiKey: '[redacted]'", line)
+            print(f"source-detail {rel}:{n}: {line[:600]}")
     for n, line in enumerate(content.splitlines(), 1):
         for method, argument in re.findall(r"localStorage\s*\.\s*(getItem|setItem|removeItem)\s*\(\s*([^,)]+)", line):
             print(f"localStorage-key {rel}:{n}: {method}({argument.strip()})")
@@ -86,7 +91,7 @@ for path in root.rglob("*"):
         if "localStorage." in line:
             print(f"localStorage-code {rel}:{n}: {line[:600]}")
         if "firebase" in str(rel).lower() and re.search(r"projectId|authDomain|FIREBASE_CONFIG|initializeApp|apiKey", line):
-            safe = re.sub(r"(apiKey\\s*[:=]\\s*)['\"][^'\"]+['\"]", r"\\1'[redacted]'", line)
+            safe = re.sub(r"(apiKey\s*[:=]\s*)['\"][^'\"]+['\"]", r"\1'[redacted]'", line)
             print(f"firebase-code {rel}:{n}: {safe[:600]}")
 
 PY
