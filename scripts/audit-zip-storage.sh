@@ -47,4 +47,29 @@ for path in root.rglob("*"):
 print("SUMMARY")
 for name, count in counts.items():
     print(f"{name}: {count}")
+
+print("IDENTITIES")
+for path in root.rglob("*"):
+    if not path.is_file() or path.suffix.lower() not in {".js", ".mjs", ".ts", ".html"}:
+        continue
+    try:
+        content = path.read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        continue
+    rel = path.relative_to(root)
+    if path.name == "sw.js":
+        cache = re.search(r"(?:const\\s+)?CACHE\\s*=\\s*['\"]([^'\"]+)", content)
+        prefixes = sorted(set(re.findall(r"startsWith\\(['\"]([^'\"]+)", content)))
+        print(f"service-worker {rel}: cache={cache.group(1) if cache else 'not detected'}; deletion-prefixes={prefixes}")
+    if path.name == "pwa.js":
+        registrations = re.findall(r"serviceWorker\\s*\\.\\s*register\\s*\\(([^)]*)", content)
+        print(f"service-worker-registration {rel}: {registrations}")
+    if path.name == "firebase-client.js":
+        project = re.search(r"projectId\\s*:\\s*['\"]([^'\"]+)", content)
+        auth = re.search(r"authDomain\\s*:\\s*['\"]([^'\"]+)", content)
+        print(f"firebase {rel}: projectId={project.group(1) if project else 'not detected'}; authDomain={auth.group(1) if auth else 'not detected'}")
+    for n, line in enumerate(content.splitlines(), 1):
+        for method, argument in re.findall(r"localStorage\\s*\\.\\s*(getItem|setItem|removeItem)\\s*\\(\\s*([^,)]+)", line):
+            print(f"localStorage-key {rel}:{n}: {method}({argument.strip()})")
+
 PY
