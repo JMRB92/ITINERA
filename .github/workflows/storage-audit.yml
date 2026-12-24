@@ -1,0 +1,16 @@
+name: ITINERA source storage audit
+on:
+  pull_request:
+    paths:
+      - "ITINERA-Alfa20-Firebase-revision2.zip"
+      - "scripts/audit-zip-storage.sh"
+      - ".github/workflows/storage-audit.yml"
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan archived application source without exporting user data
+        run: bash scripts/audit-zip-storage.sh
