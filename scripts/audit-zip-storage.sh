@@ -72,4 +72,21 @@ for path in root.rglob("*"):
         for method, argument in re.findall(r"localStorage\s*\.\s*(getItem|setItem|removeItem)\s*\(\s*([^,)]+)", line):
             print(f"localStorage-key {rel}:{n}: {method}({argument.strip()})")
 
+
+print("STORAGE CODE")
+for path in root.rglob("*"):
+    if not path.is_file() or path.suffix.lower() not in {".js", ".mjs", ".ts", ".html"}:
+        continue
+    try:
+        lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
+    except OSError:
+        continue
+    rel = path.relative_to(root)
+    for n, line in enumerate(lines, 1):
+        if "localStorage." in line:
+            print(f"localStorage-code {rel}:{n}: {line[:600]}")
+        if "firebase" in str(rel).lower() and re.search(r"projectId|authDomain|FIREBASE_CONFIG|initializeApp|apiKey", line):
+            safe = re.sub(r"(apiKey\\s*[:=]\\s*)['\"][^'\"]+['\"]", r"\\1'[redacted]'", line)
+            print(f"firebase-code {rel}:{n}: {safe[:600]}")
+
 PY
